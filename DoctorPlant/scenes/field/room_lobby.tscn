@@ -1,240 +1,194 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/field/field_room.gd" id="1_room"]
 [ext_resource type="Script" path="res://scripts/field/interactable.gd" id="2_interactable"]
 [ext_resource type="Script" path="res://scripts/field/plant_figure.gd" id="3_figure"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/hospital-robby.png" id="4_bg"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
-size = Vector2(2400, 140)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1253_25x229_5"]
+size = Vector2(1253.25, 229.5)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_bottom"]
-size = Vector2(2400, 50)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1253_25x96_75"]
+size = Vector2(1253.25, 96.75)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_side"]
-size = Vector2(50, 900)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_31_5x705_75"]
+size = Vector2(31.5, 705.75)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_desk"]
-size = Vector2(440, 120)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_30_75x705_75"]
+size = Vector2(30.75, 705.75)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sofa"]
-size = Vector2(300, 80)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_405x63"]
+size = Vector2(405, 63)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_spot"]
-radius = 80.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_72x31_5"]
+size = Vector2(72, 31.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_60x33"]
+size = Vector2(60, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_187_5x52_5"]
+size = Vector2(187.5, 52.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_189x52_5"]
+size = Vector2(189, 52.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_88_5x88_5"]
+size = Vector2(88.5, 88.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_40_5x64_5"]
+size = Vector2(40.5, 64.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_166_5x84"]
+size = Vector2(166.5, 84)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r62"]
+radius = 62.0
 
 [node name="RoomLobby" type="Node2D"]
 script = ExtResource("1_room")
-camera_bounds = Rect2(0, 0, 2400, 900)
-spawn_point = Vector2(1180, 640)
+camera_bounds = Rect2(0, 0, 1253, 705)
+spawn_point = Vector2(948, 264)
 
-[node name="Floor" type="ColorRect" parent="."]
-offset_right = 2400.0
-offset_bottom = 900.0
-mouse_filter = 2
-color = Color(0.894, 0.871, 0.816, 1)
-
-[node name="FloorBand" type="ColorRect" parent="."]
-offset_top = 640.0
-offset_right = 2400.0
-offset_bottom = 648.0
-mouse_filter = 2
-color = Color(0.831, 0.804, 0.741, 1)
-
-[node name="WallTop" type="ColorRect" parent="."]
-offset_right = 2400.0
-offset_bottom = 140.0
-mouse_filter = 2
-color = Color(0.827, 0.867, 0.835, 1)
-
-[node name="WallBase" type="ColorRect" parent="."]
-offset_top = 140.0
-offset_right = 2400.0
-offset_bottom = 154.0
-mouse_filter = 2
-color = Color(0.655, 0.714, 0.671, 1)
-
-[node name="Reception" type="ColorRect" parent="."]
-offset_left = 240.0
-offset_top = 300.0
-offset_right = 680.0
-offset_bottom = 420.0
-mouse_filter = 2
-color = Color(0.51, 0.404, 0.314, 1)
-
-[node name="ReceptionTop" type="ColorRect" parent="."]
-offset_left = 232.0
-offset_top = 292.0
-offset_right = 688.0
-offset_bottom = 312.0
-mouse_filter = 2
-color = Color(0.659, 0.561, 0.451, 1)
-
-[node name="SofaA" type="ColorRect" parent="."]
-offset_left = 860.0
-offset_top = 300.0
-offset_right = 1160.0
-offset_bottom = 380.0
-mouse_filter = 2
-color = Color(0.431, 0.482, 0.451, 1)
-
-[node name="SofaB" type="ColorRect" parent="."]
-offset_left = 1240.0
-offset_top = 300.0
-offset_right = 1540.0
-offset_bottom = 380.0
-mouse_filter = 2
-color = Color(0.431, 0.482, 0.451, 1)
-
-[node name="SofaC" type="ColorRect" parent="."]
-offset_left = 1620.0
-offset_top = 300.0
-offset_right = 1920.0
-offset_bottom = 380.0
-mouse_filter = 2
-color = Color(0.431, 0.482, 0.451, 1)
-
-[node name="LampA" type="ColorRect" parent="."]
-offset_left = 700.0
-offset_top = 40.0
-offset_right = 860.0
-offset_bottom = 70.0
-mouse_filter = 2
-color = Color(1, 0.949, 0.784, 0.85)
-
-[node name="LampB" type="ColorRect" parent="."]
-offset_left = 1300.0
-offset_top = 40.0
-offset_right = 1460.0
-offset_bottom = 70.0
-mouse_filter = 2
-color = Color(1, 0.949, 0.784, 0.85)
-
-[node name="LampC" type="ColorRect" parent="."]
-offset_left = 1900.0
-offset_top = 40.0
-offset_right = 2060.0
-offset_bottom = 70.0
-mouse_filter = 2
-color = Color(1, 0.949, 0.784, 0.85)
-
-[node name="ExitDoor" type="ColorRect" parent="."]
-offset_left = 2300.0
-offset_top = 340.0
-offset_right = 2400.0
-offset_bottom = 560.0
-mouse_filter = 2
-color = Color(0.478, 0.353, 0.251, 1)
-
-[node name="ExitDoorGlass" type="ColorRect" parent="."]
-offset_left = 2316.0
-offset_top = 366.0
-offset_right = 2384.0
-offset_bottom = 500.0
-mouse_filter = 2
-color = Color(0.741, 0.839, 0.867, 0.85)
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 4
+texture = ExtResource("4_bg")
+centered = false
+scale = Vector2(0.75, 0.75)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 
-[node name="WallTopShape" type="CollisionShape2D" parent="Walls"]
-position = Vector2(1200, 70)
-shape = SubResource("RectangleShape2D_wall_h")
+[node name="WallTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(626.62, 114.75)
+shape = SubResource("RectangleShape2D_1253_25x229_5")
 
-[node name="WallBottomShape" type="CollisionShape2D" parent="Walls"]
-position = Vector2(1200, 875)
-shape = SubResource("RectangleShape2D_wall_bottom")
+[node name="WallBottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(626.62, 657.38)
+shape = SubResource("RectangleShape2D_1253_25x96_75")
 
-[node name="WallLeftShape" type="CollisionShape2D" parent="Walls"]
-position = Vector2(25, 450)
-shape = SubResource("RectangleShape2D_wall_side")
+[node name="WallLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(15.75, 352.88)
+shape = SubResource("RectangleShape2D_31_5x705_75")
 
-[node name="WallRightShape" type="CollisionShape2D" parent="Walls"]
-position = Vector2(2375, 450)
-shape = SubResource("RectangleShape2D_wall_side")
+[node name="WallRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1237.88, 352.88)
+shape = SubResource("RectangleShape2D_30_75x705_75")
 
-[node name="ReceptionShape" type="CollisionShape2D" parent="Walls"]
-position = Vector2(460, 360)
-shape = SubResource("RectangleShape2D_desk")
+[node name="Reception" type="CollisionShape2D" parent="Walls"]
+position = Vector2(622.5, 249)
+shape = SubResource("RectangleShape2D_405x63")
 
-[node name="SofaAShape" type="CollisionShape2D" parent="Walls"]
-position = Vector2(1010, 340)
-shape = SubResource("RectangleShape2D_sofa")
+[node name="MagazineRack" type="CollisionShape2D" parent="Walls"]
+position = Vector2(73.5, 233.25)
+shape = SubResource("RectangleShape2D_72x31_5")
 
-[node name="SofaBShape" type="CollisionShape2D" parent="Walls"]
-position = Vector2(1390, 340)
-shape = SubResource("RectangleShape2D_sofa")
+[node name="WaterCooler" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1074, 233.25)
+shape = SubResource("RectangleShape2D_72x31_5")
 
-[node name="SofaCShape" type="CollisionShape2D" parent="Walls"]
-position = Vector2(1770, 340)
-shape = SubResource("RectangleShape2D_sofa")
+[node name="PlantRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1194, 234)
+shape = SubResource("RectangleShape2D_60x33")
+
+[node name="BenchA" type="CollisionShape2D" parent="Walls"]
+position = Vector2(447.75, 375.75)
+shape = SubResource("RectangleShape2D_187_5x52_5")
+
+[node name="BenchB" type="CollisionShape2D" parent="Walls"]
+position = Vector2(804, 375.75)
+shape = SubResource("RectangleShape2D_189x52_5")
+
+[node name="BenchC" type="CollisionShape2D" parent="Walls"]
+position = Vector2(447.75, 458.25)
+shape = SubResource("RectangleShape2D_187_5x52_5")
+
+[node name="BenchD" type="CollisionShape2D" parent="Walls"]
+position = Vector2(804, 458.25)
+shape = SubResource("RectangleShape2D_189x52_5")
+
+[node name="CenterTable" type="CollisionShape2D" parent="Walls"]
+position = Vector2(629.25, 413.25)
+shape = SubResource("RectangleShape2D_88_5x88_5")
+
+[node name="EntrancePlantLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(522.75, 576.75)
+shape = SubResource("RectangleShape2D_40_5x64_5")
+
+[node name="EntrancePlantRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(728.25, 576.75)
+shape = SubResource("RectangleShape2D_40_5x64_5")
+
+[node name="EntranceDoor" type="CollisionShape2D" parent="Walls"]
+position = Vector2(626.25, 567)
+shape = SubResource("RectangleShape2D_166_5x84")
 
 [node name="Crowd" type="Node2D" parent="."]
 
 [node name="Seated1" type="Node2D" parent="Crowd"]
-position = Vector2(920, 372)
+position = Vector2(384.75, 390)
 script = ExtResource("3_figure")
 petal_color = Color(0.945, 0.694, 0.78, 1)
 coat_color = Color(0.827, 0.855, 0.867, 1)
 figure_scale = 1.6
 
 [node name="Seated2" type="Node2D" parent="Crowd"]
-position = Vector2(1080, 372)
+position = Vector2(510, 390)
 script = ExtResource("3_figure")
 petal_color = Color(0.867, 0.784, 0.953, 1)
 coat_color = Color(0.867, 0.839, 0.808, 1)
 figure_scale = 1.6
 
 [node name="Seated3" type="Node2D" parent="Crowd"]
-position = Vector2(1300, 372)
+position = Vector2(741, 390)
 script = ExtResource("3_figure")
 petal_color = Color(0.976, 0.855, 0.545, 1)
 coat_color = Color(0.816, 0.847, 0.827, 1)
 figure_scale = 1.6
 
 [node name="Seated4" type="Node2D" parent="Crowd"]
-position = Vector2(1460, 372)
+position = Vector2(866.25, 390)
 script = ExtResource("3_figure")
 petal_color = Color(0.784, 0.898, 0.788, 1)
 coat_color = Color(0.859, 0.843, 0.812, 1)
 figure_scale = 1.6
 
 [node name="Seated5" type="Node2D" parent="Crowd"]
-position = Vector2(1700, 372)
+position = Vector2(447.75, 472.5)
 script = ExtResource("3_figure")
 petal_color = Color(0.945, 0.757, 0.663, 1)
 coat_color = Color(0.827, 0.855, 0.867, 1)
 figure_scale = 1.6
 
 [node name="Seated6" type="Node2D" parent="Crowd"]
-position = Vector2(1860, 372)
+position = Vector2(803.25, 472.5)
 script = ExtResource("3_figure")
 petal_color = Color(0.816, 0.878, 0.969, 1)
 coat_color = Color(0.867, 0.839, 0.808, 1)
 figure_scale = 1.6
 
 [node name="Walker1" type="Node2D" parent="Crowd"]
-position = Vector2(1400, 620)
+position = Vector2(997.5, 480)
 script = ExtResource("3_figure")
 petal_color = Color(0.937, 0.729, 0.816, 1)
 coat_color = Color(0.949, 0.945, 0.933, 1)
 figure_scale = 1.6
 
 [node name="Walker2" type="Node2D" parent="Crowd"]
-position = Vector2(1540, 660)
+position = Vector2(1080, 525)
 script = ExtResource("3_figure")
 petal_color = Color(0.843, 0.906, 0.749, 1)
 coat_color = Color(0.902, 0.898, 0.886, 1)
 figure_scale = 1.6
 
 [node name="Walker3" type="Node2D" parent="Crowd"]
-position = Vector2(1660, 600)
+position = Vector2(1140, 465)
 script = ExtResource("3_figure")
 petal_color = Color(0.976, 0.855, 0.639, 1)
 coat_color = Color(0.949, 0.945, 0.933, 1)
 figure_scale = 1.6
 
 [node name="Tint" type="ColorRect" parent="."]
-offset_right = 2400.0
-offset_bottom = 900.0
+offset_right = 1253.0
+offset_bottom = 705.0
 mouse_filter = 2
 color = Color(1, 1, 1, 0)
 
@@ -242,7 +196,7 @@ color = Color(1, 1, 1, 0)
 
 [node name="Staff1" type="Node2D" parent="Npcs"]
 visible = false
-position = Vector2(920, 560)
+position = Vector2(570, 313.5)
 script = ExtResource("3_figure")
 petal_color = Color(0.847, 0.925, 0.863, 1)
 coat_color = Color(0.937, 0.953, 0.945, 1)
@@ -250,7 +204,7 @@ figure_scale = 1.6
 
 [node name="Staff2" type="Node2D" parent="Npcs"]
 visible = false
-position = Vector2(1080, 600)
+position = Vector2(678.75, 321)
 script = ExtResource("3_figure")
 petal_color = Color(0.976, 0.878, 0.729, 1)
 coat_color = Color(0.937, 0.953, 0.945, 1)
@@ -259,16 +213,17 @@ figure_scale = 1.6
 [node name="Interactables" type="Node2D" parent="."]
 
 [node name="ExitDoor" type="Area2D" parent="Interactables"]
-position = Vector2(2240, 460)
+position = Vector2(626.25, 564)
 script = ExtResource("2_interactable")
 id = "exit_door"
 label_key = "EP1_OBJ_DOOR"
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/ExitDoor"]
-shape = SubResource("CircleShape2D_spot")
+position = Vector2(0, -71.25)
+shape = SubResource("CircleShape2D_r62")
 
 [node name="Marker" type="Polygon2D" parent="Interactables/ExitDoor"]
 modulate = Color(1, 1, 1, 0.35)
-position = Vector2(0, -100)
+position = Vector2(0, -57)
 color = Color(1, 0.898, 0.494, 1)
 polygon = PackedVector2Array(0, 16, -14, -8, 14, -8)

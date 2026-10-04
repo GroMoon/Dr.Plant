@@ -21,16 +21,16 @@
 $> stage.card("EP1_CHAPTER_LABEL", "EP1_CHAPTER_TITLE", "EP1_EPISODE_LABEL", 2.4)
 $> stage.room("lobby")
 $> stage.tint("morning", 0.0)
-$> stage.cam_set(Vector2(600, 450), 1.6)
+$> stage.cam_set(Vector2(480, 400), 2.0)
 $> stage.amb_start("murmur", -16.0)
 $> stage.fade_in(2.0)
 
 # 왼쪽에서 오른쪽으로 천천히 슬라이드하며 전체 배경을 보여준다.
-$> stage.cam_move(Vector2(1800, 450), 9.0)
+$> stage.cam_move(Vector2(773, 400), 9.0)
 
 # 걸어다니는 식물들의 신발 클로즈업 + 발소리.
 $> stage.amb_start("steps", -8.0)
-$> stage.cam_move(Vector2(1480, 620), 2.6, 3.4)
+$> stage.cam_move(Vector2(970, 490), 2.6, 3.4)
 $> wait(2.2)
 $> stage.amb_stop("steps")
 
@@ -46,9 +46,9 @@ $> wait(0.8)
 # 장면 2 : 진료실
 # ══════════════════════════════════════════════════════════════════════
 $> stage.room("clinic")
-$> stage.player_at(Vector2(700, 620))
+$> stage.player_at(Vector2(536, 248))
 $> stage.tint("morning", 0.0)
-$> stage.cam_set(Vector2(700, 450), 1.6)
+$> stage.cam_set(Vector2(627, 352), 1.6)
 $> stage.enable("sun_button", false)
 $> stage.npc("Patient", true)
 $> stage.fade_in(1.2)
@@ -78,8 +78,10 @@ $> stage.save("ep1_s2_clinic")
 $> stage.field("EP1_HINT_CLINIC", "door")
 
 # ── 환자2 ─────────────────────────────────────────────────────────────
+# 문에서 환자를 부른 뒤 원장은 책상 뒤 자리로 돌아간다.
+$> stage.player_at(Vector2(536, 248))
 $> stage.npc("Patient", true)
-$> stage.cam_set(Vector2(700, 450), 1.6)
+$> stage.cam_set(Vector2(627, 352), 1.6)
 환자2: 지난번에 울렁거린다고 말씀드렸던 거, 많이 좋아졌어요~ 아직은 약이 필요해서, 처방받고 싶어요. [ID:EP1_P2_01]
 SYSTEM: 약을 처방하기 전에는 진료과정이 꼭 필요합니다. [ID:EP1_SYS_NEED_EXAM]
 $> stage.minigame(false)
@@ -123,9 +125,9 @@ $> wait(0.8)
 # 장면 3 : 병원 내부(저녁)
 # ══════════════════════════════════════════════════════════════════════
 $> stage.room("lobby")
-$> stage.player_at(Vector2(1180, 640))
+$> stage.player_at(Vector2(948, 264))
 $> stage.tint("evening", 0.0)
-$> stage.cam_set(Vector2(1180, 450), 1.6)
+$> stage.cam_set(Vector2(627, 352), 1.6)
 $> stage.npc("Staff1", true)
 $> stage.npc("Staff2", true)
 $> stage.fade_in(1.4)
