@@ -24,6 +24,18 @@ const BIN_LABELS: Dictionary = {
 	"right": "MG_PILL_BIN_CAPSULE",
 }
 const KEY_BINS: Array[Array] = [["move_left", "left"], ["move_right", "right"], ["move_down", "trash"]]
+## 키보드로 한다는 것을 알 수 있게 판 왼쪽에 방향키 모양을 그린다(키를 누르면 같이 눌린다).
+const KEYPAD_CENTER: Vector2 = Vector2(235.0, 290.0)
+const KEYCAP_SIZE: Vector2 = Vector2(76.0, 68.0)
+const KEYCAP_GAP: float = 12.0
+const KEYCAP_DEPTH: float = 6.0
+## 방향키 아래에 적는 짧은 이름.
+const KEY_CAPTIONS: Dictionary = {
+	"left": "MG_PILL_KEY_ROUND",
+	"trash": "MG_PILL_KEY_TRASH",
+	"right": "MG_PILL_KEY_CAPSULE",
+}
+const KEY_ARROWS: Dictionary = {"left": Vector2.LEFT, "trash": Vector2.DOWN, "right": Vector2.RIGHT}
 const PILL_COLORS: Array[Color] = [
 	Color(0.96, 0.95, 0.9),
 	Color(0.98, 0.88, 0.5),
@@ -38,12 +50,27 @@ var _sorted: int = 0
 var _spawn_left: float = 0.0
 var _time: float = 0.0
 var _flash: Dictionary = {}
+## 방향키 그림이 눌린 정도(1 → 0으로 줄어든다).
+var _key_press: Dictionary = {}
+var _keycap_style: StyleBoxFlat
+var _keycap_side_style: StyleBoxFlat
 
 
 func _setup() -> void:
 	for bin: String in BINS.keys():
 		_flash[bin] = {"t": 0.0, "ok": true}
+		_key_press[bin] = 0.0
+	_keycap_style = _make_keycap_style(Color(0.86, 0.9, 0.83))
+	_keycap_side_style = _make_keycap_style(Color(0.46, 0.53, 0.48))
 	_report()
+
+
+func _make_keycap_style(color: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = color
+	style.set_corner_radius_all(10)
+	style.anti_aliasing = true
+	return style
 
 
 static func category_for(shape: String, cracked: bool) -> String:
@@ -57,6 +84,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	for pair: Array in KEY_BINS:
 		if event.is_action_pressed(String(pair[0])):
+			_key_press[String(pair[1])] = 1.0
 			_sort(String(pair[1]))
 			get_viewport().set_input_as_handled()
 			return
@@ -89,6 +117,7 @@ func _process(delta: float) -> void:
 	_pills = _pills.filter(func(p: Dictionary) -> bool: return p["state"] != "gone")
 	for bin: String in _flash.keys():
 		_flash[bin]["t"] = maxf(float(_flash[bin]["t"]) - delta * 2.5, 0.0)
+		_key_press[bin] = maxf(float(_key_press[bin]) - delta * 5.0, 0.0)
 	queue_redraw()
 
 
@@ -168,6 +197,7 @@ func _report() -> void:
 
 func _draw() -> void:
 	_draw_chute()
+	_draw_keypad()
 	for bin: String in BINS.keys():
 		_draw_bin(bin)
 	var front: Dictionary = _front()
@@ -196,13 +226,61 @@ func _draw_chute() -> void:
 	draw_line(Vector2(CHUTE_RECT.position.x, CHUTE_RECT.end.y), CHUTE_RECT.end, Color(COLOR_WARN, 0.6), 3.0)
 
 
+## 판 왼쪽의 방향키 그림. 쓰지 않는 ↑ 는 흐리게 그려 키보드 방향키 묶음으로 보이게 한다.
+func _draw_keypad() -> void:
+	var step: float = KEYCAP_SIZE.x + KEYCAP_GAP
+	_draw_text_centered(
+		tr("MG_PILL_KEYBOARD"), KEYPAD_CENTER + Vector2(0.0, -KEYCAP_SIZE.y * 2.0 - 30.0), 26, COLOR_WARN
+	)
+	_draw_keycap(KEYPAD_CENTER + Vector2(0.0, -KEYCAP_SIZE.y - KEYCAP_GAP), Vector2.UP, 0.0, Color.WHITE, 0.3)
+	var order: Array[String] = ["left", "trash", "right"]
+	for i: int in order.size():
+		var bin: String = order[i]
+		var center: Vector2 = KEYPAD_CENTER + Vector2(step * float(i - 1), 0.0)
+		var flash: Dictionary = _flash[bin]
+		var tint: Color = COLOR_GOOD if bool(flash["ok"]) else COLOR_BAD
+		_draw_keycap(center, KEY_ARROWS[bin], float(_key_press[bin]), tint, 1.0)
+		_draw_text_centered(tr(String(KEY_CAPTIONS[bin])), center + Vector2(0.0, KEYCAP_SIZE.y * 0.5 + 26.0), 20, COLOR_TEXT)
+
+
+## 키캡 하나. press(0~1)만큼 아래로 눌리고 tint 색으로 물든다.
+func _draw_keycap(center: Vector2, arrow: Vector2, press: float, tint: Color, alpha: float, scale_factor: float = 1.0) -> void:
+	var size: Vector2 = KEYCAP_SIZE * scale_factor
+	var depth: float = KEYCAP_DEPTH * scale_factor
+	var top_left: Vector2 = center - size * 0.5
+	var sink: float = depth * press
+	_keycap_side_style.bg_color = Color(0.46, 0.53, 0.48, alpha)
+	draw_style_box(_keycap_side_style, Rect2(top_left + Vector2(0.0, depth), size))
+	_keycap_style.bg_color = Color(Color(0.86, 0.9, 0.83).lerp(tint, press * 0.6), alpha)
+	draw_style_box(_keycap_style, Rect2(top_left + Vector2(0.0, sink), size))
+	_draw_arrow(center + Vector2(0.0, sink), arrow, minf(size.x, size.y) * 0.32, Color(0.13, 0.16, 0.14, alpha))
+
+
+func _draw_arrow(center: Vector2, direction: Vector2, length: float, color: Color) -> void:
+	var side: Vector2 = direction.orthogonal()
+	var tip: Vector2 = center + direction * length
+	var neck: Vector2 = center + direction * length * 0.05
+	draw_line(center - direction * length, neck, color, length * 0.28, true)
+	draw_colored_polygon(PackedVector2Array([
+		tip, neck + side * length * 0.62, neck - side * length * 0.62,
+	]), color)
+
+
 func _draw_bin(bin: String) -> void:
 	var rect: Rect2 = BINS[bin]
 	var flash: Dictionary = _flash[bin]
 	var tint: Color = COLOR_GOOD if bool(flash["ok"]) else COLOR_BAD
 	draw_rect(rect, Color(1.0, 1.0, 1.0, 0.06).lerp(Color(tint, 0.35), float(flash["t"])))
 	draw_rect(rect, Color(COLOR_TEXT, 0.45), false, 3.0)
-	_draw_text_centered(tr(String(BIN_LABELS[bin])), Vector2(rect.get_center().x, rect.position.y + 30.0), 24, COLOR_TEXT)
+	# 바구니 이름 옆에 그 바구니로 보내는 방향키를 작게 붙인다.
+	var label: String = tr(String(BIN_LABELS[bin]))
+	var label_center := Vector2(rect.get_center().x + 26.0, rect.position.y + 32.0)
+	var label_width: float = _font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
+	_draw_keycap(
+		Vector2(label_center.x - label_width * 0.5 - 34.0, label_center.y - 2.0),
+		KEY_ARROWS[bin], float(_key_press[bin]), tint, 0.95, 0.52
+	)
+	_draw_text_centered(label, label_center, 24, COLOR_TEXT)
 	# 바구니에 들어갈 알약 견본
 	var sample: Vector2 = rect.get_center() + Vector2(0.0, 26.0)
 	var white: Color = PILL_COLORS[0]
