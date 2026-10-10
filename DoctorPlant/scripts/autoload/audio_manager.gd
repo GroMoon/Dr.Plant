@@ -19,6 +19,7 @@ const AMB_MURMUR_PATH: String = "res://assets/audio/ambience/murmur.ogg"
 const SFX_TYPING_PATH: String = "res://assets/audio/sfx/typing.wav"
 ## 미니게임이 크기를 직접 조절하며 반복 재생하는 소리.
 const LOOP_LEAF_RUB_PATH: String = "res://assets/audio/sfx/leaf_rub.wav"
+const LOOP_PAIN_PATH: String = "res://assets/audio/sfx/pain_throb.wav"
 
 ## 대사 타이핑음이 너무 촘촘하면 "토도도"가 아니라 윙 소리가 되므로 최소 간격을 둔다.
 const TYPING_MIN_INTERVAL: float = 0.05
@@ -137,7 +138,7 @@ func play_sfx(id: StringName) -> void:
 
 
 ## 크기·높이를 호출한 쪽이 직접 조절하는 반복음 플레이어를 만들어 준다.
-## kind: leaf_rub(잎 문지르는 소리)
+## kind: leaf_rub(잎 문지르는 소리) / pain(아픈 곳의 욱신거리는 소리)
 ## 돌려받은 플레이어는 호출한 쪽이 자식으로 붙여 쓰므로, 그 노드가 멈추면(일시정지) 같이 멈추고
 ## 그 노드가 사라지면 같이 사라진다. 처음 크기는 -80dB(안 들림)이다.
 func make_loop_player(kind: StringName) -> AudioStreamPlayer:
@@ -145,6 +146,8 @@ func make_loop_player(kind: StringName) -> AudioStreamPlayer:
 	match kind:
 		&"leaf_rub":
 			stream = _looped(_load_or_generate(LOOP_LEAF_RUB_PATH, _make_rub_loop()))
+		&"pain":
+			stream = _looped(_load_or_generate(LOOP_PAIN_PATH, _make_throb_loop()))
 		_:
 			push_warning("등록되지 않은 반복음: %s" % kind)
 	var player := AudioStreamPlayer.new()
@@ -420,6 +423,29 @@ func _make_rub_loop() -> AudioStreamWAV:
 			var w: float = float(i) / float(fade)
 			sample = raw[i] * w + raw[frames + i] * (1.0 - w)
 		_write_sample(data, i, sample * 0.55)
+	return _make_wav(data, true, 0, frames - 1)
+
+
+## 아픈 곳에서 나는 "웅-쿵쿵" 소리 루프. 낮게 울리는 웅 소리 위에 두 번 두드리는 박동을 얹는다.
+## (1화 환자1: "웅웅 울리기도 하고, 누군가 두들기는 것 같기도 하고")
+func _make_throb_loop() -> AudioStreamWAV:
+	var duration: float = 0.9
+	var frames: int = int(MIX_RATE * duration)
+	var data := PackedByteArray()
+	data.resize(frames * 2)
+	var beats: Array[float] = [0.0, 0.24]
+	for i: int in frames:
+		var t: float = float(i) / MIX_RATE
+		# 루프 길이에 정확히 맞는 주파수만 써서 이음매가 튀지 않게 한다(0.9초 × 주파수 = 정수).
+		var hum: float = sin(TAU * 110.0 * t) * 0.35 + sin(TAU * 220.0 * t) * 0.12
+		var swell: float = 0.75 + 0.25 * cos(TAU * t / duration)
+		var sample: float = hum * swell * 0.25
+		for beat: float in beats:
+			var dt: float = t - beat
+			if dt < 0.0 or dt > 0.22:
+				continue
+			sample += (sin(TAU * 62.0 * dt) + 0.4 * sin(TAU * 124.0 * dt)) * exp(-dt * 22.0) * 0.55
+		_write_sample(data, i, sample)
 	return _make_wav(data, true, 0, frames - 1)
 
 

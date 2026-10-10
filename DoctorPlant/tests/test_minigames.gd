@@ -9,12 +9,13 @@ const LEAF_SCENE: PackedScene = preload("res://scenes/minigame/leaf_wiping.tscn"
 const DODGE_SCENE: PackedScene = preload("res://scenes/minigame/anxiety_dodge.tscn")
 const MEASURE_SCENE: PackedScene = preload("res://scenes/minigame/define_measuring.tscn")
 const PILL_SCRIPT: Script = preload("res://scripts/minigame/pill_sorting.gd")
+const LISTEN_SCENE: PackedScene = preload("res://scenes/minigame/stethoscope_listening.tscn")
 const SCRIPT_DIR: String = "res://scripts/minigame/"
 const KEY_PATTERN: String = "\"(MG_[A-Z0-9_]+)\""
 
 
 func test_every_game_is_a_minigame() -> void:
-	assert_eq(MinigameHost.GAMES.size(), 5)
+	assert_eq(MinigameHost.GAMES.size(), 6)
 	for entry: Dictionary in MinigameHost.GAMES:
 		var packed := load(String(entry["scene"])) as PackedScene
 		assert_not_null(packed, "씬을 불러오지 못했다: %s" % entry["scene"])
@@ -165,6 +166,49 @@ func test_measure_settles_inside_band() -> void:
 	game._pour(0.3)
 	assert_eq(game._index, 1)
 	assert_eq(game.mistakes, 0)
+
+
+func test_listen_diagnose_on_spot_finds_it() -> void:
+	var game = LISTEN_SCENE.instantiate()
+	add_child_autofree(game)
+	game.begin()
+	game._scope = game.spot()
+	assert_true(game.diagnose())
+	assert_eq(game._found, 1)
+	assert_eq(game.mistakes, 0)
+
+
+func test_listen_wrong_spot_is_a_mistake() -> void:
+	var game = LISTEN_SCENE.instantiate()
+	add_child_autofree(game)
+	game.begin()
+	game._scope = game.spot() + Vector2(game.FIND_RADIUS * 3.0, 0.0)
+	assert_false(game.diagnose())
+	assert_eq(game._found, 0)
+	assert_eq(game.mistakes, 1)
+
+
+func test_listen_timeout_moves_the_spot() -> void:
+	var game = LISTEN_SCENE.instantiate()
+	add_child_autofree(game)
+	game.begin()
+	var first: Vector2 = game.spot()
+	game._time_left = 0.01
+	game._process(0.05)
+	assert_eq(game.mistakes, 1, "시간이 다 되면 실수로 센다.")
+	assert_gt(game._reveal, 0.0, "놓친 자리를 잠깐 보여줘야 한다.")
+	game._process(game.REVEAL_TIME + 0.05)
+	assert_ne(game.spot(), first, "새 자리에서 다시 찾아야 한다.")
+	assert_almost_eq(game._time_left, game.TIME_LIMITS[0], 0.01)
+
+
+func test_listen_louder_when_closer() -> void:
+	var game = LISTEN_SCENE.instantiate()
+	add_child_autofree(game)
+	var spot: Vector2 = game.spot()
+	assert_gt(game.hearing_gain(spot), game.hearing_gain(spot + Vector2(150.0, 0.0)))
+	assert_gt(game.hearing_gain(spot + Vector2(150.0, 0.0)), game.hearing_gain(spot + Vector2(400.0, 0.0)))
+	assert_almost_eq(game.hearing_gain(spot + Vector2(2000.0, 0.0)), game.MIN_GAIN, 0.001)
 
 
 func test_pill_categories() -> void:

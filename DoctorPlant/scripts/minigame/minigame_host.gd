@@ -15,6 +15,7 @@ const GAMES: Array[Dictionary] = [
 	{"id": "dodge", "key": "MG_DODGE", "scene": "res://scenes/minigame/anxiety_dodge.tscn"},
 	{"id": "measure", "key": "MG_MEASURE", "scene": "res://scenes/minigame/define_measuring.tscn"},
 	{"id": "pill", "key": "MG_PILL", "scene": "res://scenes/minigame/pill_sorting.tscn"},
+	{"id": "listen", "key": "MG_LISTEN", "scene": "res://scenes/minigame/stethoscope_listening.tscn"},
 ]
 const FADE_TIME: float = 0.35
 const READY_TIME: float = 1.2

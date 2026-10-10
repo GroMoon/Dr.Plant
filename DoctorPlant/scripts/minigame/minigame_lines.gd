@@ -66,6 +66,17 @@ const STRINGS: Dictionary = {
 		"MG_PILL_KEY_CAPSULE": "캡슐",
 		"MG_PILL_WRONG": "잘못 넣었어요!",
 		"MG_PILL_MISSED": "놓쳤어요!",
+
+		# ── 아픈 곳 찾기(청진) ─────────────────────────────────────
+		"MG_LISTEN_TITLE": "아픈 곳 찾기 (청진)",
+		"MG_LISTEN_HINT": "청진기를 환자 몸에 대고 소리를 들어 보세요. 아픈 곳에 가까울수록 '웅-쿵쿵' 소리가 커지고 빨라져요. 가장 크게 들리는 곳에서 진단하세요. 시간 안에 세 곳을 찾아야 해요. (소리를 켜 주세요)",
+		"MG_LISTEN_CONTROLS": "마우스로 청진기 움직이기 · 방향키·WASD로 움직이기 · 클릭 · Space · Enter로 진단",
+		"MG_LISTEN_PROGRESS": "찾은 곳 {0} / {1}",
+		"MG_LISTEN_TIME": "시간",
+		"MG_LISTEN_FOUND": "여기가 아파요!",
+		"MG_LISTEN_WRONG": "여기는 괜찮아요. 소리를 더 들어 보세요.",
+		"MG_LISTEN_TIMEOUT": "시간이 다 됐어요. 다른 곳을 찾아봐요.",
+		"MG_LISTEN_HERE": "여기였어요",
 	},
 	"en": {
 		"MG_HEADER": "Examination",
@@ -121,5 +132,15 @@ const STRINGS: Dictionary = {
 		"MG_PILL_KEY_CAPSULE": "Capsule",
 		"MG_PILL_WRONG": "Wrong bin!",
 		"MG_PILL_MISSED": "Missed one!",
+
+		"MG_LISTEN_TITLE": "Find the Pain (Stethoscope)",
+		"MG_LISTEN_HINT": "Hold the stethoscope to the patient and listen. The closer you get to the painful spot, the louder and faster the throbbing gets. Diagnose where it's loudest. Find three spots before time runs out. (Turn the sound on)",
+		"MG_LISTEN_CONTROLS": "Move the stethoscope with the mouse · arrow keys · WASD · Diagnose with click · Space · Enter",
+		"MG_LISTEN_PROGRESS": "Found {0} / {1}",
+		"MG_LISTEN_TIME": "Time",
+		"MG_LISTEN_FOUND": "That's where it hurts!",
+		"MG_LISTEN_WRONG": "Nothing here. Listen a little more.",
+		"MG_LISTEN_TIMEOUT": "Time's up. Let's try another spot.",
+		"MG_LISTEN_HERE": "It was here",
 	},
 }
