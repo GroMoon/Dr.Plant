@@ -21,6 +21,8 @@ const SFX_TYPING_PATH: String = "res://assets/audio/sfx/typing.wav"
 ## 대사 타이핑음이 너무 촘촘하면 "토도도"가 아니라 윙 소리가 되므로 최소 간격을 둔다.
 const TYPING_MIN_INTERVAL: float = 0.05
 const TYPING_PITCH_JITTER: float = 0.06
+## 타이핑음 전체 음높이(반음 단위). 인물별 목소리 높이는 이 위에 곱해진다.
+const TYPING_SEMITONES: float = -2.0
 const TYPING_VOLUME_DB: float = -4.0
 
 const MIX_RATE: int = 22050
@@ -110,7 +112,8 @@ func play_typing(pitch: float = 1.0, volume_db: float = TYPING_VOLUME_DB) -> voi
 	if now - _last_typing_msec < int(TYPING_MIN_INTERVAL * 1000.0):
 		return
 	_last_typing_msec = now
-	_typing_player.pitch_scale = pitch * (1.0 + randf_range(-TYPING_PITCH_JITTER, TYPING_PITCH_JITTER))
+	var base: float = pow(2.0, TYPING_SEMITONES / 12.0)
+	_typing_player.pitch_scale = base * pitch * (1.0 + randf_range(-TYPING_PITCH_JITTER, TYPING_PITCH_JITTER))
 	_typing_player.volume_db = volume_db
 	_typing_player.play()
 
