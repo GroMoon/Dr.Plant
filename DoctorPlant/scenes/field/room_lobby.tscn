@@ -41,8 +41,8 @@ size = Vector2(40.5, 64.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_166_5x84"]
 size = Vector2(166.5, 84)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_r62"]
-radius = 62.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_r46"]
+radius = 46.0
 
 [node name="RoomLobby" type="Node2D"]
 script = ExtResource("1_room")
@@ -220,7 +220,7 @@ label_key = "EP1_OBJ_DOOR"
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/ExitDoor"]
 position = Vector2(0, -71.25)
-shape = SubResource("CircleShape2D_r62")
+shape = SubResource("CircleShape2D_r46")
 
 [node name="Marker" type="Polygon2D" parent="Interactables/ExitDoor"]
 modulate = Color(1, 1, 1, 0.35)

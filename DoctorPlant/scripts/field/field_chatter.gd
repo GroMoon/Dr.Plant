@@ -9,9 +9,9 @@ class_name FieldChatter
 const BUBBLE_SCENE: PackedScene = preload("res://scenes/ui/speech_bubble.tscn")
 
 ## 이 거리(월드 픽셀) 안으로 들어오면 말을 건다.
-const TALK_RADIUS: float = 130.0
+const TALK_RADIUS: float = 98.0
 ## 말하는 중에는 이 거리까지 벗어나야 멈춘다(경계에서 깜빡이지 않게).
-const LEAVE_RADIUS: float = 180.0
+const LEAVE_RADIUS: float = 135.0
 ## 필드가 막 시작됐을 때 바로 옆 인물이 곧장 떠들지 않도록 잠깐 기다린다.
 const START_DELAY: float = 1.2
 ## 다 찍힌 한 줄을 보여주는 시간 = 기본 + 글자당 추가, 최소·최대 사이.

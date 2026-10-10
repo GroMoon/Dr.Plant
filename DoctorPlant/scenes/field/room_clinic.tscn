@@ -50,17 +50,17 @@ size = Vector2(64.5, 86.25)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_102x95_25"]
 size = Vector2(102, 95.25)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_r66"]
-radius = 66.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_r50"]
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r36"]
+radius = 36.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r44"]
+radius = 44.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r48"]
 radius = 48.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_r58"]
-radius = 58.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_r64"]
-radius = 64.0
 
 [node name="RoomClinic" type="Node2D"]
 script = ExtResource("1_room")
@@ -169,7 +169,7 @@ label_key = "EP1_OBJ_COMPUTER"
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/Computer"]
 position = Vector2(0, -52.5)
-shape = SubResource("CircleShape2D_r66")
+shape = SubResource("CircleShape2D_r50")
 
 [node name="Marker" type="Polygon2D" parent="Interactables/Computer"]
 modulate = Color(1, 1, 1, 0.35)
@@ -185,7 +185,7 @@ label_key = "EP1_OBJ_FRAME_A"
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/FrameA"]
 position = Vector2(0, 93.75)
-shape = SubResource("CircleShape2D_r48")
+shape = SubResource("CircleShape2D_r36")
 
 [node name="Marker" type="Polygon2D" parent="Interactables/FrameA"]
 modulate = Color(1, 1, 1, 0.35)
@@ -201,7 +201,7 @@ label_key = "EP1_OBJ_FRAME_B"
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/FrameB"]
 position = Vector2(0, 81)
-shape = SubResource("CircleShape2D_r48")
+shape = SubResource("CircleShape2D_r36")
 
 [node name="Marker" type="Polygon2D" parent="Interactables/FrameB"]
 modulate = Color(1, 1, 1, 0.35)
@@ -217,7 +217,7 @@ label_key = "EP1_OBJ_SCHEDULER"
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/Scheduler"]
 position = Vector2(0, 84)
-shape = SubResource("CircleShape2D_r48")
+shape = SubResource("CircleShape2D_r36")
 
 [node name="Marker" type="Polygon2D" parent="Interactables/Scheduler"]
 modulate = Color(1, 1, 1, 0.35)
@@ -233,7 +233,7 @@ label_key = "EP1_OBJ_DOOR"
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/Door"]
 position = Vector2(0, -71.25)
-shape = SubResource("CircleShape2D_r58")
+shape = SubResource("CircleShape2D_r44")
 
 [node name="Marker" type="Polygon2D" parent="Interactables/Door"]
 modulate = Color(1, 1, 1, 0.35)
@@ -251,7 +251,7 @@ enabled = false
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/SunButton"]
 position = Vector2(0, 93.75)
-shape = SubResource("CircleShape2D_r64")
+shape = SubResource("CircleShape2D_r48")
 
 [node name="Marker" type="Polygon2D" parent="Interactables/SunButton"]
 modulate = Color(1, 1, 1, 0.35)
