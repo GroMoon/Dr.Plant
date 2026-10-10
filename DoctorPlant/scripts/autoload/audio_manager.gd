@@ -17,6 +17,8 @@ const SFX_WINDOW_PATH: String = "res://assets/audio/sfx/window_open.wav"
 const SFX_BUZZ_PATH: String = "res://assets/audio/sfx/buzz.wav"
 const AMB_MURMUR_PATH: String = "res://assets/audio/ambience/murmur.ogg"
 const SFX_TYPING_PATH: String = "res://assets/audio/sfx/typing.wav"
+## 미니게임이 크기를 직접 조절하며 반복 재생하는 소리.
+const LOOP_LEAF_RUB_PATH: String = "res://assets/audio/sfx/leaf_rub.wav"
 
 ## 대사 타이핑음이 너무 촘촘하면 "토도도"가 아니라 윙 소리가 되므로 최소 간격을 둔다.
 const TYPING_MIN_INTERVAL: float = 0.05
@@ -132,6 +134,24 @@ func play_sfx(id: StringName) -> void:
 	add_child(player)
 	player.finished.connect(player.queue_free)
 	player.play()
+
+
+## 크기·높이를 호출한 쪽이 직접 조절하는 반복음 플레이어를 만들어 준다.
+## kind: leaf_rub(잎 문지르는 소리)
+## 돌려받은 플레이어는 호출한 쪽이 자식으로 붙여 쓰므로, 그 노드가 멈추면(일시정지) 같이 멈추고
+## 그 노드가 사라지면 같이 사라진다. 처음 크기는 -80dB(안 들림)이다.
+func make_loop_player(kind: StringName) -> AudioStreamPlayer:
+	var stream: AudioStream = null
+	match kind:
+		&"leaf_rub":
+			stream = _looped(_load_or_generate(LOOP_LEAF_RUB_PATH, _make_rub_loop()))
+		_:
+			push_warning("등록되지 않은 반복음: %s" % kind)
+	var player := AudioStreamPlayer.new()
+	player.bus = "SFX"
+	player.stream = stream
+	player.volume_db = -80.0
+	return player
 
 
 ## 발소리·웅성거림 같은 반복 환경음. kind: steps / murmur
@@ -370,6 +390,36 @@ func _make_murmur_loop() -> AudioStreamWAV:
 		# 루프 이음매가 튀지 않도록 양 끝을 줄인다.
 		var edge: float = clampf(minf(t, duration - t) / 0.3, 0.0, 1.0)
 		_write_sample(data, i, smoothed * swell * edge * 0.12)
+	return _make_wav(data, true, 0, frames - 1)
+
+
+## 천으로 잎을 문지르는 "슥슥" 소리 루프. 중간 대역의 잡음에 문지르는 박자(초당 6번)를 얹는다.
+## 이음매에서 튀지 않도록 끝부분을 처음에 겹쳐 섞는다.
+func _make_rub_loop() -> AudioStreamWAV:
+	var duration: float = 1.0
+	var frames: int = int(MIX_RATE * duration)
+	var fade: int = int(MIX_RATE * 0.08)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261011
+	var raw := PackedFloat32Array()
+	raw.resize(frames + fade)
+	var low: float = 0.0
+	var high: float = 0.0
+	for i: int in frames + fade:
+		var noise: float = rng.randf_range(-1.0, 1.0)
+		low = lerpf(low, noise, 0.45)   # 아주 높은 쉿 소리를 깎는다
+		high = lerpf(high, low, 0.04)   # 웅 하는 낮은 소리를 뺀다
+		var t: float = float(i) / MIX_RATE
+		var stroke: float = 0.55 + 0.45 * absf(sin(PI * 6.0 * t))
+		raw[i] = (low - high) * stroke
+	var data := PackedByteArray()
+	data.resize(frames * 2)
+	for i: int in frames:
+		var sample: float = raw[i]
+		if i < fade:
+			var w: float = float(i) / float(fade)
+			sample = raw[i] * w + raw[frames + i] * (1.0 - w)
+		_write_sample(data, i, sample * 0.55)
 	return _make_wav(data, true, 0, frames - 1)
 
 

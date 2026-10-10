@@ -24,6 +24,10 @@ const CURSOR_SPEED: float = 620.0
 const BRUSH_RADIUS: float = 34.0
 const GAUGE_RECT: Rect2 = Rect2(1052.0, 110.0, 24.0, 420.0)
 const SAFE_RATIO: float = 0.75
+## 문지르는 소리. 이 속도(px/초)에서 가장 크게 들리고, 소리 크기는 부드럽게 따라간다.
+const RUB_LOUD_SPEED: float = 1800.0
+const RUB_MAX_DB: float = -6.0
+const RUB_FOLLOW: float = 14.0
 
 const LEAF_COLOR: Color = Color(0.388, 0.62, 0.345)
 const LEAF_EDGE: Color = Color(0.255, 0.44, 0.235)
@@ -41,6 +45,8 @@ var _speed: float = 0.0
 var _bruise: float = 0.0
 var _rubbing: bool = false
 var _faint_hint_shown: bool = false
+var _rub_sound: AudioStreamPlayer = null
+var _rub_gain: float = 0.0
 
 
 func _setup() -> void:
@@ -48,6 +54,8 @@ func _setup() -> void:
 	_leaf = _build_leaf()
 	_place_stains()
 	_report()
+	_rub_sound = AudioManager.make_loop_player(&"leaf_rub")
+	add_child(_rub_sound)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -74,7 +82,26 @@ func _process(delta: float) -> void:
 	_bruise = maxf(_bruise - delta, 0.0)
 	if _rubbing:
 		_rub(moved)
+	_update_rub_sound(delta)
 	queue_redraw()
+
+
+## 잎 위를 문지르는 동안만 소리를 낸다. 빠를수록 크고 살짝 높게, 상한 동안은 소리가 끊긴다.
+func _update_rub_sound(delta: float) -> void:
+	if _rub_sound == null or _rub_sound.stream == null:
+		return
+	var on_leaf: bool = Geometry2D.is_point_in_polygon(_brush, _leaf)
+	var target: float = 0.0
+	if _rubbing and on_leaf and _bruise <= 0.0:
+		target = clampf(_speed / RUB_LOUD_SPEED, 0.0, 1.0)
+	_rub_gain = lerpf(_rub_gain, target, clampf(delta * RUB_FOLLOW, 0.0, 1.0))
+	if _rub_gain > 0.02:
+		if not _rub_sound.playing:
+			_rub_sound.play()
+		_rub_sound.volume_db = RUB_MAX_DB + linear_to_db(_rub_gain)
+		_rub_sound.pitch_scale = lerpf(0.85, 1.25, _rub_gain)
+	elif _rub_sound.playing:
+		_rub_sound.stop()
 
 
 func _rub(moved: float) -> void:
