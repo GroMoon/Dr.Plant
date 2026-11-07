@@ -172,6 +172,7 @@ func _on_dialogue_mutated(mutation: Dictionary) -> void:
 #   card(label, title, sub, 초)         장·에피소드 카드. 인자는 문자열 키, 안 쓰는 칸은 ""
 #   room(방)                            필드 씬 교체. 방 이름은 ROOMS
 #   player_at(위치) / player_hide()     플레이어 세우기(없으면 만든다) / 숨기기
+#   player_sit(켬)                      플레이어 앉기 / 일어서기(앉은 자세 시트가 있을 때만)
 #   tint(시간대, 초)                    방 전체 색조. 시간대는 TINTS
 #   npc(id, 보임)                       방 안 NPC 표시/숨김
 #   enable(조사지점 id, 켬)             조사 지점 켜고 끄기
@@ -239,6 +240,12 @@ func player_at(at: Vector2) -> void:
 func player_hide() -> void:
 	if _player != null:
 		_player.visible = false
+
+
+## 의사를 그 자리에 앉히거나 일으킨다(진료 중 책상 앞 등). 필드 조작이 시작되면 저절로 일어선다.
+func player_sit(on: bool) -> void:
+	if _player != null:
+		_player.set_sitting(on)
 
 
 func tint(preset: String, time: float) -> void:
@@ -352,6 +359,7 @@ func field(hint_key: String, exit_id: String) -> void:
 		_spawn_player(_room.spawn_point)
 	_dialogue.close()
 	_player.visible = true
+	_player.set_sitting(false)
 	_camera_follow = true
 	_camera.zoom = Vector2(FOLLOW_ZOOM, FOLLOW_ZOOM)
 	if not hint_key.is_empty():

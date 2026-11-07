@@ -47,6 +47,7 @@ $> wait(0.8)
 # ══════════════════════════════════════════════════════════════════════
 $> stage.room("clinic")
 $> stage.player_at(Vector2(536, 248))
+$> stage.player_sit(true)
 $> stage.tint("morning", 0.0)
 $> stage.cam_set(Vector2(627, 352), 1.6)
 $> stage.enable("sun_button", false)
@@ -80,6 +81,7 @@ $> stage.field("EP1_HINT_CLINIC", "door")
 # ── 환자2 ─────────────────────────────────────────────────────────────
 # 문에서 환자를 부른 뒤 원장은 책상 뒤 자리로 돌아간다.
 $> stage.player_at(Vector2(536, 248))
+$> stage.player_sit(true)
 $> stage.npc("Patient", true)
 $> stage.cam_set(Vector2(627, 352), 1.6)
 환자2: 지난번에 울렁거린다고 말씀드렸던 거, 많이 좋아졌어요~ 아직은 약이 필요해서, 처방받고 싶어요. [ID:EP1_P2_01]

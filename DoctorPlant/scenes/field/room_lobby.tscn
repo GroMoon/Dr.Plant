@@ -1,9 +1,18 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/field/field_room.gd" id="1_room"]
 [ext_resource type="Script" path="res://scripts/field/interactable.gd" id="2_interactable"]
 [ext_resource type="Script" path="res://scripts/field/plant_figure.gd" id="3_figure"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/hospital-robby.png" id="4_bg"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_01_tmp.png" id="npc_01"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_02_tmp.png" id="npc_02"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_03_tmp.png" id="npc_03"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_04_tmp.png" id="npc_04"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_05_tmp.png" id="npc_05"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_06_tmp.png" id="npc_06"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_07_tmp.png" id="npc_07"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_09_tmp.png" id="npc_09"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_10_tmp.png" id="npc_10"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1253_25x229_5"]
 size = Vector2(1253.25, 229.5)
@@ -126,6 +135,7 @@ shape = SubResource("RectangleShape2D_166_5x84")
 [node name="Seated1" type="Node2D" parent="Crowd"]
 position = Vector2(384.75, 390)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("npc_01")
 petal_color = Color(0.945, 0.694, 0.78, 1)
 coat_color = Color(0.827, 0.855, 0.867, 1)
 figure_scale = 1.6
@@ -133,6 +143,7 @@ figure_scale = 1.6
 [node name="Seated2" type="Node2D" parent="Crowd"]
 position = Vector2(510, 390)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("npc_02")
 petal_color = Color(0.867, 0.784, 0.953, 1)
 coat_color = Color(0.867, 0.839, 0.808, 1)
 figure_scale = 1.6
@@ -140,6 +151,7 @@ figure_scale = 1.6
 [node name="Seated3" type="Node2D" parent="Crowd"]
 position = Vector2(741, 390)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("npc_03")
 petal_color = Color(0.976, 0.855, 0.545, 1)
 coat_color = Color(0.816, 0.847, 0.827, 1)
 figure_scale = 1.6
@@ -147,6 +159,7 @@ figure_scale = 1.6
 [node name="Seated4" type="Node2D" parent="Crowd"]
 position = Vector2(866.25, 390)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("npc_04")
 petal_color = Color(0.784, 0.898, 0.788, 1)
 coat_color = Color(0.859, 0.843, 0.812, 1)
 figure_scale = 1.6
@@ -154,6 +167,7 @@ figure_scale = 1.6
 [node name="Seated5" type="Node2D" parent="Crowd"]
 position = Vector2(447.75, 472.5)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("npc_05")
 petal_color = Color(0.945, 0.757, 0.663, 1)
 coat_color = Color(0.827, 0.855, 0.867, 1)
 figure_scale = 1.6
@@ -161,6 +175,7 @@ figure_scale = 1.6
 [node name="Seated6" type="Node2D" parent="Crowd"]
 position = Vector2(803.25, 472.5)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("npc_06")
 petal_color = Color(0.816, 0.878, 0.969, 1)
 coat_color = Color(0.867, 0.839, 0.808, 1)
 figure_scale = 1.6
@@ -168,6 +183,7 @@ figure_scale = 1.6
 [node name="Walker1" type="Node2D" parent="Crowd"]
 position = Vector2(997.5, 480)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("npc_07")
 petal_color = Color(0.937, 0.729, 0.816, 1)
 coat_color = Color(0.949, 0.945, 0.933, 1)
 figure_scale = 1.6
@@ -175,6 +191,7 @@ figure_scale = 1.6
 [node name="Walker2" type="Node2D" parent="Crowd"]
 position = Vector2(1080, 525)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("npc_09")
 petal_color = Color(0.843, 0.906, 0.749, 1)
 coat_color = Color(0.902, 0.898, 0.886, 1)
 figure_scale = 1.6
@@ -182,6 +199,7 @@ figure_scale = 1.6
 [node name="Walker3" type="Node2D" parent="Crowd"]
 position = Vector2(1140, 465)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("npc_10")
 petal_color = Color(0.976, 0.855, 0.639, 1)
 coat_color = Color(0.949, 0.945, 0.933, 1)
 figure_scale = 1.6

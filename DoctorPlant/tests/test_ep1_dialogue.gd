@@ -208,6 +208,9 @@ class RecordingStage extends EpisodePlayer:
 	func player_hide() -> void:
 		calls.append(["player_hide"])
 
+	func player_sit(on: bool) -> void:
+		calls.append(["player_sit", on])
+
 	func tint(preset: String, time: float) -> void:
 		assert(TINTS.has(preset), "알 수 없는 색조: %s" % preset)
 		calls.append(["tint", preset, time])
