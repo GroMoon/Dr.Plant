@@ -1,7 +1,19 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/dialogue_box.gd" id="1_box"]
 [ext_resource type="Script" path="res://scripts/ui/typing_label.gd" id="2_label"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_portrait"]
+bg_color = Color(0.949, 0.957, 0.937, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.353, 0.49, 0.4, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="DialogueBox" type="Control"]
 anchor_right = 1.0
@@ -30,17 +42,42 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 28
 theme_override_constants/margin_bottom = 20
 
-[node name="Rows" type="VBoxContainer" parent="Box/Margin"]
+[node name="Content" type="HBoxContainer" parent="Box/Margin"]
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Portrait" type="Panel" parent="Box/Margin/Content"]
+visible = false
+clip_contents = true
+custom_minimum_size = Vector2(148, 184)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_portrait")
+
+[node name="Picture" type="TextureRect" parent="Box/Margin/Content/Portrait"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Rows" type="VBoxContainer" parent="Box/Margin/Content"]
+size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Speaker" type="Label" parent="Box/Margin/Rows"]
+[node name="Speaker" type="Label" parent="Box/Margin/Content/Rows"]
 theme_type_variation = &"SpeakerLabel"
 theme_override_colors/font_color = Color(0.945, 0.957, 0.898, 1)
 theme_override_font_sizes/font_size = 24
 text = "SYSTEM"
 
-[node name="Body" type="Label" parent="Box/Margin/Rows"]
+[node name="Body" type="Label" parent="Box/Margin/Content/Rows"]
 size_flags_vertical = 3
 autowrap_mode = 3
 script = ExtResource("2_label")

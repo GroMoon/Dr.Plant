@@ -1,6 +1,7 @@
 extends Control
 class_name DialogueBox
-## 비주얼 노벨 대사창. 화자 이름 + 본문 + 진행 화살표.
+## 비주얼 노벨 대사창. 얼굴창(원화) + 화자 이름 + 본문 + 진행 화살표.
+## 얼굴창은 원화가 있는 화자(CharacterArt.PORTRAITS)일 때만 보인다.
 ## Dialogue Manager 가 돌려준 대사 한 줄(DialogueLine)을 보여준다.
 ## 본문은 TypingLabel 이라 설정의 텍스트 속도·크기가 그대로 적용된다.
 
@@ -13,8 +14,10 @@ const SPEAKER_COLORS: Dictionary = {
 }
 const SPEAKER_COLOR_DEFAULT: Color = Color(0.945, 0.957, 0.898)
 
-@onready var _speaker: Label = $Box/Margin/Rows/Speaker
-@onready var _body: TypingLabel = $Box/Margin/Rows/Body
+@onready var _portrait: Control = $Box/Margin/Content/Portrait
+@onready var _picture: TextureRect = $Box/Margin/Content/Portrait/Picture
+@onready var _speaker: Label = $Box/Margin/Content/Rows/Speaker
+@onready var _body: TypingLabel = $Box/Margin/Content/Rows/Body
 @onready var _arrow: Label = $Arrow
 
 var _line: DialogueLine = null
@@ -52,6 +55,9 @@ func close() -> void:
 
 func _render() -> void:
 	var speaker: String = _line.character
+	var picture: Texture2D = CharacterArt.portrait(speaker)
+	_portrait.visible = picture != null
+	_picture.texture = picture
 	_speaker.visible = not speaker.is_empty()
 	if _speaker.visible:
 		_speaker.text = tr(speaker, Localization.DIALOGUE_CONTEXT)
