@@ -8,6 +8,7 @@ extends Node
 signal flag_changed(flag: String, value: Variant)
 
 var chapter: int = 1
+var episode: int = 1
 var checkpoint: String = ""
 var playtime: float = 0.0
 
@@ -34,6 +35,7 @@ func flags() -> Dictionary:
 func reset() -> void:
 	_flags.clear()
 	chapter = 1
+	episode = 1
 	checkpoint = ""
 	playtime = 0.0
 
@@ -47,6 +49,7 @@ func load_from_slot(slot: int) -> void:
 	if data.is_empty():
 		return
 	chapter = int(data.get("chapter", 1))
+	episode = int(data.get("episode", 1))
 	checkpoint = String(data.get("checkpoint", ""))
 	playtime = float(data.get("playtime", 0.0))
 	var saved_flags: Variant = data.get("flags", {})
@@ -61,6 +64,7 @@ func save_to_slot(scene_path: String) -> void:
 		return
 	var data: Dictionary = SaveSystem.get_slot_data(slot).duplicate(true)
 	data["chapter"] = chapter
+	data["episode"] = episode
 	data["scene"] = scene_path
 	data["checkpoint"] = checkpoint
 	data["playtime"] = playtime

@@ -57,7 +57,10 @@ func _slot_text(slot: int) -> String:
 	var data: Dictionary = SaveSystem.get_slot_data(slot)
 	if data.is_empty():
 		return "%s    —    %s" % [label, tr("SLOT_EMPTY")]
-	var chapter: String = tr("SLOT_CHAPTER").format([int(data.get("chapter", 1))])
+	var chapter: String = "%s · %s" % [
+		tr("SLOT_CHAPTER").format([int(data.get("chapter", 1))]),
+		tr("SLOT_EPISODE").format([int(data.get("episode", 1))]),
+	]
 	var playtime: String = tr("SLOT_PLAYTIME").format([SaveSystem.format_playtime(float(data.get("playtime", 0.0)))])
 	return "%s    %s    %s    %s" % [label, chapter, playtime, String(data.get("saved_at", ""))]
 

@@ -91,7 +91,7 @@ move_down={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://dialogue/ch1/ep1.dialogue")
+locale/translations_pot_files=PackedStringArray("res://dialogue/ch1/ep1.dialogue", "res://dialogue/ch1/ep2.dialogue")
 locale/fallback="ko"
 
 [rendering]

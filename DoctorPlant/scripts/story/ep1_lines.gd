@@ -59,8 +59,9 @@ const DIALOGUE: Dictionary = {
 		"알림": "Announcement",
 		"환자1": "Patient 1",
 		"환자2": "Patient 2",
-		"직원1": "Staff 1",
-		"직원2": "Staff 2",
+		"프리온": "Frion",
+		"그리아": "Gria",
+		"안젤리카": "Angelica",
 
 		# ── 장면 2 : 진료실 / 환자1 ────────────────────────────────
 		"EP1_P1_01": "Good morning, doctor.",
@@ -81,6 +82,14 @@ const DIALOGUE: Dictionary = {
 		"EP1_P2_PRESCRIBE_NO": "Do not prescribe",
 		"EP1_P2_02": "Yes~ thank you.",
 
+		# ── 장면 2 : 진료실 / 프리온 ───────────────────────────────
+		"EP1_FRION_01": "Good morning, doctor!",
+		"EP1_FRION_02": "I'm doing so much better, right? I hardly cough at all now! Hehe.",
+		"EP1_SYS_NEED_EXAM_2": "An examination is always required before prescribing.",
+		"EP1_FRION_PRESCRIBE_Q": "Prescribe medication?",
+		"EP1_FRION_PRESCRIBE_YES": "Prescribe",
+		"EP1_FRION_PRESCRIBE_NO": "Do not prescribe",
+
 		# ── 장면 2 : 해바라기 ──────────────────────────────────────
 		"EP1_NOTICE_SUNBATH": "Ten minutes until Sunbathing.",
 		"EP1_SYS_AFTERNOON": "2 PM. The sunlight reaching into the clinic grows stronger. You want to open the window and bask in it.",
@@ -91,9 +100,9 @@ const DIALOGUE: Dictionary = {
 		"EP1_SYS_SUNBATH_3": "A warm energy fills you.",
 
 		# ── 장면 3 : 병원 내부(저녁) ───────────────────────────────
-		"EP1_STAFF1_01": "How busy must tomorrow be, for today to have been this quiet?",
-		"EP1_STAFF1_02": "Ugh, brace yourself and see you tomorrow, director~",
-		"EP1_STAFF2_01": "Good work today~",
+		"EP1_GRIA_01": "How busy must tomorrow be, for today to have been this quiet?",
+		"EP1_GRIA_02": "Ugh, brace yourself and see you tomorrow, doctor~",
+		"EP1_ANGELICA_01": "Good work today~",
 		"EP1_SYS_TIRED": "Fatigue washes over you.",
 
 		# ── 조사 대사 (진료실) ─────────────────────────────────────
@@ -110,11 +119,11 @@ const DIALOGUE: Dictionary = {
 		"EP1_SYS_SCHEDULER": "You check today's schedule. Every day at 2 PM it reads 'Sunbathing'.",
 
 		# ── 말풍선 혼잣말 (저녁 로비) ──────────────────────────────
-		"EP1_CHAT_STAFF1_01": "Seen tomorrow's bookings? Ugh, it's already packed.",
-		"EP1_CHAT_STAFF1_02": "The sun was lovely at Sunbathing today, wasn't it~",
-		"EP1_CHAT_STAFF1_03": "Go home and get some rest too, director!",
-		"EP1_CHAT_STAFF2_01": "I watered all the pots.",
-		"EP1_CHAT_STAFF2_02": "Haaah... my leaves feel heavy today.",
+		"EP1_CHAT_GRIA_01": "Seen tomorrow's bookings? Ugh, it's already packed.",
+		"EP1_CHAT_GRIA_02": "The sun was lovely at Sunbathing today, wasn't it~",
+		"EP1_CHAT_GRIA_03": "Go home and get some rest too, doctor!",
+		"EP1_CHAT_ANGELICA_01": "I watered all the pots.",
+		"EP1_CHAT_ANGELICA_02": "Haaah... my leaves feel heavy today.",
 		"EP1_CHAT_SEATED1_01": "The doctor's medicine really works...",
 		"EP1_CHAT_SEATED1_02": "I'll come again tomorrow. And the day after.",
 		"EP1_CHAT_SEATED2_01": "......",
@@ -129,7 +138,7 @@ const DIALOGUE: Dictionary = {
 		"EP1_CHAT_WALKER1_02": "The sofas here are so soft.",
 		"EP1_CHAT_WALKER2_01": "......",
 		"EP1_CHAT_WALKER3_01": "It's time for water...",
-		"EP1_CHAT_WALKER3_02": "That's the director, they say. That one.",
+		"EP1_CHAT_WALKER3_02": "That's the doctor, they say. That one.",
 		"EP1_SYS_CALL_NEXT": "You call in the next patient.",
 	},
 }

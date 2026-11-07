@@ -7,6 +7,7 @@ extends Node
 ## 각 테이블은 STRINGS(화면 문구), DIALOGUE(대본 번역), DIALOGUE_PATH(대본 경로)를 가진다.
 const EPISODE_TABLES: Array = [
 	preload("res://scripts/story/ep1_lines.gd"),
+	preload("res://scripts/story/ep2_lines.gd"),
 	preload("res://scripts/minigame/minigame_lines.gd"),
 ]
 
@@ -34,6 +35,7 @@ const STRINGS: Dictionary = {
 		"SLOT_EMPTY": "새로 시작",
 		"SLOT_LABEL": "저장소 {0}",
 		"SLOT_CHAPTER": "챕터 {0}",
+		"SLOT_EPISODE": "{0}화",
 		"SLOT_PLAYTIME": "플레이 시간 {0}",
 		"SETTINGS_TITLE": "설정",
 		"SETTINGS_BGM": "배경음",
@@ -80,6 +82,7 @@ const STRINGS: Dictionary = {
 		"SLOT_EMPTY": "New Game",
 		"SLOT_LABEL": "Slot {0}",
 		"SLOT_CHAPTER": "Chapter {0}",
+		"SLOT_EPISODE": "Ep. {0}",
 		"SLOT_PLAYTIME": "Playtime {0}",
 		"SETTINGS_TITLE": "Settings",
 		"SETTINGS_BGM": "Music",

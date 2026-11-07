@@ -11,6 +11,7 @@ script = ExtResource("1_episode")
 dialogue = ExtResource("2_data")
 scene_path = "res://scenes/ch1/ep1.tscn"
 chapter = 1
+next_scene = "res://scenes/ch1/ep2.tscn"
 
 [node name="World" type="Node2D" parent="."]
 

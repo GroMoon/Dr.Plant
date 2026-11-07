@@ -21,6 +21,17 @@ const ROOMS: Dictionary = {
 ## 대본에서 전면 연출 씬을 이름으로 부른다: stage.view_open("sunbathing", 1.2)
 const VIEWS: Dictionary = {
 	"sunbathing": "res://scenes/ch1/sunbathing_view.tscn",
+	"sunbathing_day2": "res://scenes/ch1/sunbathing_view_day2.tscn",
+}
+## 인물 도형(PlantFigure) 겉모습. 대본에서 stage.npc_look("Patient", "frion") 처럼 부른다.
+## 한 진료실 NPC 를 환자마다 다르게 보이게 한다. 값은 PlantFigure 속성 이름 → 값.
+const LOOKS: Dictionary = {
+	"patient1": {"petal_color": Color(0.784, 0.867, 0.973), "coat_color": Color(0.886, 0.878, 0.839)},
+	"patient2": {"petal_color": Color(0.945, 0.694, 0.78), "coat_color": Color(0.835, 0.871, 0.906)},
+	"patient3": {"petal_color": Color(0.792, 0.722, 0.933), "coat_color": Color(0.886, 0.878, 0.839)},
+	"patient4": {"petal_color": Color(0.957, 0.62, 0.42), "coat_color": Color(0.82, 0.851, 0.82)},
+	# 프리지아: 크림색 꽃잎, 베이지 카디건 (Notion 원화)
+	"frion": {"petal_color": Color(0.988, 0.957, 0.82), "center_color": Color(0.957, 0.808, 0.333), "coat_color": Color(0.922, 0.875, 0.784)},
 }
 ## 시간대 색조. 대본에서 stage.tint("morning", 초) 처럼 부른다.
 const TINTS: Dictionary = {
@@ -45,6 +56,8 @@ signal advance_requested
 @export var scene_path: String = ""
 ## 저장 슬롯에 기록할 챕터 번호.
 @export var chapter: int = 1
+## 저장 슬롯에 기록할 화 번호.
+@export var episode: int = 1
 ## 에피소드가 끝나면 갈 씬. 비우면 타이틀로 돌아간다.
 @export var next_scene: String = ""
 
@@ -84,7 +97,8 @@ func _ready() -> void:
 	DialogueManager.mutated.connect(_on_dialogue_mutated)
 	StoryState.load_from_slot(SaveSystem.current_slot)
 	StoryState.chapter = chapter
-	AudioManager.stop_bgm()
+	StoryState.episode = episode
+	AudioManager.stop_bgm(0.8)
 	_run()
 
 
@@ -174,6 +188,7 @@ func _on_dialogue_mutated(mutation: Dictionary) -> void:
 #   player_at(위치) / player_hide()     플레이어 세우기(없으면 만든다) / 숨기기
 #   tint(시간대, 초)                    방 전체 색조. 시간대는 TINTS
 #   npc(id, 보임)                       방 안 NPC 표시/숨김
+#   npc_look(id, 모습)                  방 안 NPC 겉모습 바꾸기. 모습은 LOOKS
 #   enable(조사지점 id, 켬)             조사 지점 켜고 끄기
 #   cam_set(위치, 줌)                   카메라 즉시 이동
 #   cam_move(위치, 초, 줌=유지)         카메라 이동 연출
@@ -181,7 +196,10 @@ func _on_dialogue_mutated(mutation: Dictionary) -> void:
 #   fade_in(초) / fade_out(초)          암전 풀기 / 암전
 #   sfx(id)                             효과음
 #   amb_start(id, dB) / amb_stop(id)    반복 환경음
-#   minigame(튜토리얼, 미니게임="")     진찰 미니게임. 미니게임 id 를 비우면 무작위(MinigameHost.GAMES)
+#   bgm(id, 초) / bgm_stop(초)          BGM 켜기(페이드 인) / 끄기(페이드 아웃). id 는 AudioManager.play_bgm
+#   minigame(튜토리얼, 미니게임="", 제한시간=0)
+#                                       진찰 미니게임. 미니게임 id 를 비우면 무작위(MinigameHost.GAMES).
+#                                       제한 시간(초)을 주면 그 안에 못 끝낼 때 실패로 닫힌다(어려운 진찰)
 #   field(안내 키, 나가는 지점 id)      필드 조작 구간. 조사하면 inspect_<id> 구간 실행
 #   chatter(켬)                         필드 인물 혼잣말 말풍선. 인물별 대사는 chatter_<노드 이름 소문자>
 #   view_open(연출, 초) / view_close(초)  전면 연출 씬. 연출 이름은 VIEWS
@@ -276,6 +294,22 @@ func npc(id: String, shown: bool) -> void:
 		(target as CanvasItem).visible = shown
 
 
+func npc_look(id: String, look: String) -> void:
+	if _room == null:
+		return
+	if not LOOKS.has(look):
+		push_error("알 수 없는 모습: %s" % look)
+		return
+	var target: Node = _room.get_node_or_null(NodePath("Npcs/%s" % id))
+	if not (target is PlantFigure):
+		push_warning("모습을 바꿀 NPC 를 찾을 수 없다: %s" % id)
+		return
+	var values: Dictionary = LOOKS[look]
+	for property: String in values.keys():
+		target.set(property, values[property])
+	(target as PlantFigure).queue_redraw()
+
+
 func enable(id: String, on: bool) -> void:
 	if _room == null:
 		return
@@ -331,12 +365,21 @@ func amb_stop(id: String) -> void:
 	AudioManager.stop_ambience(StringName(id))
 
 
-func minigame(tutorial: bool, game_id: String = "") -> void:
+func bgm(id: String, time: float = 1.5) -> void:
+	AudioManager.play_bgm(StringName(id), time)
+
+
+func bgm_stop(time: float = 1.5) -> void:
+	AudioManager.stop_bgm(time)
+
+
+func minigame(tutorial: bool, game_id: String = "", time_limit: float = 0.0) -> void:
 	_dialogue.close()
 	_prompt.hide()
 	_minigame = MINIGAME_SCENE.instantiate()
 	_minigame.set("tutorial", tutorial)
 	_minigame.set("game_id", game_id)
+	_minigame.set("time_limit", time_limit)
 	_minigame_layer.add_child(_minigame)
 	await _minigame.finished
 	_minigame.queue_free()
@@ -517,11 +560,16 @@ func _on_focus_changed(target: Interactable) -> void:
 	_prompt.show()
 
 
+## 에피소드를 마친다. 다음 화가 있으면 그 화부터 이어 하도록 다음 씬을 저장한다.
 func _leave() -> void:
 	AudioManager.stop_all_ambience()
-	StoryState.checkpoint = "ep1_end"
-	StoryState.save_to_slot(scene_path)
-	var destination: String = next_scene if not next_scene.is_empty() else TITLE_SCENE
-	if destination == TITLE_SCENE:
+	if next_scene.is_empty():
+		StoryState.checkpoint = "%s_end" % scene_path.get_file().get_basename()
+		StoryState.save_to_slot(scene_path)
 		AudioManager.play_bgm_title()
-	SceneRouter.change_scene(destination)
+		SceneRouter.change_scene(TITLE_SCENE)
+		return
+	StoryState.checkpoint = ""
+	StoryState.episode = episode + 1
+	StoryState.save_to_slot(next_scene)
+	SceneRouter.change_scene(next_scene)

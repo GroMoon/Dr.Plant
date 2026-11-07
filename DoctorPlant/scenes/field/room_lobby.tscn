@@ -194,20 +194,20 @@ color = Color(1, 1, 1, 0)
 
 [node name="Npcs" type="Node2D" parent="."]
 
-[node name="Staff1" type="Node2D" parent="Npcs"]
+[node name="Gria" type="Node2D" parent="Npcs"]
 visible = false
 position = Vector2(570, 313.5)
 script = ExtResource("3_figure")
-petal_color = Color(0.847, 0.925, 0.863, 1)
-coat_color = Color(0.937, 0.953, 0.945, 1)
+petal_color = Color(0.969, 0.682, 0.616, 1)
+coat_color = Color(0.953, 0.804, 0.812, 1)
 figure_scale = 1.6
 
-[node name="Staff2" type="Node2D" parent="Npcs"]
+[node name="Angelica" type="Node2D" parent="Npcs"]
 visible = false
 position = Vector2(678.75, 321)
 script = ExtResource("3_figure")
-petal_color = Color(0.976, 0.878, 0.729, 1)
-coat_color = Color(0.937, 0.953, 0.945, 1)
+petal_color = Color(0.98, 0.961, 0.878, 1)
+coat_color = Color(0.953, 0.804, 0.812, 1)
 figure_scale = 1.6
 
 [node name="Interactables" type="Node2D" parent="."]
@@ -225,5 +225,22 @@ shape = SubResource("CircleShape2D_r46")
 [node name="Marker" type="Polygon2D" parent="Interactables/ExitDoor"]
 modulate = Color(1, 1, 1, 0.35)
 position = Vector2(0, -57)
+color = Color(1, 0.898, 0.494, 1)
+polygon = PackedVector2Array(0, 16, -14, -8, 14, -8)
+
+[node name="ClinicDoor" type="Area2D" parent="Interactables"]
+position = Vector2(945, 240)
+script = ExtResource("2_interactable")
+id = "clinic_door"
+label_key = "EP2_OBJ_CLINIC_DOOR"
+enabled = false
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/ClinicDoor"]
+position = Vector2(0, 10)
+shape = SubResource("CircleShape2D_r46")
+
+[node name="Marker" type="Polygon2D" parent="Interactables/ClinicDoor"]
+modulate = Color(1, 1, 1, 0.35)
+position = Vector2(0, -24)
 color = Color(1, 0.898, 0.494, 1)
 polygon = PackedVector2Array(0, 16, -14, -8, 14, -8)

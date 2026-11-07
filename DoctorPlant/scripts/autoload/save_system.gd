@@ -41,6 +41,7 @@ func create_slot(slot: int) -> Dictionary:
 	var data: Dictionary = {
 		"version": SAVE_VERSION,
 		"chapter": 1,
+		"episode": 1,
 		"scene": "res://scenes/ch1/ep1.tscn",
 		"playtime": 0.0,
 		"checkpoint": "",
