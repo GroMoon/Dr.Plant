@@ -76,12 +76,13 @@ SYSTEM: 약을 처방해줄까? [ID:EP1_P1_PRESCRIBE_Q]
 $> wait(0.6)
 $> stage.save("ep1_s2_clinic")
 
-# ── 진료실 둘러보기 (컴퓨터 / 액자A / 액자B / 스케줄러 / 문) ──────────
-# 조사 대사는 아래 inspect_* 구간. 문을 조사하면 다음 환자로 넘어간다.
-$> stage.field("EP1_HINT_CLINIC", "door")
+# ── 진료실 둘러보기 (컴퓨터 / 액자A / 액자B / 스케줄러) ───────────────
+# 조사 대사는 아래 inspect_* 구간. 컴퓨터에서 "다음 환자 호출"을 고르면 다음 환자로 넘어간다
+# (원문은 "문 - 다음 환자 호출". 11-07 사용자 요청으로 컴퓨터에서 부른다).
+$> stage.field("EP1_HINT_CLINIC", "call_next")
 
 # ── 환자2 ─────────────────────────────────────────────────────────────
-# 문에서 환자를 부른 뒤 의사는 책상 뒤 자리로 돌아간다.
+# 컴퓨터로 환자를 부른 뒤 의사는 책상 뒤 자리로 돌아가 앉는다.
 $> stage.player_at(Vector2(536, 248))
 $> stage.player_sit(true)
 $> stage.npc_look("Patient", "patient2")
@@ -100,7 +101,7 @@ SYSTEM: 약을 처방해줄까? [ID:EP1_P2_PRESCRIBE_Q]
 =>< patient_leaves
 
 # ── 다음 환자 호출 → 프리온 ───────────────────────────────────────────
-$> stage.field("EP1_HINT_CLINIC", "door")
+$> stage.field("EP1_HINT_CLINIC", "call_next")
 $> stage.player_at(Vector2(536, 248))
 $> stage.player_sit(true)
 $> stage.npc_look("Patient", "frion")
@@ -133,7 +134,6 @@ $> stage.fade_in(1.4)
 # ── 14시. 해바라기 ────────────────────────────────────────────────────
 $> stage.tint("afternoon", 2.0)
 SYSTEM: 14시. 진료실 내부로 들어오는 햇빛이 강해진다. 창문을 열고 햇빛을 만끽하고 싶어진다. [ID:EP1_SYS_AFTERNOON]
-$> stage.enable("door", false)
 $> stage.enable("sun_button", true)
 $> stage.save("ep1_s2_sunbathing")
 $> stage.field("EP1_HINT_WINDOW", "sun_button")
@@ -201,6 +201,9 @@ $> stage.sfx("door_close")
 # 화면 내용은 design/requirements/ch1/06-clinic-objects.md "1화" (Claude 작성).
 ~ inspect_computer
 SYSTEM: 진료실 컴퓨터. 화면에 몇 가지 항목이 떠 있다. [ID:EP1_SYS_COMPUTER]
+- 다음 환자 호출 [if stage.can_call_next() /] [ID:EP1_OPT_CALL_NEXT]
+	SYSTEM: 다음 환자를 호출했다. [ID:EP1_SYS_CALL_NEXT]
+	$> stage.call_next()
 - TODAY 환자 리스트 [ID:EP1_OPT_PATIENT_LIST]
 	SYSTEM: TODAY 환자 리스트. 오전 예약 세 명, 오후 예약은 없다. [ID:EP1_SYS_PATIENT_LIST]
 	SYSTEM: 초진 — 두통, 입맛 없음. 재진 — 울렁거림. 재진 — 프리온 님, 기침. [ID:EP1_SYS_PATIENT_LIST_2]
@@ -230,9 +233,6 @@ SYSTEM: 액자 B. 식물 해부도가 걸려 있다. [ID:EP1_SYS_FRAME_B]
 SYSTEM: 오늘 스케줄을 확인했다. 오후 2시마다 '해바라기'라고 적혀 있다. [ID:EP1_SYS_SCHEDULER]
 => END
 
-~ inspect_door
-SYSTEM: 다음 환자를 호출했다. [ID:EP1_SYS_CALL_NEXT]
-=> END
 
 # ══════════════════════════════════════════════════════════════════════
 # 말풍선 혼잣말 (장면 3 저녁 로비)

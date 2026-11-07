@@ -104,6 +104,7 @@ const DIALOGUE: Dictionary = {
 		"EP2_SYS_INTERNET": "The internet. Today's news is up.",
 		"EP2_SYS_INTERNET_2": "\"'Anxiety' Patients Double in a Week in the Next City... Cause Still Unknown\"",
 		"EP2_SYS_INTERNET_3": "\"Plant City Sports Day: 'Longest Sunbathing Stand' Again Draws the Most Entrants\"",
+		"EP2_OPT_CALL_NEXT": "Call the next patient",
 		"EP2_OPT_CLOSE": "Close",
 		"EP2_SYS_FRAME_A": "Frame A. The medical license. ...When did I even get this? I can't quite remember.",
 		"EP2_SYS_FRAME_B": "Frame B. The plant anatomy chart. Beside the leaf, in small letters: 'where light comes and goes'.",

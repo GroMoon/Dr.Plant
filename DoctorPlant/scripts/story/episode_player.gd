@@ -45,6 +45,10 @@ const INSPECT_CUE_PREFIX: String = "inspect_"
 ## chatter 명령이 켜지면 인물마다 대본의 이 접두사 + 노드 이름(소문자) 구간을 말풍선으로 중얼거린다.
 const CHATTER_CUE_PREFIX: String = "chatter_"
 
+## 진료실에서 다음 환자를 부를 때까지의 필드 구간: stage.field(안내, "call_next").
+## 조사 지점이 아니라 컴퓨터 메뉴의 "다음 환자 호출"(대본에서 stage.call_next())로 끝난다.
+const CALL_NEXT_EXIT: String = "call_next"
+
 const FOLLOW_ZOOM: float = 1.6
 
 signal advance_requested
@@ -84,6 +88,10 @@ var _minigame: Node = null
 var _chatter: FieldChatter = null
 var _camera_follow: bool = false
 var _field_active: bool = false
+## 지금 필드 구간이 끝나는 지점 id. 필드 구간이 아니면 비어 있다.
+var _field_exit: String = ""
+## 대본이 필드 구간을 끝내 달라고 했다(컴퓨터의 "다음 환자 호출").
+var _field_exit_requested: bool = false
 var _awaiting_advance: bool = false
 ## 대본에 넘겨주는 상태. 대본에서 `stage.` 으로 이 노드를 부른다.
 var _states: Array = []
@@ -203,6 +211,9 @@ func _on_dialogue_mutated(mutation: Dictionary) -> void:
 #                                       진찰 미니게임. 미니게임 id 를 비우면 무작위(MinigameHost.GAMES).
 #                                       제한 시간(초)을 주면 그 안에 못 끝낼 때 실패로 닫힌다(어려운 진찰)
 #   field(안내 키, 나가는 지점 id)      필드 조작 구간. 조사하면 inspect_<id> 구간 실행
+#                                       나가는 지점이 "call_next"면 컴퓨터의 "다음 환자 호출"로 끝난다
+#   call_next()                         다음 환자를 부르고 필드 구간을 끝낸다(컴퓨터 메뉴에서)
+#                                       메뉴 항목은 [if stage.can_call_next() /] 로 그때만 보인다
 #   chatter(켬)                         필드 인물 혼잣말 말풍선. 인물별 대사는 chatter_<노드 이름 소문자>
 #   view_open(연출, 초) / view_close(초)  전면 연출 씬. 연출 이름은 VIEWS
 #   save(체크포인트)                    진행 저장
@@ -407,19 +418,34 @@ func field(hint_key: String, exit_id: String) -> void:
 		_hint.text = "%s\n%s" % [tr(hint_key), tr("FIELD_MOVE_HINT")]
 		_hint.show()
 
+	_field_exit = exit_id
+	_field_exit_requested = false
 	while true:
 		_enable_field(true)
 		var target: Interactable = await _room.interaction_requested
 		_enable_field(false)
 		await _inspect(target)
-		if target.id == exit_id:
+		if target.id == exit_id or _field_exit_requested:
 			break
+	_field_exit = ""
+	_field_exit_requested = false
 
 	_hint.hide()
 	_prompt.hide()
 	_dialogue.close()
 	if _player != null:
 		_player.controllable = false
+
+
+## 지금이 다음 환자를 부를 수 있는 필드 구간인지. 대본의 컴퓨터 메뉴가 "다음 환자 호출"을 보일지 정한다.
+func can_call_next() -> bool:
+	return _field_exit == CALL_NEXT_EXIT
+
+
+## 다음 환자를 부른다. 컴퓨터 메뉴 대사가 끝나면 필드 구간이 끝나고 대본이 다음 환자로 넘어간다.
+func call_next() -> void:
+	if can_call_next():
+		_field_exit_requested = true
 
 
 ## 켜 두면 필드 구간에서 인물에게 다가갈 때 머리 위 말풍선으로 중얼거린다.

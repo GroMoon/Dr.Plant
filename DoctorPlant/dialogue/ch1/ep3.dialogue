@@ -61,7 +61,7 @@ SYSTEM: 처음보는 증상입니다. 약을 처방할 수 없습니다. [ID:EP3
 =>< patient_leaves
 
 # ── 다음 환자 호출 → 프리온 (몸살) ────────────────────────────────────
-$> stage.field("EP1_HINT_CLINIC", "door")
+$> stage.field("EP1_HINT_CLINIC", "call_next")
 $> stage.player_at(Vector2(536, 248))
 $> stage.player_sit(true)
 $> stage.npc_look("Patient", "frion")
@@ -85,7 +85,6 @@ $> stage.fade_in(1.4)
 # ── 14시. 해바라기 ────────────────────────────────────────────────────
 $> stage.tint("afternoon", 2.0)
 SYSTEM: 14시. 진료실 내부로 들어오는 햇빛이 강해진다. 창문을 열고 햇빛을 만끽하고 싶어진다. [ID:EP3_SYS_AFTERNOON]
-$> stage.enable("door", false)
 $> stage.enable("sun_button", true)
 $> stage.save("ep3_s2_sunbathing")
 $> stage.field("EP1_HINT_WINDOW", "sun_button")
@@ -157,6 +156,9 @@ $> stage.sfx("door_close")
 # 컴퓨터: 항목을 하나 읽으면 목록으로 돌아온다. "닫는다"를 고르면 끝난다.
 ~ inspect_computer
 SYSTEM: 진료실 컴퓨터. 화면에 몇 가지 항목이 떠 있다. [ID:EP3_SYS_COMPUTER]
+- 다음 환자 호출 [if stage.can_call_next() /] [ID:EP3_OPT_CALL_NEXT]
+	SYSTEM: 다음 환자를 호출했다. [ID:EP3_SYS_CALL_NEXT]
+	$> stage.call_next()
 - TODAY 환자 리스트 [ID:EP3_OPT_PATIENT_LIST]
 	SYSTEM: TODAY 환자 리스트. 오늘은 두 명뿐이다. [ID:EP3_SYS_PATIENT_LIST]
 	SYSTEM: 당일 접수 — 어르신, 얼굴이 상했다며 아침 일찍 오심. 재진 — 프리온 님, 몸살 기운. [ID:EP3_SYS_PATIENT_LIST_2]
@@ -186,6 +188,3 @@ SYSTEM: 액자 B. 식물 해부도. 잎이 타들어 가는 병은… 이 그림
 SYSTEM: 오늘 스케줄. 예약은 두 건뿐이다. 오후 2시, '해바라기'. [ID:EP3_SYS_SCHEDULER]
 => END
 
-~ inspect_door
-SYSTEM: 다음 환자를 호출했다. [ID:EP3_SYS_CALL_NEXT]
-=> END

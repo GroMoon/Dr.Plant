@@ -69,7 +69,7 @@ SYSTEM: 약을 처방해줄까? [ID:EP2_P3_PRESCRIBE_Q]
 $> wait(0.6)
 
 # ── 진료실 둘러보기 (물건 조사 대사는 아래 inspect_* 구간, 날마다 다르다) ──
-$> stage.field("EP1_HINT_CLINIC", "door")
+$> stage.field("EP1_HINT_CLINIC", "call_next")
 
 # ── 환자1 (재진) — 1화에서 처방했는지에 따라 대사가 다르다. 어느 쪽이든 두통은 나았다.
 $> stage.player_at(Vector2(536, 248))
@@ -95,7 +95,7 @@ SYSTEM: 약을 처방해줄까? [ID:EP2_P1_PRESCRIBE_Q]
 =>< patient_leaves
 
 # ── 다음 환자 호출 → 환자4 (초진) — 3화 환자5로 이어지는 낌새 ─────────
-$> stage.field("EP1_HINT_CLINIC", "door")
+$> stage.field("EP1_HINT_CLINIC", "call_next")
 $> stage.player_at(Vector2(536, 248))
 $> stage.player_sit(true)
 $> stage.npc_look("Patient", "patient4")
@@ -126,7 +126,6 @@ $> stage.fade_in(1.4)
 # ── 14시. 해바라기 — 설명 없이. 창밖은 어제와 같은 식물들 ──────────────
 $> stage.tint("afternoon", 2.0)
 SYSTEM: 14시. 오늘도 어김없이 햇빛이 진료실 깊숙이 들어온다. 창문을 열고 싶어진다. [ID:EP2_SYS_AFTERNOON]
-$> stage.enable("door", false)
 $> stage.enable("sun_button", true)
 $> stage.save("ep2_s2_sunbathing")
 $> stage.field("EP1_HINT_WINDOW", "sun_button")
@@ -189,6 +188,9 @@ $> stage.sfx("door_close")
 # 컴퓨터: 항목을 하나 읽으면 목록으로 돌아온다. "닫는다"를 고르면 끝난다.
 ~ inspect_computer
 SYSTEM: 진료실 컴퓨터. 화면에 몇 가지 항목이 떠 있다. [ID:EP2_SYS_COMPUTER]
+- 다음 환자 호출 [if stage.can_call_next() /] [ID:EP2_OPT_CALL_NEXT]
+	SYSTEM: 다음 환자를 호출했다. [ID:EP2_SYS_CALL_NEXT]
+	$> stage.call_next()
 - TODAY 환자 리스트 [ID:EP2_OPT_PATIENT_LIST]
 	SYSTEM: TODAY 환자 리스트. 오전 예약 세 명, 오후 예약은 빈칸 없이 빼곡하다. [ID:EP2_SYS_PATIENT_LIST]
 	SYSTEM: 초진 — 며칠째 설사. 재진 — 어제 온 두통 환자. 초진 — 불면, 잎 끝이 화끈거림. [ID:EP2_SYS_PATIENT_LIST_2]
@@ -218,9 +220,6 @@ SYSTEM: 액자 B. 식물 해부도. 잎 그림 옆에 작게 '빛이 드나드�
 SYSTEM: 오늘 스케줄. 오후 칸이 빼곡하다. 그 사이에도 오후 2시엔 어김없이 '해바라기'. [ID:EP2_SYS_SCHEDULER]
 => END
 
-~ inspect_door
-SYSTEM: 다음 환자를 호출했다. [ID:EP2_SYS_CALL_NEXT]
-=> END
 
 # ══════════════════════════════════════════════════════════════════════
 # 말풍선 혼잣말 (장면 1 아침 대기실)

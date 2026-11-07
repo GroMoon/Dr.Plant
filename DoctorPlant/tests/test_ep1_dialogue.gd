@@ -53,8 +53,8 @@ func test_full_run_reaches_end() -> void:
 	assert_true(spoken.has("EP1_FRION_02"), "프리온 진찰이 빠졌다.")
 	assert_eq(spoken[spoken.size() - 1], "EP1_SYS_TIRED")
 	assert_eq(stage.calls_named("field"), [
-		["EP1_HINT_CLINIC", "door"],
-		["EP1_HINT_CLINIC", "door"],
+		["EP1_HINT_CLINIC", "call_next"],
+		["EP1_HINT_CLINIC", "call_next"],
 		["EP1_HINT_WINDOW", "sun_button"],
 		["EP1_HINT_EXIT", "exit_door"],
 	])
@@ -72,7 +72,6 @@ func test_full_run_reaches_end() -> void:
 
 func test_inspect_cues_speak() -> void:
 	var stage := _new_stage()
-	assert_eq(await _walk("inspect_door", stage), PackedStringArray(["EP1_SYS_CALL_NEXT"]))
 	assert_eq(await _walk("inspect_frame_a", stage), PackedStringArray(["EP1_SYS_FRAME_A"]))
 	# 컴퓨터: 첫 줄이 선택지 질문. 환자 리스트를 읽으면 목록으로 돌아오고, "닫는다"(4번째)로 끝난다.
 	assert_eq(
@@ -83,4 +82,21 @@ func test_inspect_cues_speak() -> void:
 		await _walk("inspect_computer", stage, [2, 3]),
 		PackedStringArray(["EP1_SYS_COMPUTER", "EP1_SYS_INTERNET", "EP1_SYS_INTERNET_2", "EP1_SYS_INTERNET_3", "EP1_SYS_COMPUTER"])
 	)
+	stage.free()
+
+
+## 다음 환자는 문이 아니라 컴퓨터에서 부른다(11-07 사용자 요청).
+## "다음 환자 호출"은 부를 수 있는 필드 구간(field(…, "call_next"))에서만 목록 맨 위에 보인다.
+func test_computer_calls_next_patient() -> void:
+	var stage := _new_stage()
+	assert_false(stage.can_call_next(), "필드 구간이 아닌데 다음 환자를 부를 수 있다.")
+	stage.set("_field_exit", EPISODE_PLAYER.CALL_NEXT_EXIT)
+	assert_true(stage.can_call_next())
+	assert_eq(await _walk("inspect_computer", stage, [0]), PackedStringArray(["EP1_SYS_COMPUTER", "EP1_SYS_CALL_NEXT"]))
+	assert_true(bool(stage.get("_field_exit_requested")), "다음 환자를 불렀는데 필드 구간이 끝나지 않는다.")
+	# 해바라기 전처럼 다른 지점으로 끝나는 필드 구간에서는 부를 수 없다.
+	stage.set("_field_exit", "sun_button")
+	stage.set("_field_exit_requested", false)
+	stage.call_next()
+	assert_false(bool(stage.get("_field_exit_requested")))
 	stage.free()

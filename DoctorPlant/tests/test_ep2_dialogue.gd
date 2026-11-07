@@ -46,8 +46,8 @@ func test_full_run_reaches_end() -> void:
 	# 아침: 직접 대기실을 걸어 진료실 문으로 간다.
 	assert_eq(stage.calls_named("field"), [
 		["EP2_HINT_TO_CLINIC", "clinic_door"],
-		["EP1_HINT_CLINIC", "door"],
-		["EP1_HINT_CLINIC", "door"],
+		["EP1_HINT_CLINIC", "call_next"],
+		["EP1_HINT_CLINIC", "call_next"],
 		["EP1_HINT_WINDOW", "sun_button"],
 		["EP1_HINT_EXIT", "exit_door"],
 	])

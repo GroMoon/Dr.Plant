@@ -42,7 +42,7 @@ func test_full_run_reaches_end() -> void:
 	# 프리온 진찰 뒤에는 대본대로 처방 선택 없이 바로 해바라기 알림으로 넘어간다.
 	assert_eq(spoken[spoken.find("EP3_FRION_02") + 1], "EP3_NOTICE_SUNBATH")
 	assert_eq(stage.calls_named("field"), [
-		["EP1_HINT_CLINIC", "door"],
+		["EP1_HINT_CLINIC", "call_next"],
 		["EP1_HINT_WINDOW", "sun_button"],
 		["EP1_HINT_EXIT", "exit_door"],
 	])

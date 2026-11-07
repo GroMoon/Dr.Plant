@@ -84,6 +84,7 @@ const DIALOGUE: Dictionary = {
 		"EP3_SYS_INTERNET": "The internet. Today's news is up.",
 		"EP3_SYS_INTERNET_2": "\"Next City Reports Patients Whose Leaves Have Burned Black... Linked to Anxiety Cases?\"",
 		"EP3_SYS_INTERNET_3": "\"Health Authorities: 'The More Anxious You Feel, the More You Shouldn't Skip Sunbathing'\"",
+		"EP3_OPT_CALL_NEXT": "Call the next patient",
 		"EP3_OPT_CLOSE": "Close",
 		"EP3_SYS_FRAME_A": "Frame A. The medical license. The frame hung a little crooked, so you straightened it.",
 		"EP3_SYS_FRAME_B": "Frame B. The plant anatomy chart. An illness where leaves burn away... is nowhere on it.",

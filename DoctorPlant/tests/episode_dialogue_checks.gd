@@ -154,6 +154,7 @@ func _new_stage() -> RECORDING_STAGE:
 
 ## cue 부터 끝까지 진행하며 나온 대사의 ID 를 순서대로 돌려준다. 대기(wait)는 기다리지 않는다.
 ## 선택지는 picks 에 적힌 번호를 차례로 고르고, 다 쓰면 첫 번째를 고른다.
+## 번호는 화면에 보이는 선택지 기준이다(ChoiceBox 처럼 조건이 맞지 않는 [if ... /] 선택지는 뺀다).
 func _walk(cue: String, stage: EpisodePlayer, picks: Array[int] = []) -> PackedStringArray:
 	var states: Array = [{"stage": stage}]
 	var spoken: PackedStringArray = []
@@ -164,8 +165,9 @@ func _walk(cue: String, stage: EpisodePlayer, picks: Array[int] = []) -> PackedS
 		spoken.append(line.static_id)
 		var next_id: String = line.next_id
 		if not line.responses.is_empty():
+			var shown: Array = line.responses.filter(func(response: DialogueResponse) -> bool: return response.is_allowed)
 			var pick: int = remaining.pop_front() if not remaining.is_empty() else 0
-			next_id = (line.responses[pick] as DialogueResponse).next_id
+			next_id = (shown[pick] as DialogueResponse).next_id
 		line = await DialogueManager.get_next_dialogue_line(_dialogue, next_id, states, behaviour)
 	return spoken
 

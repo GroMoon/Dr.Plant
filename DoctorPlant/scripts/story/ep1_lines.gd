@@ -28,7 +28,7 @@ const STRINGS: Dictionary = {
 		"EP1_OBJ_SUN_BUTTON": "해바라기 단추",
 
 		# ── 필드 안내 ──────────────────────────────────────────────
-		"EP1_HINT_CLINIC": "진료실을 둘러보자. 문으로 다가가면 다음 환자를 부른다.",
+		"EP1_HINT_CLINIC": "진료실을 둘러보자. 컴퓨터에서 다음 환자를 부를 수 있다.",
 		"EP1_HINT_WINDOW": "창문으로 다가가 보자.",
 		"EP1_HINT_EXIT": "문 밖으로 나가 보자.",
 	},
@@ -46,7 +46,7 @@ const STRINGS: Dictionary = {
 		"EP1_OBJ_WINDOW": "Window",
 		"EP1_OBJ_SUN_BUTTON": "Sunbathing Button",
 
-		"EP1_HINT_CLINIC": "Look around the clinic. Step up to the door to call the next patient.",
+		"EP1_HINT_CLINIC": "Look around the clinic. You can call the next patient from the computer.",
 		"EP1_HINT_WINDOW": "Step up to the window.",
 		"EP1_HINT_EXIT": "Head out through the door.",
 	},
@@ -118,6 +118,7 @@ const DIALOGUE: Dictionary = {
 		"EP1_SYS_INTERNET": "The internet. Today's news is on the front page.",
 		"EP1_SYS_INTERNET_2": "\"Today's Sunbathing — 2 PM, Sunlight: Excellent\"",
 		"EP1_SYS_INTERNET_3": "\"Next City's Hospitals See Rise in Patients Reporting Anxiety for No Reason\" ...You skim the headline and move on.",
+		"EP1_OPT_CALL_NEXT": "Call the next patient",
 		"EP1_OPT_CLOSE": "Close",
 		"EP1_SYS_FRAME_A": "Frame A. A medical license hangs here.",
 		"EP1_SYS_FRAME_B": "Frame B. An anatomical chart of plants hangs here.",

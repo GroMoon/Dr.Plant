@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://scripts/field/field_room.gd" id="1_room"]
 [ext_resource type="Script" path="res://scripts/field/interactable.gd" id="2_interactable"]
@@ -56,9 +56,6 @@ radius = 50.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r36"]
 radius = 36.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_r44"]
-radius = 44.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_r48"]
 radius = 48.0
@@ -224,22 +221,6 @@ shape = SubResource("CircleShape2D_r36")
 [node name="Marker" type="Polygon2D" parent="Interactables/Scheduler"]
 modulate = Color(1, 1, 1, 0.35)
 position = Vector2(0, -45)
-color = Color(1, 0.898, 0.494, 1)
-polygon = PackedVector2Array(0, 16, -14, -8, 14, -8)
-
-[node name="Door" type="Area2D" parent="Interactables"]
-position = Vector2(570, 483.75)
-script = ExtResource("2_interactable")
-id = "door"
-label_key = "EP1_OBJ_DOOR"
-
-[node name="Shape" type="CollisionShape2D" parent="Interactables/Door"]
-position = Vector2(0, -71.25)
-shape = SubResource("CircleShape2D_r44")
-
-[node name="Marker" type="Polygon2D" parent="Interactables/Door"]
-modulate = Color(1, 1, 1, 0.35)
-position = Vector2(0, -61.5)
 color = Color(1, 0.898, 0.494, 1)
 polygon = PackedVector2Array(0, 16, -14, -8, 14, -8)
 
