@@ -89,6 +89,35 @@ func test_host_finishes_with_result() -> void:
 	assert_eq(MinigameHost.last_game_id, "pill")
 
 
+## 어려운 진찰: 제한 시간 안에 끝내지 못하면 판이 멈추고 실패 결과로 스스로 닫힌다.
+func test_host_time_limit_fails_and_closes() -> void:
+	var host := HOST_SCENE.instantiate() as MinigameHost
+	host.game_id = "leaf"
+	host.time_limit = 0.5
+	add_child_autofree(host)
+	watch_signals(host)
+	await wait_seconds(MinigameHost.READY_TIME + 0.2)
+	var game: Minigame = host.current_game()
+	assert_true(game.active, "준비 시간이 지나도 미니게임이 시작되지 않았다.")
+	await wait_seconds(0.5)
+	assert_false(game.active, "제한 시간이 지났는데 판이 멈추지 않았다.")
+	await wait_for_signal(host.finished, 5.0)
+	assert_signal_emitted(host, "finished")
+	var result: Dictionary = get_signal_parameters(host, "finished")[0]
+	assert_false(bool(result["complete"]))
+	assert_eq(result["game"], "leaf")
+
+
+func test_host_without_time_limit_does_not_fail() -> void:
+	var host := HOST_SCENE.instantiate() as MinigameHost
+	host.game_id = "leaf"
+	add_child_autofree(host)
+	watch_signals(host)
+	await wait_seconds(MinigameHost.READY_TIME + 1.0)
+	assert_true(host.current_game().active)
+	assert_signal_not_emitted(host, "finished")
+
+
 func test_every_game_runs_a_while() -> void:
 	for entry: Dictionary in MinigameHost.GAMES:
 		var game := (load(String(entry["scene"])) as PackedScene).instantiate() as Minigame

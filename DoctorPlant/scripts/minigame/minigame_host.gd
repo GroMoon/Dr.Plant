@@ -3,6 +3,7 @@ class_name MinigameHost
 ## 진찰 미니게임 진행기. 미니게임 한 판을 골라(기본은 무작위) 띄우고, 끝나면 finished 로 결과를 알린다.
 ##
 ## 흐름: 등장 → 제목·안내 → "준비…" → 플레이 → "완료!" → 퇴장.
+## 제한 시간이 있으면 남은 시간을 보여 주고, 다 되면 "실패…" 를 띄우고 스스로 닫힌다(어려운 진찰).
 ## 에피소드 대본에서는 `$> stage.minigame(튜토리얼)` 로 부른다(episode_player.gd).
 ## 요구사항: design/requirements/ch1/02-minigame.md
 
@@ -26,6 +27,8 @@ const STATUS_HOLD: float = 1.4
 @export var tutorial: bool = false
 ## 할 미니게임 id. 비우면 무작위로 고른다(직전 판과 같은 것은 피한다).
 @export var game_id: String = ""
+## 0보다 크면 플레이가 시작된 뒤 이 시간(초) 안에 끝내지 못하면 실패로 끝난다.
+@export var time_limit: float = 0.0
 
 ## 직전에 한 미니게임. 같은 미니게임이 연달아 나오지 않게 한다.
 static var last_game_id: String = ""
@@ -35,6 +38,7 @@ static var last_game_id: String = ""
 @onready var _controls: Label = $Header/Controls
 @onready var _tutorial: Label = $Header/Tutorial
 @onready var _progress: Label = $Progress
+@onready var _time_left: Label = $TimeLeft
 @onready var _slot: Control = $Slot
 @onready var _status: Label = $Status
 @onready var _stamp: Label = $Stamp
@@ -79,6 +83,8 @@ func _ready() -> void:
 	_tutorial.text = tr("MG_TUTORIAL")
 	_tutorial.visible = tutorial
 	_progress.text = ""
+	_time_left.visible = time_limit > 0.0
+	_update_time_left()
 	_stamp.text = tr("MG_CLEAR")
 	_stamp.hide()
 	_status.text = ""
@@ -99,8 +105,13 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if _playing:
-		_elapsed += delta
+	if not _playing:
+		return
+	_elapsed += delta
+	if time_limit > 0.0:
+		_update_time_left()
+		if _elapsed >= time_limit:
+			_on_timed_out()
 
 
 func current_game() -> Minigame:
@@ -130,9 +141,27 @@ func _show_status(text: String, color: Color, hold: float) -> void:
 	_status_tween.tween_property(_status, "modulate:a", 0.0, 0.3)
 
 
+func _update_time_left() -> void:
+	var remaining: float = maxf(time_limit - _elapsed, 0.0)
+	_time_left.text = tr("MG_TIME_LEFT").format(["%.1f" % remaining])
+
+
 func _on_completed() -> void:
 	_playing = false
 	AudioManager.play_sfx(&"chime")
+	await _close_with_stamp(true)
+
+
+func _on_timed_out() -> void:
+	_playing = false
+	_game.stop()
+	AudioManager.play_sfx(&"buzz")
+	_stamp.text = tr("MG_FAIL")
+	_stamp.add_theme_color_override("font_color", Minigame.COLOR_BAD)
+	await _close_with_stamp(false)
+
+
+func _close_with_stamp(complete: bool) -> void:
 	_stamp.show()
 	_stamp.pivot_offset = _stamp.size * 0.5
 	_stamp.scale = Vector2(1.6, 1.6)
@@ -146,7 +175,7 @@ func _on_completed() -> void:
 	await out.finished
 	finished.emit({
 		"game": current_game_id(),
-		"complete": true,
+		"complete": complete,
 		"mistakes": _game.mistakes,
 		"time": _elapsed,
 	})

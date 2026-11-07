@@ -4,7 +4,8 @@ class_name Minigame
 ##
 ## MinigameHost 가 제목·안내를 띄우고 "준비"가 끝나면 begin() 을 부른다.
 ## 미니게임은 조건을 채우면 _complete() 를 부르고, 진행 상황과 알림은 시그널로 알린다.
-## 게임 오버는 없다. 실수는 mistakes 로 세어 결과에 담는다.
+## 미니게임 자체에는 게임 오버가 없다. 실수는 mistakes 로 세어 결과에 담는다.
+## 제한 시간(어려운 진찰)은 MinigameHost 가 걸고, 시간이 다 되면 stop() 으로 판을 멈춘다.
 ## 요구사항: design/requirements/ch1/02-minigame.md
 
 signal completed
@@ -46,6 +47,11 @@ func _setup() -> void:
 ## "준비"가 끝나 플레이가 시작될 때 불린다.
 func _on_begin() -> void:
 	pass
+
+
+## 끝내지 못한 채로 판을 멈춘다. 이후 입력·판정을 받지 않고 completed 도 내지 않는다.
+func stop() -> void:
+	active = false
 
 
 func _complete() -> void:

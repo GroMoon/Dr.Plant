@@ -12,6 +12,8 @@ const STRINGS: Dictionary = {
 		"MG_TUTORIAL": "진찰할 때마다 처치 과제 하나가 무작위로 주어집니다. 안내를 읽고 차분히 해 보세요. 실수해도 다시 할 수 있어요.",
 		"MG_READY": "준비…",
 		"MG_CLEAR": "완료!",
+		"MG_FAIL": "실패…",
+		"MG_TIME_LEFT": "남은 시간 {0}초",
 
 		# ── 청진 주파수 맞추기 ─────────────────────────────────────
 		"MG_STETHO_TITLE": "청진 주파수 맞추기",
@@ -83,6 +85,8 @@ const STRINGS: Dictionary = {
 		"MG_TUTORIAL": "Each examination gives you one random treatment task. Read the instructions and take it calmly. You can always try again.",
 		"MG_READY": "Ready…",
 		"MG_CLEAR": "Done!",
+		"MG_FAIL": "Failed…",
+		"MG_TIME_LEFT": "Time left {0}s",
 
 		"MG_STETHO_TITLE": "Tune the Stethoscope",
 		"MG_STETHO_HINT": "Move the sliders so your wave (green) overlaps the patient's wave (pink), and keep it there. The patient's wave drifts a little.",

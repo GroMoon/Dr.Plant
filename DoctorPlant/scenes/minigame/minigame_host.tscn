@@ -123,6 +123,24 @@ theme_override_font_sizes/font_size = 24
 horizontal_alignment = 2
 vertical_alignment = 1
 
+[node name="TimeLeft" type="Label" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = 416.0
+offset_right = -176.0
+offset_bottom = 468.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.894, 0.42, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "MG_TIME_LEFT"
+vertical_alignment = 1
+
 [node name="Stamp" type="Label" parent="."]
 anchor_left = 0.5
 anchor_top = 0.5
