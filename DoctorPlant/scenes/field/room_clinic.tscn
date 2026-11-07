@@ -1,9 +1,10 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://scripts/field/field_room.gd" id="1_room"]
 [ext_resource type="Script" path="res://scripts/field/interactable.gd" id="2_interactable"]
 [ext_resource type="Script" path="res://scripts/field/plant_figure.gd" id="3_figure"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/treatment-moring.png" id="4_bg"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/patient1_tmp.png" id="sheet_patient1_tmp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1254x171"]
 size = Vector2(1254, 171)
@@ -155,6 +156,7 @@ color = Color(1, 1, 1, 0)
 visible = false
 position = Vector2(492, 396)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("sheet_patient1_tmp")
 petal_color = Color(0.784, 0.867, 0.973, 1)
 coat_color = Color(0.886, 0.878, 0.839, 1)
 figure_scale = 1.6

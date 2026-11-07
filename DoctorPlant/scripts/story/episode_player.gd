@@ -23,15 +23,14 @@ const VIEWS: Dictionary = {
 	"sunbathing": "res://scenes/ch1/sunbathing_view.tscn",
 	"sunbathing_day2": "res://scenes/ch1/sunbathing_view_day2.tscn",
 }
-## 인물 도형(PlantFigure) 겉모습. 대본에서 stage.npc_look("Patient", "frion") 처럼 부른다.
-## 한 진료실 NPC 를 환자마다 다르게 보이게 한다. 값은 PlantFigure 속성 이름 → 값.
+## 인물 겉모습(스프라이트 시트). 대본에서 stage.npc_look("Patient", "frion") 처럼 부른다.
+## 진료실 NPC 하나를 환자마다 다른 시트로 바꿔 쓴다. 모두 임시 시트(_tmp)다.
 const LOOKS: Dictionary = {
-	"patient1": {"petal_color": Color(0.784, 0.867, 0.973), "coat_color": Color(0.886, 0.878, 0.839)},
-	"patient2": {"petal_color": Color(0.945, 0.694, 0.78), "coat_color": Color(0.835, 0.871, 0.906)},
-	"patient3": {"petal_color": Color(0.792, 0.722, 0.933), "coat_color": Color(0.886, 0.878, 0.839)},
-	"patient4": {"petal_color": Color(0.957, 0.62, 0.42), "coat_color": Color(0.82, 0.851, 0.82)},
-	# 프리지아: 크림색 꽃잎, 베이지 카디건 (Notion 원화)
-	"frion": {"petal_color": Color(0.988, 0.957, 0.82), "center_color": Color(0.957, 0.808, 0.333), "coat_color": Color(0.922, 0.875, 0.784)},
+	"patient1": "res://assets/characters/sprite/patient1_tmp.png",
+	"patient2": "res://assets/characters/sprite/patient2_tmp.png",
+	"patient3": "res://assets/characters/sprite/patient3_tmp.png",
+	"patient4": "res://assets/characters/sprite/patient4_tmp.png",
+	"frion": "res://assets/characters/sprite/frion_tmp.png",
 }
 ## 시간대 색조. 대본에서 stage.tint("morning", 초) 처럼 부른다.
 const TINTS: Dictionary = {
@@ -304,10 +303,7 @@ func npc_look(id: String, look: String) -> void:
 	if not (target is PlantFigure):
 		push_warning("모습을 바꿀 NPC 를 찾을 수 없다: %s" % id)
 		return
-	var values: Dictionary = LOOKS[look]
-	for property: String in values.keys():
-		target.set(property, values[property])
-	(target as PlantFigure).queue_redraw()
+	(target as PlantFigure).sprite_sheet = load(String(LOOKS[look]))
 
 
 func enable(id: String, on: bool) -> void:

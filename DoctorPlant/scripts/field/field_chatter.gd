@@ -182,7 +182,7 @@ func _distance(speaker: Speaker) -> float:
 	return speaker.figure.global_position.distance_to(_player.global_position)
 
 
-## 말을 걸 때 플레이어 쪽을 돌아본다. 도형 인물(PlantFigure)만 방향이 있다.
+## 말을 걸 때 플레이어 쪽을 돌아본다. 식물 인물(PlantFigure)만 방향이 있다.
 func _face(speaker: Speaker, direction: String) -> void:
 	if direction.is_empty() or not (speaker.figure is PlantFigure):
 		return
@@ -198,10 +198,10 @@ func _direction_to(from: Vector2, to: Vector2) -> String:
 	return "down" if diff.y > 0.0 else "up"
 
 
-## 꽃잎 머리 꼭대기보다 조금 위. 도형 인물이 아니면 대략의 키로 잡는다.
+## 머리 꼭대기. 식물 인물(PlantFigure)이 아니면 대략의 키로 잡는다.
 func _head_top(figure: Node2D) -> float:
 	if figure is PlantFigure:
-		return -58.0 * (figure as PlantFigure).figure_scale
+		return -(figure as PlantFigure).head_height()
 	return -96.0
 
 

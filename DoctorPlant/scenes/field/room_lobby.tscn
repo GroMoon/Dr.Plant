@@ -1,9 +1,20 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=29 format=3]
 
 [ext_resource type="Script" path="res://scripts/field/field_room.gd" id="1_room"]
 [ext_resource type="Script" path="res://scripts/field/interactable.gd" id="2_interactable"]
 [ext_resource type="Script" path="res://scripts/field/plant_figure.gd" id="3_figure"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/hospital-robby.png" id="4_bg"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/extra_a_tmp.png" id="sheet_extra_a_tmp"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/extra_b_tmp.png" id="sheet_extra_b_tmp"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/extra_c_tmp.png" id="sheet_extra_c_tmp"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/extra_d_tmp.png" id="sheet_extra_d_tmp"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/extra_e_tmp.png" id="sheet_extra_e_tmp"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/extra_f_tmp.png" id="sheet_extra_f_tmp"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/extra_g_tmp.png" id="sheet_extra_g_tmp"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/extra_h_tmp.png" id="sheet_extra_h_tmp"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/extra_i_tmp.png" id="sheet_extra_i_tmp"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/gria_tmp.png" id="sheet_gria_tmp"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/angelica_tmp.png" id="sheet_angelica_tmp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1253_25x229_5"]
 size = Vector2(1253.25, 229.5)
@@ -126,6 +137,7 @@ shape = SubResource("RectangleShape2D_166_5x84")
 [node name="Seated1" type="Node2D" parent="Crowd"]
 position = Vector2(384.75, 390)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("sheet_extra_a_tmp")
 petal_color = Color(0.945, 0.694, 0.78, 1)
 coat_color = Color(0.827, 0.855, 0.867, 1)
 figure_scale = 1.6
@@ -133,6 +145,7 @@ figure_scale = 1.6
 [node name="Seated2" type="Node2D" parent="Crowd"]
 position = Vector2(510, 390)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("sheet_extra_b_tmp")
 petal_color = Color(0.867, 0.784, 0.953, 1)
 coat_color = Color(0.867, 0.839, 0.808, 1)
 figure_scale = 1.6
@@ -140,6 +153,7 @@ figure_scale = 1.6
 [node name="Seated3" type="Node2D" parent="Crowd"]
 position = Vector2(741, 390)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("sheet_extra_c_tmp")
 petal_color = Color(0.976, 0.855, 0.545, 1)
 coat_color = Color(0.816, 0.847, 0.827, 1)
 figure_scale = 1.6
@@ -147,6 +161,7 @@ figure_scale = 1.6
 [node name="Seated4" type="Node2D" parent="Crowd"]
 position = Vector2(866.25, 390)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("sheet_extra_d_tmp")
 petal_color = Color(0.784, 0.898, 0.788, 1)
 coat_color = Color(0.859, 0.843, 0.812, 1)
 figure_scale = 1.6
@@ -154,6 +169,7 @@ figure_scale = 1.6
 [node name="Seated5" type="Node2D" parent="Crowd"]
 position = Vector2(447.75, 472.5)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("sheet_extra_e_tmp")
 petal_color = Color(0.945, 0.757, 0.663, 1)
 coat_color = Color(0.827, 0.855, 0.867, 1)
 figure_scale = 1.6
@@ -161,6 +177,7 @@ figure_scale = 1.6
 [node name="Seated6" type="Node2D" parent="Crowd"]
 position = Vector2(803.25, 472.5)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("sheet_extra_f_tmp")
 petal_color = Color(0.816, 0.878, 0.969, 1)
 coat_color = Color(0.867, 0.839, 0.808, 1)
 figure_scale = 1.6
@@ -168,6 +185,7 @@ figure_scale = 1.6
 [node name="Walker1" type="Node2D" parent="Crowd"]
 position = Vector2(997.5, 480)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("sheet_extra_g_tmp")
 petal_color = Color(0.937, 0.729, 0.816, 1)
 coat_color = Color(0.949, 0.945, 0.933, 1)
 figure_scale = 1.6
@@ -175,6 +193,7 @@ figure_scale = 1.6
 [node name="Walker2" type="Node2D" parent="Crowd"]
 position = Vector2(1080, 525)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("sheet_extra_h_tmp")
 petal_color = Color(0.843, 0.906, 0.749, 1)
 coat_color = Color(0.902, 0.898, 0.886, 1)
 figure_scale = 1.6
@@ -182,6 +201,7 @@ figure_scale = 1.6
 [node name="Walker3" type="Node2D" parent="Crowd"]
 position = Vector2(1140, 465)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("sheet_extra_i_tmp")
 petal_color = Color(0.976, 0.855, 0.639, 1)
 coat_color = Color(0.949, 0.945, 0.933, 1)
 figure_scale = 1.6
@@ -198,6 +218,7 @@ color = Color(1, 1, 1, 0)
 visible = false
 position = Vector2(570, 313.5)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("sheet_gria_tmp")
 petal_color = Color(0.969, 0.682, 0.616, 1)
 coat_color = Color(0.953, 0.804, 0.812, 1)
 figure_scale = 1.6
@@ -206,6 +227,7 @@ figure_scale = 1.6
 visible = false
 position = Vector2(678.75, 321)
 script = ExtResource("3_figure")
+sprite_sheet = ExtResource("sheet_angelica_tmp")
 petal_color = Color(0.98, 0.961, 0.878, 1)
 coat_color = Color(0.953, 0.804, 0.812, 1)
 figure_scale = 1.6

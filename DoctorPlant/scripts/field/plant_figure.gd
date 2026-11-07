@@ -1,9 +1,24 @@
 extends Node2D
 class_name PlantFigure
-## 정식 캐릭터 에셋이 없는 동안 쓰는 식물 인물 도형.
-## 흰 가운(몸통) + 꽃잎 머리로 그린다. 플레이어와 NPC가 같이 쓴다.
-## (CLAUDE.md 기본 규칙 5 — 에셋이 없으면 단순 도형으로 만든다)
+## 필드의 식물 인물. 스프라이트 시트가 있으면 시트를 그리고, 없으면 도형으로 그린다.
+## 도형: 흰 가운(몸통) + 꽃잎 머리. (CLAUDE.md 기본 규칙 5 — 에셋이 없으면 단순 도형으로 만든다)
+## 시트는 FieldPlayer 와 같은 배치(칸 64x96, 8열 5행)다. 지금 NPC 시트는 모두 임시(_tmp)다.
 
+## 시트 한 칸 크기.
+const SHEET_CELL: Vector2 = Vector2(64.0, 96.0)
+const SHEET_COLUMNS: int = 8
+## 방향별로 서 있을 때 쓰는 행. 아래쪽은 숨 쉬는 전용 행이라 칸을 돌려 가며 그린다 (FieldPlayer.idle_rows 와 같다).
+const SHEET_IDLE_ROWS: Dictionary = {"down": 0, "up": 2, "left": 3, "right": 4}
+const SHEET_IDLE_FPS: float = 5.0
+## 발이 노드 위치에 오도록 칸을 이만큼 올려 그린다 (FieldPlayer 의 Sprite offset 과 같은 기준).
+const SHEET_TOP: float = 92.0
+
+## 스프라이트 시트. 비우면 도형으로 그린다.
+@export var sprite_sheet: Texture2D = null:
+	set(value):
+		sprite_sheet = value
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if value != null else CanvasItem.TEXTURE_FILTER_PARENT_NODE
+		queue_redraw()
 @export var petal_color: Color = Color(0.945, 0.694, 0.780)
 @export var center_color: Color = Color(0.976, 0.847, 0.451)
 @export var leaf_color: Color = Color(0.353, 0.588, 0.325)
@@ -22,14 +37,28 @@ var walking: bool = false
 
 var _time: float = 0.0
 var _bob: float = 0.0
+var _sheet_frame: int = 0
 
 
 func _ready() -> void:
 	_time = randf() * TAU
 
 
+## 머리 꼭대기까지의 높이(말풍선 위치에 쓴다).
+func head_height() -> float:
+	if sprite_sheet != null:
+		return SHEET_TOP
+	return 58.0 * figure_scale
+
+
 func _process(delta: float) -> void:
 	_time += delta
+	if sprite_sheet != null:
+		var frame: int = int(_time * SHEET_IDLE_FPS) % SHEET_COLUMNS if facing == "down" else 0
+		if frame != _sheet_frame:
+			_sheet_frame = frame
+			queue_redraw()
+		return
 	var target: float = sin(_time * (9.0 if walking else 1.6)) * (3.0 if walking else 1.0)
 	if not walking and not idle_sway:
 		target = 0.0
@@ -39,6 +68,9 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
+	if sprite_sheet != null:
+		_draw_sheet()
+		return
 	var s: float = figure_scale
 	var head_center := Vector2(0.0, -34.0 * s + _bob)
 
@@ -78,3 +110,13 @@ func _draw() -> void:
 		_:
 			look = Vector2(0.0, 1.0)
 	draw_circle(head_center + look * 5.0 * s, 2.6 * s, Color(0.2, 0.18, 0.16, 0.85))
+
+
+func _draw_sheet() -> void:
+	var row: int = int(SHEET_IDLE_ROWS.get(facing, 0))
+	var column: int = _sheet_frame if facing == "down" else 0
+	draw_texture_rect_region(
+		sprite_sheet,
+		Rect2(Vector2(-SHEET_CELL.x * 0.5, -SHEET_TOP), SHEET_CELL),
+		Rect2(Vector2(column, row) * SHEET_CELL, SHEET_CELL)
+	)
