@@ -1,0 +1,191 @@
+# 챕터 1 / 3화 대본. episode_player.gd 가 ~ start 부터 실행한다.
+# 원문: design/requirements/ch1/05-ep3-script.md (진료실 물건 조사 대사: 06-clinic-objects.md)
+# 쓰는 법은 ep1.dialogue 머리말과 같다.
+# 한국어 원문을 고치면 영어 번역(scripts/story/ep3_lines.gd 의 DIALOGUE)도 함께 확인한다.
+
+~ start
+
+# ══════════════════════════════════════════════════════════════════════
+# 장면 1 : 병원 내부(오전)
+# ══════════════════════════════════════════════════════════════════════
+$> stage.card("EP1_CHAPTER_LABEL", "EP1_CHAPTER_TITLE", "EP3_EPISODE_LABEL", 2.4)
+$> stage.room("lobby")
+$> stage.tint("morning", 0.0)
+$> stage.player_at(Vector2(626, 500))
+$> stage.npc("Gria", true)
+$> stage.npc("Angelica", true)
+$> stage.cam_set(Vector2(627, 352), 1.6)
+$> stage.amb_start("murmur", -16.0)
+$> stage.bgm("ch1", 2.0)
+$> stage.fade_in(1.4)
+$> stage.save("ep3_s1_morning")
+
+안젤리카: 닥터, 좋은 아침이에요. [ID:EP3_ANGELICA_01]
+그리아: 안녕하세요? 오늘도 힘내봐요! [ID:EP3_GRIA_01]
+=>< ask_start
+
+$> stage.sfx("door_open")
+$> stage.fade_out(1.2)
+$> stage.amb_stop("murmur")
+$> wait(0.6)
+
+# ══════════════════════════════════════════════════════════════════════
+# 장면 2 : 진료실
+# ══════════════════════════════════════════════════════════════════════
+$> stage.room("clinic")
+$> stage.player_at(Vector2(536, 248))
+$> stage.player_sit(true)
+$> stage.tint("morning", 0.0)
+$> stage.cam_set(Vector2(627, 352), 1.6)
+$> stage.enable("sun_button", false)
+$> stage.npc_look("Patient", "patient5")
+$> stage.npc("Patient", true)
+$> stage.fade_in(1.2)
+$> stage.save("ep3_s2_clinic")
+
+# ── 환자5 (맨드레이크 낌새) ───────────────────────────────────────────
+환자5: 안녕하시오. [ID:EP3_P5_01]
+환자5: 내 아침에 거울을 보니 이렇게 얼굴이 다 상했다우. [ID:EP3_P5_02]
+
+# 게임 난이도가 매우 높다 / 실패하면 미니게임 창이 자동으로 꺼진다.
+# 상한 얼굴(잎) → 얼룩을 닦는 잎 닦기로 고정하고, 제한 시간을 건다.
+$> stage.minigame(false, "leaf", 8.0)
+
+SYSTEM: 처음보는 증상입니다. 약을 처방할 수 없습니다. [ID:EP3_SYS_UNKNOWN]
+환자5: 앞으로 어찌 하면 되겠소? [ID:EP3_P5_03]
+- 금방 나을 것이라고 말한다. [ID:EP3_P5_REPLY_FINE]
+	$> StoryState.set_flag("ep3_p5_reply", "fine")
+- 처음 보는 증상이라고 말한다. [ID:EP3_P5_REPLY_UNKNOWN]
+	$> StoryState.set_flag("ep3_p5_reply", "unknown")
+환자5: 의사이니, 방법을 찾아주시겠지요. [ID:EP3_P5_04]
+=>< patient_leaves
+
+# ── 다음 환자 호출 → 프리온 (몸살) ────────────────────────────────────
+$> stage.field("EP1_HINT_CLINIC", "door")
+$> stage.player_at(Vector2(536, 248))
+$> stage.player_sit(true)
+$> stage.npc_look("Patient", "frion")
+$> stage.npc("Patient", true)
+$> stage.cam_set(Vector2(627, 352), 1.6)
+프리온: 으슬으슬 하고 몸에 기운이 없네요. 몸살같은데, 약만 처방해주시면 될 듯 해요. [ID:EP3_FRION_01]
+프리온: 자주 이렇게 몸살이 오거든요. [ID:EP3_FRION_02]
+$> stage.minigame(false)
+
+# ── 페이드 아웃 후 검은 화면 유지 → 알림음 ────────────────────────────
+# 대본대로 처방 선택 · 퇴장 없이 진찰이 끝나면 바로 암전된다.
+$> stage.bgm_stop(1.2)
+$> stage.fade_out(1.2)
+$> stage.npc("Patient", false)
+$> wait(2.0)
+$> stage.sfx("chime")
+$> wait(1.0)
+알림: 해바라기 10분 전입니다. [ID:EP3_NOTICE_SUNBATH]
+$> stage.fade_in(1.4)
+
+# ── 14시. 해바라기 ────────────────────────────────────────────────────
+$> stage.tint("afternoon", 2.0)
+SYSTEM: 14시. 진료실 내부로 들어오는 햇빛이 강해진다. 창문을 열고 햇빛을 만끽하고 싶어진다. [ID:EP3_SYS_AFTERNOON]
+$> stage.enable("door", false)
+$> stage.enable("sun_button", true)
+$> stage.save("ep3_s2_sunbathing")
+$> stage.field("EP1_HINT_WINDOW", "sun_button")
+
+$> stage.sfx("window_open")
+$> stage.view_open("sunbathing_day3", 1.2)
+SYSTEM: 어제와 다른 다양한 식물들이 비슷한 모습으로 태양을 향해 서 있다. [ID:EP3_SYS_OUTSIDE]
+SYSTEM: 따스한 기운이 충만해진다. [ID:EP3_SYS_SUNBATH]
+$> stage.fade_out(1.8)
+$> stage.view_close(0.0)
+$> wait(0.8)
+
+# ══════════════════════════════════════════════════════════════════════
+# 장면 3 : 병원 내부(저녁)
+# ══════════════════════════════════════════════════════════════════════
+$> stage.room("lobby")
+$> stage.player_at(Vector2(948, 264))
+$> stage.tint("evening", 0.0)
+$> stage.cam_set(Vector2(627, 352), 1.6)
+$> stage.npc("Gria", true)
+$> stage.npc("Angelica", true)
+$> stage.bgm("ch1", 2.0)
+$> stage.fade_in(1.4)
+$> stage.save("ep3_s3_evening")
+
+그리아: 하아암~(하품) 수고하셨어요. 전 오늘 약속이 있어서 바로 들어가볼게요~ [ID:EP3_GRIA_02]
+안젤리카: 저희 병원이 고객 만족도 조사에서 큰 점수를 받았어요. 뿌듯하네요. [ID:EP3_ANGELICA_02]
+안젤리카: 다 닥터의 노력이죠. 전… 이 직업이 참 좋아요. [ID:EP3_ANGELICA_03]
+안젤리카: 말이 길었네요! 내일 뵈어요, 닥터. [ID:EP3_ANGELICA_04]
+
+# 문 밖으로 나가려고 하면 페이드 아웃.
+$> stage.field("EP1_HINT_EXIT", "exit_door")
+$> stage.sfx("door_open")
+SYSTEM: 오늘은 조금 덜 피곤한 듯 싶기도 하다. [ID:EP3_SYS_LESS_TIRED]
+$> stage.bgm_stop(2.2)
+$> stage.fade_out(2.2)
+$> stage.card("", "EP3_END", "", 2.4)
+=> END
+
+# ══════════════════════════════════════════════════════════════════════
+# 공용 구간
+# ══════════════════════════════════════════════════════════════════════
+
+# 진료를 개시할까? 취소하면 대기실을 걷다가 진료실 문에서 다시 묻는다.
+~ ask_start
+SYSTEM: 진료를 개시할까? [ID:EP3_SYS_START_Q]
+- 개시한다 [ID:EP3_OPT_START]
+- 취소 [ID:EP3_OPT_CANCEL]
+	$> stage.enable("clinic_door", true)
+	$> stage.field("EP3_HINT_LOBBY", "clinic_door")
+	=> ask_start
+=> END
+
+# 걸어 나가는 발소리 뒤에, 문이 열리고 닫히는 소리.
+~ patient_leaves
+$> stage.npc("Patient", false)
+$> stage.amb_start("steps", -10.0)
+$> wait(1.6)
+$> stage.amb_stop("steps")
+$> stage.sfx("door_open")
+$> wait(0.9)
+$> stage.sfx("door_close")
+=> END
+
+# ══════════════════════════════════════════════════════════════════════
+# 조사 대사 (진료실) — 원문: design/requirements/ch1/06-clinic-objects.md "3화"
+# ══════════════════════════════════════════════════════════════════════
+
+# 컴퓨터: 항목을 하나 읽으면 목록으로 돌아온다. "닫는다"를 고르면 끝난다.
+~ inspect_computer
+SYSTEM: 진료실 컴퓨터. 화면에 몇 가지 항목이 떠 있다. [ID:EP3_SYS_COMPUTER]
+- TODAY 환자 리스트 [ID:EP3_OPT_PATIENT_LIST]
+	SYSTEM: TODAY 환자 리스트. 오늘은 두 명뿐이다. [ID:EP3_SYS_PATIENT_LIST]
+	SYSTEM: 당일 접수 — 어르신, 얼굴이 상했다며 아침 일찍 오심. 재진 — 프리온 님, 몸살 기운. [ID:EP3_SYS_PATIENT_LIST_2]
+	=> inspect_computer
+- 원내 메신저 [ID:EP3_OPT_MESSENGER]
+	SYSTEM: 원내 메신저. 새 메시지가 두 개 있다. [ID:EP3_SYS_MESSENGER]
+	SYSTEM: 〈안젤리카〉 아까 그 어르신, 대기실에서도 내내 얼굴을 가리고 계셨어요. 괜찮으실까요… [ID:EP3_SYS_MESSENGER_2]
+	SYSTEM: 〈그리아〉 오늘은 한가하네요~ 닥터, 저 저녁에 약속 있어서 칼퇴할게요! [ID:EP3_SYS_MESSENGER_3]
+	=> inspect_computer
+- 인터넷 [ID:EP3_OPT_INTERNET]
+	SYSTEM: 인터넷. 오늘의 소식이 떠 있다. [ID:EP3_SYS_INTERNET]
+	SYSTEM: 「옆 도시, 잎이 검게 타들어 간 환자도 나와… 불안 증세와 관련 있나」 [ID:EP3_SYS_INTERNET_2]
+	SYSTEM: 「보건 당국 "불안할수록 해바라기를 거르지 마세요"」 [ID:EP3_SYS_INTERNET_3]
+	=> inspect_computer
+- 닫는다 [ID:EP3_OPT_CLOSE]
+=> END
+
+~ inspect_frame_a
+SYSTEM: 액자 A. 의사 면허증. 액자가 조금 기울어 있어 바로 걸었다. [ID:EP3_SYS_FRAME_A]
+=> END
+
+~ inspect_frame_b
+SYSTEM: 액자 B. 식물 해부도. 잎이 타들어 가는 병은… 이 그림 어디에도 없다. [ID:EP3_SYS_FRAME_B]
+=> END
+
+~ inspect_scheduler
+SYSTEM: 오늘 스케줄. 예약은 두 건뿐이다. 오후 2시, '해바라기'. [ID:EP3_SYS_SCHEDULER]
+=> END
+
+~ inspect_door
+SYSTEM: 다음 환자를 호출했다. [ID:EP3_SYS_CALL_NEXT]
+=> END

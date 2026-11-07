@@ -8,7 +8,7 @@ const SKY_TOP: Color = Color(0.639, 0.812, 0.914)
 const SKY_BOTTOM: Color = Color(0.988, 0.914, 0.749)
 const SUN_COLOR: Color = Color(1.0, 0.957, 0.792)
 const PETAL_YELLOW: Color = Color(0.976, 0.808, 0.435)
-## 2일째부터 섞어 쓰는 꽃잎 색.
+## 3일째부터 섞어 쓰는 꽃잎 색.
 const PETAL_COLORS: Array[Color] = [
 	Color(0.945, 0.694, 0.78),
 	Color(0.976, 0.957, 0.886),
@@ -18,7 +18,8 @@ const PETAL_COLORS: Array[Color] = [
 	PETAL_YELLOW,
 ]
 
-## 몇째 날의 창밖인지. 날마다 창밖에 선 식물들이 다르다 (2화: "어제와 다른 다양한 식물들").
+## 몇째 날의 창밖인지. 1 · 2일째는 같은 식물들이 같은 자리에 선다 (2화: "어제와 같은 식물들").
+## 3일째부터는 날마다 창밖에 선 식물들이 다르다 (3화: "어제와 다른 다양한 식물들").
 @export var day: int = 1
 
 var _time: float = 0.0
@@ -82,14 +83,14 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2(0.0, ground_y), Vector2(view.x, view.y - ground_y)), Color(0.788, 0.769, 0.714))
 
 	# 태양을 보며 가만히 서 있는 식물들
-	if day <= 1:
+	if day <= 2:
 		for i: int in 9:
 			var fx: float = view.x * (0.06 + 0.1 * float(i))
 			var fy: float = ground_y + view.y * (0.04 + 0.09 * float(i % 3))
 			var scale_factor: float = 0.8 + 0.25 * float(i % 3)
 			_draw_plant(Vector2(fx, fy), scale_factor, sun_center, PETAL_YELLOW, 8)
 		return
-	# 2일째부터: 자리 · 크기 · 꽃 모양이 다른 식물들이 같은 모습으로 서 있다.
+	# 3일째부터: 자리 · 크기 · 꽃 모양이 다른 식물들이 같은 모습으로 서 있다.
 	for i: int in 12:
 		var fx: float = view.x * (0.035 + 0.083 * float(i)) + float((i * 37 + day * 11) % 23) - 11.0
 		var fy: float = ground_y + view.y * (0.05 + 0.075 * float((i + day) % 4))

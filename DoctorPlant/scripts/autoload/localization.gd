@@ -8,6 +8,7 @@ extends Node
 const EPISODE_TABLES: Array = [
 	preload("res://scripts/story/ep1_lines.gd"),
 	preload("res://scripts/story/ep2_lines.gd"),
+	preload("res://scripts/story/ep3_lines.gd"),
 	preload("res://scripts/minigame/minigame_lines.gd"),
 ]
 

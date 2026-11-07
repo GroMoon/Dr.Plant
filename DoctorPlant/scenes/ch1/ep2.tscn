@@ -12,6 +12,7 @@ dialogue = ExtResource("2_data")
 scene_path = "res://scenes/ch1/ep2.tscn"
 chapter = 1
 episode = 2
+next_scene = "res://scenes/ch1/ep3.tscn"
 
 [node name="World" type="Node2D" parent="."]
 

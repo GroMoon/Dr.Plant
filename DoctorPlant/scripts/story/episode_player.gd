@@ -22,6 +22,7 @@ const ROOMS: Dictionary = {
 const VIEWS: Dictionary = {
 	"sunbathing": "res://scenes/ch1/sunbathing_view.tscn",
 	"sunbathing_day2": "res://scenes/ch1/sunbathing_view_day2.tscn",
+	"sunbathing_day3": "res://scenes/ch1/sunbathing_view_day3.tscn",
 }
 ## 인물 겉모습(스프라이트 시트). 대본에서 stage.npc_look("Patient", "frion") 처럼 부른다.
 ## 진료실 NPC 하나를 환자마다 다른 시트로 바꿔 쓴다. 모두 임시 시트(_tmp)다.
@@ -30,6 +31,7 @@ const LOOKS: Dictionary = {
 	"patient2": "res://assets/characters/sprite/npc_extra_02_tmp.png",
 	"patient3": "res://assets/characters/sprite/npc_extra_05_tmp.png",
 	"patient4": "res://assets/characters/sprite/npc_extra_09_tmp.png",
+	"patient5": "res://assets/characters/sprite/npc_extra_10_tmp.png",
 	"frion": "res://assets/characters/sprite/frion_tmp.png",
 }
 ## 시간대 색조. 대본에서 stage.tint("morning", 초) 처럼 부른다.

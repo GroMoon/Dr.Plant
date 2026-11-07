@@ -6,7 +6,7 @@ extends RefCounted
 ## DIALOGUE : 대본(DIALOGUE_PATH) 대사의 번역. 키는 대사 줄 끝의 [ID:...], 화자는 대본에 쓴 이름 그대로.
 ##            한국어는 대본 원문을 그대로 쓰므로 여기에는 다른 언어만 둔다.
 ##
-## 원문: design/requirements/ch1/04-ep2-script.md
+## 원문: design/requirements/ch1/04-ep2-script.md · 06-clinic-objects.md
 ## 영어는 임시 번역이다(요구사항 메모 참조).
 
 const DIALOGUE_PATH: String = "res://dialogue/ch1/ep2.dialogue"
@@ -18,15 +18,16 @@ const STRINGS: Dictionary = {
 		"EP2_END": "2화 끝",
 
 		# ── 대기실 ─────────────────────────────────────────────────
+		# 진료실 문 이름표는 room_lobby.tscn 이 쓴다(3화에서도 쓴다).
 		"EP2_OBJ_CLINIC_DOOR": "진료실 문",
-		"EP2_HINT_LOBBY": "대기실을 둘러보자. 진료실 문으로 다가가면 진료를 시작할지 다시 묻는다.",
+		"EP2_HINT_TO_CLINIC": "대기실을 지나 진료실 문으로 가자.",
 	},
 	"en": {
 		"EP2_EPISODE_LABEL": "EP. 2",
 		"EP2_END": "End of Episode 2",
 
 		"EP2_OBJ_CLINIC_DOOR": "Clinic Door",
-		"EP2_HINT_LOBBY": "Look around the lobby. Step up to the clinic door when you're ready to open the clinic.",
+		"EP2_HINT_TO_CLINIC": "Walk through the lobby to the clinic door.",
 	},
 }
 
@@ -35,77 +36,97 @@ const DIALOGUE: Dictionary = {
 		# ── 화자 ───────────────────────────────────────────────────
 		"SYSTEM": "SYSTEM",
 		"알림": "Announcement",
+		"환자1": "Patient 1",
 		"환자3": "Patient 3",
 		"환자4": "Patient 4",
-		"프리온": "Frion",
 		"그리아": "Gria",
 		"안젤리카": "Angelica",
 
 		# ── 장면 1 : 병원 내부(오전) ───────────────────────────────
-		"EP2_ANGELICA_01": "Good morning, doctor.",
-		"EP2_GRIA_01": "Hello! Let's do our best today too!",
-		"EP2_SYS_START_Q": "Open the clinic?",
-		"EP2_OPT_START": "Open",
-		"EP2_OPT_CANCEL": "Not yet",
+		"EP2_GRIA_01": "Good morning, doctor! See? Didn't I tell you?",
+		"EP2_GRIA_02": "We're booked solid right through the afternoon. You braced yourself yesterday, right?",
+		"EP2_ANGELICA_01": "The first patient is already here. Head into the clinic whenever you're ready, doctor.",
 
 		# ── 장면 2 : 진료실 / 환자3 ────────────────────────────────
 		"EP2_P3_01": "Good morning, doctor.",
 		"EP2_P3_02": "It's embarrassing, but... I've had diarrhea for days.",
 		"EP2_P3_03": "What could be causing it?",
-		"EP2_SYS_NEED_EXAM_1": "An examination is always required before prescribing.",
+		"EP2_SYS_NEED_EXAM": "An examination is always required before prescribing.",
 		"EP2_P3_PRESCRIBE_Q": "Prescribe medication?",
 		"EP2_P3_PRESCRIBE_YES": "Prescribe",
 		"EP2_P3_PRESCRIBE_NO": "Do not prescribe",
 		"EP2_P3_04": "You're really so kind. Thank you.",
 
+		# ── 장면 2 : 진료실 / 환자1 (재진) ─────────────────────────
+		"EP2_P1_RX_01": "Doctor! I took the medicine you gave me yesterday, and my headache is completely gone.",
+		"EP2_P1_RX_02": "So, about that... just in case, could I get a little more of it?",
+		"EP2_P1_NORX_01": "Doctor, honestly, I was a little hurt that you sent me home without medicine yesterday.",
+		"EP2_P1_NORX_02": "But after a good night's sleep, the headache vanished like a lie. Still, I came in just in case.",
+		"EP2_P1_PRESCRIBE_Q": "Prescribe medication?",
+		"EP2_P1_PRESCRIBE_YES": "Prescribe",
+		"EP2_P1_PRESCRIBE_NO": "Do not prescribe",
+		"EP2_P1_THANKS_RX": "You're the only one for me, doctor. I'll come again!",
+		"EP2_P1_THANKS_NORX": "Well, I'm all better, after all. ...But I can still come again, right?",
+
 		# ── 장면 2 : 진료실 / 환자4 ────────────────────────────────
-		"EP2_P4_01": "I feel chilly and drained. Probably just body aches, so a prescription should do.",
-		"EP2_P4_02": "I get these aches pretty often.",
-		"EP2_SYS_NEED_EXAM_2": "An examination is always required before prescribing.",
+		"EP2_P4_01": "Hello... I just can't sleep these days.",
+		"EP2_P4_02": "Sunbathing time didn't feel like enough, so I've been going up to the roof at lunch to soak up more sun.",
+		"EP2_P4_03": "But ever since, the tips of my leaves burn, and I feel jittery for no reason.",
 		"EP2_P4_PRESCRIBE_Q": "Prescribe medication?",
 		"EP2_P4_PRESCRIBE_YES": "Prescribe",
 		"EP2_P4_PRESCRIBE_NO": "Do not prescribe",
-		"EP2_P4_03": "I just want to get better soon.",
-
-		# ── 장면 2 : 진료실 / 프리온 ───────────────────────────────
-		"EP2_FRION_01": "Hello, doctor?",
-		"EP2_FRION_02": "Hehe... Oh, I'm here about something different from yesterday.",
-		"EP2_FRION_03": "Well... you might think it's nothing, but...",
-		"EP2_FRION_04": "My skin stings, and it seems to be turning dark in patches. I'm not feeling great, either...",
-		"EP2_FRION_05": "Sorry to bother you when you're busy. I just came in case...",
-		"EP2_SYS_NEED_EXAM_3": "An examination is always required before prescribing.",
-		"EP2_SYS_UNKNOWN": "These are symptoms you've never seen. You cannot prescribe anything.",
-		"EP2_FRION_06": "It's nothing serious, right?",
-		"EP2_FRION_REPLY_FINE": "Tell them it will heal soon.",
-		"EP2_FRION_REPLY_PROBLEM": "Tell them something went wrong with the exam.",
-		"EP2_FRION_07": "Either way, you always take good care of me, doctor, so I'm not scared!",
-		"EP2_FRION_08": "Hehe, thank you again today.",
+		"EP2_P4_04": "If I soak up the sun even harder, I'll be fine soon, right? Thank you, doctor.",
 
 		# ── 장면 2 : 해바라기 ──────────────────────────────────────
 		"EP2_NOTICE_SUNBATH": "Ten minutes until Sunbathing.",
-		"EP2_SYS_AFTERNOON": "2 PM. The sunlight reaching into the clinic grows stronger. You want to open the window and bask in it.",
-		"EP2_SYS_OUTSIDE": "Different plants from yesterday stand facing the sun, all in the same way.",
-		"EP2_SYS_SUNBATH": "A warm energy fills you.",
+		"EP2_SYS_AFTERNOON": "2 PM. As always, the sunlight reaches deep into the clinic. You want to open the window.",
+		"EP2_SYS_OUTSIDE": "The same plants as yesterday, in the same spots as yesterday, stand facing the sun just as they did yesterday.",
+		"EP2_SYS_SUNBATH": "Once again, a warm energy fills you.",
 
 		# ── 장면 3 : 병원 내부(저녁) ───────────────────────────────
-		"EP2_GRIA_02": "Haaam~ (yawn) Good work today. I've got plans tonight, so I'm heading straight out~",
-		"EP2_ANGELICA_02": "Our clinic scored high on the patient satisfaction survey. I'm so proud.",
-		"EP2_ANGELICA_03": "It's all thanks to your hard work, doctor. I... really love this job.",
-		"EP2_ANGELICA_04": "Oh, I've talked too long! See you tomorrow, doctor.",
-		"EP2_SYS_LESS_TIRED": "Today, you feel maybe a little less tired.",
+		"EP2_GRIA_03": "Ugh, my legs... Today was total chaos, wasn't it?",
+		"EP2_GRIA_04": "Still, it's nice being this busy~ Maybe there's a bonus coming?",
+		"EP2_ANGELICA_02": "Thank you for all your hard work, doctor.",
+		"EP2_ANGELICA_03": "...The news keeps talking about the next city lately. Our city will be fine, won't it?",
+		"EP2_ANGELICA_04": "Never mind, I'm worrying over nothing. See you tomorrow.",
+		"EP2_SYS_TIRED": "Even more fatigue washes over you than yesterday.",
 
 		# ── 조사 대사 (진료실) ─────────────────────────────────────
 		"EP2_SYS_COMPUTER": "The clinic computer. A few items are up on the screen.",
 		"EP2_OPT_PATIENT_LIST": "TODAY patient list",
-		"EP2_SYS_PATIENT_LIST": "TODAY patient list. Today's appointments are lined up. (details TBD)",
+		"EP2_SYS_PATIENT_LIST": "TODAY patient list. Three morning appointments, and the afternoon is booked without a gap.",
+		"EP2_SYS_PATIENT_LIST_2": "New — diarrhea for days. Follow-up — yesterday's headache patient. New — sleeplessness, burning leaf tips.",
 		"EP2_OPT_MESSENGER": "Internal messenger",
-		"EP2_SYS_MESSENGER": "Internal messenger. No unread threads. (details TBD)",
+		"EP2_SYS_MESSENGER": "Internal messenger. Two new messages.",
+		"EP2_SYS_MESSENGER_2": "〈Gria〉 See, didn't I tell you? Booked through the afternoon! Let's survive on gimbap for lunch~",
+		"EP2_SYS_MESSENGER_3": "〈Angelica〉 Frion booked for tomorrow morning. They say they're feeling achy.",
 		"EP2_OPT_INTERNET": "Internet",
-		"EP2_SYS_INTERNET": "The internet. Nothing in particular comes to mind to look up. (details TBD)",
+		"EP2_SYS_INTERNET": "The internet. Today's news is up.",
+		"EP2_SYS_INTERNET_2": "\"'Anxiety' Patients Double in a Week in the Next City... Cause Still Unknown\"",
+		"EP2_SYS_INTERNET_3": "\"Plant City Sports Day: 'Longest Sunbathing Stand' Again Draws the Most Entrants\"",
 		"EP2_OPT_CLOSE": "Close",
-		"EP2_SYS_FRAME_A": "Frame A. A medical license hangs here.",
-		"EP2_SYS_FRAME_B": "Frame B. An anatomical chart of plants hangs here.",
-		"EP2_SYS_SCHEDULER": "You check today's schedule. Every day at 2 PM it reads 'Sunbathing'.",
+		"EP2_SYS_FRAME_A": "Frame A. The medical license. ...When did I even get this? I can't quite remember.",
+		"EP2_SYS_FRAME_B": "Frame B. The plant anatomy chart. Beside the leaf, in small letters: 'where light comes and goes'.",
+		"EP2_SYS_SCHEDULER": "Today's schedule. The afternoon is packed. And in the middle of it, as always, 2 PM: 'Sunbathing'.",
 		"EP2_SYS_CALL_NEXT": "You call in the next patient.",
+
+		# ── 말풍선 혼잣말 (아침 대기실) ────────────────────────────
+		"EP2_CHAT_GRIA_01": "I just bought this hairpin. Pretty, right? It was expensive~",
+		"EP2_CHAT_GRIA_02": "A day like this calls for two coffees.",
+		"EP2_CHAT_ANGELICA_01": "I'll put the patients' charts up in order.",
+		"EP2_CHAT_ANGELICA_02": "Don't forget Sunbathing at 2 today, too.",
+		"EP2_CHAT_SEATED1_01": "I already finished the medicine I got yesterday...",
+		"EP2_CHAT_SEATED1_02": "I need to get more.",
+		"EP2_CHAT_SEATED2_01": "Zzz... zzz...",
+		"EP2_CHAT_SEATED3_01": "My leaf tips are still curled. Worse than yesterday...",
+		"EP2_CHAT_SEATED3_02": "They say the line at the hospitals in the next city is so long.",
+		"EP2_CHAT_SEATED4_01": "How many hours until Sunbathing?",
+		"EP2_CHAT_SEATED5_01": "Hm... hmhm...",
+		"EP2_CHAT_SEATED6_01": "I didn't sleep a wink last night. For no reason at all.",
+		"EP2_CHAT_SEATED6_02": "Seeing the doctor's face should help a little.",
+		"EP2_CHAT_WALKER1_01": "Today I double-knotted my shoelaces.",
+		"EP2_CHAT_WALKER2_01": "The sun is nice. The sun...",
+		"EP2_CHAT_WALKER3_01": "That's the one from yesterday. The doctor.",
+		"EP2_CHAT_WALKER3_02": "Missed my water time again today...",
 	},
 }

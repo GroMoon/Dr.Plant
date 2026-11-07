@@ -1,5 +1,6 @@
 extends "res://tests/episode_dialogue_checks.gd"
 ## 2화 대본(ep2.dialogue). 공통 검사는 episode_dialogue_checks.gd, 여기는 2화만의 흐름을 본다.
+## 2화는 1일차를 한 번 더 하는 날이다(design/requirements/ch1/04-ep2-script.md).
 
 
 func _lines() -> Script:
@@ -10,65 +11,89 @@ func _scene_path() -> String:
 	return "res://scenes/ch1/ep2.tscn"
 
 
+func after_each() -> void:
+	StoryState.reset()
+
+
 func test_source_text_is_registered() -> void:
 	var previous: String = TranslationServer.get_locale()
 	TranslationServer.set_locale("ko")
-	assert_eq(TranslationServer.translate("EP2_FRION_06", Localization.DIALOGUE_CONTEXT), "별 일 아니겠죠?")
+	assert_eq(TranslationServer.translate("EP2_GRIA_01", Localization.DIALOGUE_CONTEXT), "닥터, 좋은 아침이에요! 거봐요, 제 말 맞죠?")
 	TranslationServer.set_locale("en")
-	assert_eq(TranslationServer.translate("EP2_FRION_06", Localization.DIALOGUE_CONTEXT), "It's nothing serious, right?")
+	assert_eq(TranslationServer.translate("EP2_GRIA_01", Localization.DIALOGUE_CONTEXT), "Good morning, doctor! See? Didn't I tell you?")
 	TranslationServer.set_locale(previous)
 
 
-func test_scene_is_episode_2_and_last() -> void:
+func test_scene_is_episode_2_and_continues_to_ep3() -> void:
 	var episode: Node = (load(_scene_path()) as PackedScene).instantiate()
 	assert_eq(episode.get("episode"), 2)
-	assert_eq(episode.get("next_scene"), "", "2화 다음 화는 아직 없다(끝나면 타이틀).")
+	assert_eq(episode.get("next_scene"), "res://scenes/ch1/ep3.tscn", "2화가 끝나면 3화로 넘어가야 한다.")
 	episode.free()
 
 
-## 대본을 처음부터 끝까지 흘려 본다(선택지는 매번 첫 번째: 진료 개시 · 처방 · "금방 나을 것").
+## 대본을 처음부터 끝까지 흘려 본다(선택지는 매번 첫 번째 = 처방한다).
+## 1화 처방 플래그가 없으니 환자1은 "처방하지 않았을 때" 대사로 온다.
 func test_full_run_reaches_end() -> void:
 	var stage := _new_stage()
 	var spoken: PackedStringArray = await _walk("start", stage)
-	assert_eq(spoken.size(), 33, "대사 줄 수가 달라졌다: %s" % ", ".join(spoken))
-	assert_eq(spoken[0], "EP2_ANGELICA_01")
-	assert_eq(spoken[spoken.size() - 1], "EP2_SYS_LESS_TIRED")
-	assert_eq(spoken.count("EP2_SYS_START_Q"), 1)
+	assert_eq(spoken.size(), 28, "대사 줄 수가 달라졌다: %s" % ", ".join(spoken))
+	assert_eq(spoken[0], "EP2_GRIA_01")
+	assert_eq(spoken[spoken.size() - 1], "EP2_SYS_TIRED")
+	# 진료과정 안내는 첫 환자에게만 나온다.
+	assert_eq(spoken.count("EP2_SYS_NEED_EXAM"), 1)
+	assert_true(spoken.has("EP2_P1_NORX_01"))
+	assert_false(spoken.has("EP2_P1_RX_01"))
+	# 아침: 직접 대기실을 걸어 진료실 문으로 간다.
 	assert_eq(stage.calls_named("field"), [
+		["EP2_HINT_TO_CLINIC", "clinic_door"],
 		["EP1_HINT_CLINIC", "door"],
 		["EP1_HINT_CLINIC", "door"],
 		["EP1_HINT_WINDOW", "sun_button"],
 		["EP1_HINT_EXIT", "exit_door"],
 	])
-	# 프리온 진찰만 제한 시간이 걸린 어려운 진찰이다.
-	assert_eq(stage.calls_named("minigame"), [[false, "", 0.0], [false, "", 0.0], [false, "leaf", 8.0]])
-	assert_eq(stage.calls_named("npc_look"), [["Patient", "patient3"], ["Patient", "patient4"], ["Patient", "frion"]])
+	assert_eq(stage.calls_named("enable")[0], ["exit_door", false], "아침에는 대기실 출입문을 끈다.")
+	assert_eq(stage.calls_named("enable")[1], ["clinic_door", true])
+	assert_eq(stage.calls_named("chatter"), [[true], [false]], "아침 대기실에서만 혼잣말을 켠다.")
+	assert_eq(stage.calls_named("minigame"), [[false, "", 0.0], [false, "", 0.0], [false, "", 0.0]])
+	assert_eq(stage.calls_named("npc_look"), [["Patient", "patient3"], ["Patient", "patient1"], ["Patient", "patient4"]])
 	assert_eq(stage.calls_named("view_open"), [["sunbathing_day2", 1.2]])
+	assert_eq(stage.calls_named("bgm"), [["ch1", 2.0], ["ch1", 2.0]])
+	assert_eq(stage.calls_named("bgm_stop").size(), 2)
+	assert_eq(stage.calls_named("save"), [["ep2_s1_morning"], ["ep2_s2_clinic"], ["ep2_s2_sunbathing"], ["ep2_s3_evening"]])
 	assert_eq(stage.calls_named("card")[0][2], "EP2_EPISODE_LABEL")
 	assert_eq(stage.calls_named("card")[-1][1], "EP2_END")
-	assert_true(bool(StoryState.get_flag("ep2_prescribed_p3", false)))
-	assert_true(bool(StoryState.get_flag("ep2_prescribed_p4", false)))
-	assert_eq(StoryState.get_flag("ep2_frion_reply", ""), "fine")
-	StoryState.reset()
+	for flag: String in ["ep2_prescribed_p3", "ep2_prescribed_p1", "ep2_prescribed_p4"]:
+		assert_true(bool(StoryState.get_flag(flag, false)), "처방 플래그가 저장되지 않았다: %s" % flag)
 	stage.free()
 
 
-## 진료 개시에서 "취소"를 고르면 대기실을 걷다가(진료실 문이 켜진다) 다시 묻는다.
-func test_cancel_start_walks_lobby_then_asks_again() -> void:
+## 1화에서 환자1에게 처방했으면, 약이 잘 들었다며 약을 더 달라고 한다.
+## 오늘 처방하지 않으면 "그래도 또 와도 되죠?"로 끝난다.
+func test_patient1_follow_up_depends_on_ep1_prescription() -> void:
+	StoryState.set_flag("ep1_prescribed_p1", true)
 	var stage := _new_stage()
-	var spoken: PackedStringArray = await _walk("start", stage, [1, 0])
-	assert_eq(spoken.count("EP2_SYS_START_Q"), 2, "취소한 뒤 다시 묻지 않았다.")
-	assert_eq(stage.calls_named("field")[0], ["EP2_HINT_LOBBY", "clinic_door"])
-	assert_eq(stage.calls_named("enable")[0], ["clinic_door", true])
-	assert_eq(spoken[spoken.size() - 1], "EP2_SYS_LESS_TIRED", "취소한 뒤에도 끝까지 가야 한다.")
-	StoryState.reset()
+	# 환자3 처방 · 환자1 처방하지 않음
+	var spoken: PackedStringArray = await _walk("start", stage, [0, 1])
+	assert_true(spoken.has("EP2_P1_RX_01"), "1화에서 처방했는데 처방했을 때 대사가 안 나왔다.")
+	assert_false(spoken.has("EP2_P1_NORX_01"))
+	assert_true(spoken.has("EP2_P1_THANKS_NORX"))
+	assert_false(spoken.has("EP2_P1_THANKS_RX"))
+	assert_false(bool(StoryState.get_flag("ep2_prescribed_p1", true)))
 	stage.free()
 
 
-func test_frion_reply_choice_is_saved() -> void:
+func test_inspect_cues_are_day_2() -> void:
 	var stage := _new_stage()
-	# 진료 개시 · 환자3 처방 · 환자4 처방 다음 선택지가 프리온에게 하는 대답이다.
-	await _walk("start", stage, [0, 0, 0, 1])
-	assert_eq(StoryState.get_flag("ep2_frion_reply", ""), "exam_problem")
-	StoryState.reset()
+	assert_eq(await _walk("inspect_frame_a", stage), PackedStringArray(["EP2_SYS_FRAME_A"]))
+	assert_eq(
+		await _walk("inspect_computer", stage, [1, 3]),
+		PackedStringArray(["EP2_SYS_COMPUTER", "EP2_SYS_MESSENGER", "EP2_SYS_MESSENGER_2", "EP2_SYS_MESSENGER_3", "EP2_SYS_COMPUTER"])
+	)
+	stage.free()
+
+
+func test_morning_chatter_speaks() -> void:
+	var stage := _new_stage()
+	assert_eq(await _walk("chatter_seated3", stage), PackedStringArray(["EP2_CHAT_SEATED3_01", "EP2_CHAT_SEATED3_02"]))
+	assert_eq(await _walk("chatter_walker2", stage), PackedStringArray(["EP2_CHAT_WALKER2_01"]))
 	stage.free()

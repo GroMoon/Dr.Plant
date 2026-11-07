@@ -74,9 +74,13 @@ func test_inspect_cues_speak() -> void:
 	var stage := _new_stage()
 	assert_eq(await _walk("inspect_door", stage), PackedStringArray(["EP1_SYS_CALL_NEXT"]))
 	assert_eq(await _walk("inspect_frame_a", stage), PackedStringArray(["EP1_SYS_FRAME_A"]))
-	# 컴퓨터: 첫 줄이 선택지 질문, 첫 번째 선택지(환자 리스트)의 설명이 이어진다.
+	# 컴퓨터: 첫 줄이 선택지 질문. 환자 리스트를 읽으면 목록으로 돌아오고, "닫는다"(4번째)로 끝난다.
 	assert_eq(
-		await _walk("inspect_computer", stage),
-		PackedStringArray(["EP1_SYS_COMPUTER", "EP1_SYS_PATIENT_LIST"])
+		await _walk("inspect_computer", stage, [0, 3]),
+		PackedStringArray(["EP1_SYS_COMPUTER", "EP1_SYS_PATIENT_LIST", "EP1_SYS_PATIENT_LIST_2", "EP1_SYS_COMPUTER"])
+	)
+	assert_eq(
+		await _walk("inspect_computer", stage, [2, 3]),
+		PackedStringArray(["EP1_SYS_COMPUTER", "EP1_SYS_INTERNET", "EP1_SYS_INTERNET_2", "EP1_SYS_INTERNET_3", "EP1_SYS_COMPUTER"])
 	)
 	stage.free()

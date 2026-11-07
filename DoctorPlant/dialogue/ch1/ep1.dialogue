@@ -197,14 +197,24 @@ $> stage.sfx("door_close")
 # 조사 대사 (진료실)
 # ══════════════════════════════════════════════════════════════════════
 
+# 컴퓨터: 항목을 하나 읽으면 목록으로 돌아온다. "닫는다"를 고르면 끝난다.
+# 화면 내용은 design/requirements/ch1/06-clinic-objects.md "1화" (Claude 작성).
 ~ inspect_computer
 SYSTEM: 진료실 컴퓨터. 화면에 몇 가지 항목이 떠 있다. [ID:EP1_SYS_COMPUTER]
 - TODAY 환자 리스트 [ID:EP1_OPT_PATIENT_LIST]
-	SYSTEM: TODAY 환자 리스트. 오늘 예약된 이름들이 줄지어 있다. (세부 내용 미정) [ID:EP1_SYS_PATIENT_LIST]
+	SYSTEM: TODAY 환자 리스트. 오전 예약 세 명, 오후 예약은 없다. [ID:EP1_SYS_PATIENT_LIST]
+	SYSTEM: 초진 — 두통, 입맛 없음. 재진 — 울렁거림. 재진 — 프리온 님, 기침. [ID:EP1_SYS_PATIENT_LIST_2]
+	=> inspect_computer
 - 원내 메신저 [ID:EP1_OPT_MESSENGER]
-	SYSTEM: 원내 메신저. 읽지 않은 대화는 없다. (세부 내용 미정) [ID:EP1_SYS_MESSENGER]
+	SYSTEM: 원내 메신저. 새 메시지가 두 개 있다. [ID:EP1_SYS_MESSENGER]
+	SYSTEM: 〈그리아〉 닥터~ 점심은 새로 생긴 이슬 카페 어때요? 디저트가 그렇게 비싸대요! [ID:EP1_SYS_MESSENGER_2]
+	SYSTEM: 〈안젤리카〉 프리온 님 오늘 오세요. 전화 목소리가 아주 밝으셨어요. [ID:EP1_SYS_MESSENGER_3]
+	=> inspect_computer
 - 인터넷 [ID:EP1_OPT_INTERNET]
-	SYSTEM: 인터넷. 딱히 찾아볼 것이 떠오르지 않는다. (세부 내용 미정) [ID:EP1_SYS_INTERNET]
+	SYSTEM: 인터넷. 첫 화면에 오늘의 소식이 떠 있다. [ID:EP1_SYS_INTERNET]
+	SYSTEM: 「오늘의 해바라기 — 14시, 일조량 매우 좋음」 [ID:EP1_SYS_INTERNET_2]
+	SYSTEM: 「옆 도시 병원가, 이유 없는 불안 호소하는 환자 늘어」 …제목만 읽고 넘겼다. [ID:EP1_SYS_INTERNET_3]
+	=> inspect_computer
 - 닫는다 [ID:EP1_OPT_CLOSE]
 => END
 
