@@ -27,6 +27,13 @@ const SHEET_TOP: float = 92.0
 @export var petal_count: int = 8
 ## 걷지 않아도 살짝 흔들리게 한다(앉아 있는 NPC 등).
 @export var idle_sway: bool = true
+## 플레이어가 인물을 뚫고 지나가지 않도록 발밑에 작은 충돌체를 둔다. 숨기면(visible = false) 함께 꺼진다.
+## 플레이어의 도형 대체(FieldPlayer 의 Placeholder)는 끈다.
+@export var solid: bool = true
+
+## 발밑 충돌체 반지름 · 위치. 플레이어 충돌체(반지름 16, 발에서 4px 위)보다 조금 작게 잡았다.
+const BODY_RADIUS: float = 12.0
+const BODY_OFFSET: Vector2 = Vector2(0.0, -4.0)
 
 var facing: String = "down":
 	set(value):
@@ -38,10 +45,38 @@ var walking: bool = false
 var _time: float = 0.0
 var _bob: float = 0.0
 var _sheet_frame: int = 0
+var _body_shape: CollisionShape2D = null
 
 
 func _ready() -> void:
 	_time = randf() * TAU
+	if solid:
+		_build_body()
+
+
+func _build_body() -> void:
+	var body := StaticBody2D.new()
+	body.name = "Body"
+	_body_shape = CollisionShape2D.new()
+	var circle := CircleShape2D.new()
+	circle.radius = BODY_RADIUS
+	_body_shape.shape = circle
+	_body_shape.position = BODY_OFFSET
+	body.add_child(_body_shape)
+	add_child(body)
+	visibility_changed.connect(_update_body)
+	_update_body()
+
+
+## 숨긴 인물(진료실 환자 등)은 부딪히지 않는다.
+func _update_body() -> void:
+	if _body_shape != null:
+		_body_shape.set_deferred("disabled", not is_visible_in_tree())
+
+
+## 발밑 충돌체가 켜져 있는지(테스트 · 디버그용).
+func is_blocking() -> bool:
+	return _body_shape != null and not _body_shape.disabled
 
 
 ## 머리 꼭대기까지의 높이(말풍선 위치에 쓴다).

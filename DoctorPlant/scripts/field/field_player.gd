@@ -10,6 +10,8 @@ class_name FieldPlayer
 const SPEED: float = 220.0
 const ACCELERATION: float = 2200.0
 const FRICTION: float = 2600.0
+## 지금 움직이는 쪽과 반대로 방향을 틀 때는 멈추는 힘까지 더해 곧바로 돌아선다(미끄러지듯 도는 느낌을 없앤다).
+const TURN_ACCELERATION: float = ACCELERATION + FRICTION
 
 ## 스프라이트 시트(없으면 도형으로 대체).
 @export var sprite_sheet: Texture2D = null
@@ -25,7 +27,8 @@ const FRICTION: float = 2600.0
 ## 전용 idle 행은 보통 더 느리게 재생한다.
 @export var idle_fps: float = 5.0
 @export var sprite_scale: float = 1.0
-## 픽셀 아트 시트를 쓸 때 켠다. 최근접 필터 + 정수 픽셀 정렬로 떨림을 없앤다.
+## 픽셀 아트 시트를 쓸 때 켠다. 최근접 필터로 그린다.
+## (화면 픽셀 맞춤은 프로젝트 설정 rendering/2d/snap/snap_2d_transforms_to_pixel 이 맡는다)
 @export var pixel_snap: bool = false
 ## 앉은 자세 시트(칸 64x96, 8열 1행). 비우면 앉기 명령은 아무것도 하지 않는다.
 @export var sit_sheet: Texture2D = null
@@ -47,6 +50,8 @@ var _placeholder: Node2D
 func _ready() -> void:
 	_anim = $Sprite
 	_placeholder = $Placeholder
+	# 카메라(EpisodePlayer._process)가 이번 프레임에 옮겨진 위치를 따라가도록 먼저 움직인다.
+	process_priority = -1
 	if sprite_sheet != null:
 		_anim.sprite_frames = _build_sprite_frames()
 		_anim.scale = Vector2.ONE * sprite_scale
@@ -54,25 +59,23 @@ func _ready() -> void:
 		_placeholder.visible = false
 		if pixel_snap:
 			_anim.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		set_process(pixel_snap)
 	else:
 		_anim.visible = false
 		_placeholder.visible = true
-		set_process(false)
 	_update_animation(Vector2.ZERO)
 
 
-## 스프라이트를 정수 픽셀에 맞춰 떨림(지지직거림)을 없앤다.
-func _process(_delta: float) -> void:
-	_anim.position = global_position.round() - global_position
-
-
-func _physics_process(delta: float) -> void:
+## 이동은 물리 틱(60Hz)이 아니라 화면 프레임마다 한다.
+## 물리 틱에서 움직이면 주사율이 60보다 높거나 프레임 간격이 고르지 않을 때 몇 프레임씩 멈췄다 뛰어서 끊겨 보인다.
+## 벽은 움직이지 않는 StaticBody2D 라 프레임마다 move_and_slide 해도 충돌은 그대로 맞다.
+## (예전에는 스프라이트를 정수 월드 픽셀로 반올림해서, 확대 1.6배 화면에서 걸음이 6.4 · 6.4 · 4.8px 로 들쭉날쭉했다)
+func _process(delta: float) -> void:
 	var direction: Vector2 = _read_direction() if controllable else Vector2.ZERO
 	if direction == Vector2.ZERO:
 		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
 	else:
-		velocity = velocity.move_toward(direction * SPEED, ACCELERATION * delta)
+		var rate: float = ACCELERATION if velocity.dot(direction) >= 0.0 else TURN_ACCELERATION
+		velocity = velocity.move_toward(direction * SPEED, rate * delta)
 	move_and_slide()
 	_update_animation(direction)
 

@@ -50,6 +50,8 @@ const CHATTER_CUE_PREFIX: String = "chatter_"
 const CALL_NEXT_EXIT: String = "call_next"
 
 const FOLLOW_ZOOM: float = 1.6
+## 카메라가 플레이어를 따라가는 빠르기(클수록 바짝 붙는다). 예전 물리 틱 lerp(틱마다 8 × delta)와 비슷하게 맞췄다.
+const CAMERA_FOLLOW_SPEED: float = 8.0
 
 signal advance_requested
 
@@ -113,17 +115,17 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	StoryState.playtime += delta
+	_follow_player(delta)
 
 
-## 카메라 추적은 물리 프레임에서 한다. 렌더 프레임에서 따라가면
-## 플레이어 갱신과 어긋나 화면이 떨린다.
-func _physics_process(delta: float) -> void:
+## 카메라 추적. 플레이어가 화면 프레임마다 움직이므로(FieldPlayer._process, 먼저 실행됨) 카메라도 프레임마다 따라간다.
+## 프레임 길이와 상관없이 같은 빠르기로 다가가도록 지수 감쇠로 섞는다.
+## 반올림하지 않는다 — 화면 픽셀 맞춤은 프로젝트 설정(snap_2d_transforms_to_pixel)이 한다.
+func _follow_player(delta: float) -> void:
 	if not (_camera_follow and is_instance_valid(_player)):
 		return
-	var target: Vector2 = _camera.global_position.lerp(
-		_player.global_position, clampf(delta * 8.0, 0.0, 1.0)
-	)
-	_camera.global_position = target.round()
+	var weight: float = 1.0 - exp(-CAMERA_FOLLOW_SPEED * delta)
+	_camera.global_position = _camera.global_position.lerp(_player.global_position, weight)
 
 
 func _unhandled_input(event: InputEvent) -> void:

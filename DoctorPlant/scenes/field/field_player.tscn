@@ -23,6 +23,7 @@ shape = SubResource("CircleShape2D_body")
 script = ExtResource("2_figure")
 coat_color = Color(1, 1, 1, 1)
 idle_sway = false
+solid = false
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 visible = false
