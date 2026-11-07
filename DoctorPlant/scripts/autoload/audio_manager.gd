@@ -1,9 +1,14 @@
 extends Node
 ## BGM / 효과음 재생 담당.
-## 실제 오디오 에셋이 아직 없으므로(assets/audio 비어 있음) 사운드가 없으면
-## 코드로 생성한 단순 톤을 임시로 쓴다. 에셋이 들어오면 아래 경로 상수만 바꾸면 된다.
+## 오디오 파일이 없는 소리는 코드로 생성한 단순 톤을 임시로 쓴다.
+## 에셋이 들어오면 아래 경로 상수만 바꾸면 된다.
 
-const BGM_TITLE_PATH: String = "res://assets/audio/bgm/title.ogg"
+## BGM. 파일이 없으면 코드로 만든 패드 루프로 대신한다. 모두 반복 재생한다.
+const BGM_TITLE_PATH: String = "res://assets/audio/bgm/ch0-intro-01.mp3"
+const BGM_CH1_PATH: String = "res://assets/audio/bgm/ch1-property-02.mp3"
+## 대사 타이핑음 · 효과음 밑에 깔리도록 BGM 은 조금 낮춰 튼다.
+const BGM_VOLUME_DB: float = -6.0
+const BGM_SILENT_DB: float = -40.0
 const SFX_SELECT_PATH: String = "res://assets/audio/sfx/ui_select.wav"
 const SFX_MOVE_PATH: String = "res://assets/audio/sfx/ui_move.wav"
 
@@ -39,7 +44,8 @@ var _typing_player: AudioStreamPlayer
 var _last_typing_msec: int = -100000
 var _sfx_select: AudioStream
 var _sfx_move: AudioStream
-var _bgm_title: AudioStream
+var _bgm_table: Dictionary = {}
+var _bgm_tween: Tween = null
 var _sfx_table: Dictionary = {}
 
 
@@ -74,7 +80,11 @@ func _ready() -> void:
 
 	_sfx_select = _load_or_generate(SFX_SELECT_PATH, _make_blip(880.0, 0.07, 0.35))
 	_sfx_move = _load_or_generate(SFX_MOVE_PATH, _make_blip(1320.0, 0.04, 0.2))
-	_bgm_title = _load_or_generate(BGM_TITLE_PATH, _make_pad_loop())
+	var pad: AudioStream = _make_pad_loop()
+	_bgm_table = {
+		&"title": _looped(_load_or_generate(BGM_TITLE_PATH, pad)),
+		&"ch1": _looped(_load_or_generate(BGM_CH1_PATH, pad)),
+	}
 
 	_steps_player.stream = _looped(_load_or_generate(SFX_STEPS_PATH, _make_steps_loop()))
 	_murmur_player.stream = _looped(_load_or_generate(AMB_MURMUR_PATH, _make_murmur_loop()))
@@ -90,14 +100,40 @@ func _ready() -> void:
 
 
 func play_bgm_title() -> void:
-	if _bgm_player.stream == _bgm_title and _bgm_player.playing:
+	play_bgm(&"title")
+
+
+## BGM 을 튼다. 같은 곡이 이미 나오고 있으면 그대로 둔다. kind: title / ch1
+func play_bgm(kind: StringName, fade: float = 0.0) -> void:
+	var stream: AudioStream = _bgm_table.get(kind)
+	if stream == null:
+		push_warning("등록되지 않은 BGM: %s" % kind)
 		return
-	_bgm_player.stream = _bgm_title
+	if _bgm_player.stream == stream and _bgm_player.playing:
+		return
+	_kill_bgm_tween()
+	_bgm_player.stream = stream
+	_bgm_player.volume_db = BGM_SILENT_DB if fade > 0.0 else BGM_VOLUME_DB
 	_bgm_player.play()
+	if fade > 0.0:
+		_bgm_tween = create_tween()
+		_bgm_tween.tween_property(_bgm_player, "volume_db", BGM_VOLUME_DB, fade)
 
 
-func stop_bgm() -> void:
-	_bgm_player.stop()
+func stop_bgm(fade: float = 0.0) -> void:
+	_kill_bgm_tween()
+	if fade <= 0.0 or not _bgm_player.playing:
+		_bgm_player.stop()
+		return
+	_bgm_tween = create_tween()
+	_bgm_tween.tween_property(_bgm_player, "volume_db", BGM_SILENT_DB, fade)
+	_bgm_tween.tween_callback(_bgm_player.stop)
+
+
+func _kill_bgm_tween() -> void:
+	if _bgm_tween != null and _bgm_tween.is_valid():
+		_bgm_tween.kill()
+	_bgm_tween = null
 
 
 func play_select() -> void:
