@@ -47,6 +47,7 @@ $> wait(0.8)
 # ══════════════════════════════════════════════════════════════════════
 $> stage.room("clinic")
 $> stage.player_at(Vector2(536, 248))
+$> stage.player_sit(true)
 $> stage.tint("morning", 0.0)
 $> stage.cam_set(Vector2(627, 352), 1.6)
 $> stage.enable("sun_button", false)
@@ -82,6 +83,7 @@ $> stage.field("EP1_HINT_CLINIC", "door")
 # ── 환자2 ─────────────────────────────────────────────────────────────
 # 문에서 환자를 부른 뒤 의사는 책상 뒤 자리로 돌아간다.
 $> stage.player_at(Vector2(536, 248))
+$> stage.player_sit(true)
 $> stage.npc_look("Patient", "patient2")
 $> stage.npc("Patient", true)
 $> stage.cam_set(Vector2(627, 352), 1.6)
@@ -100,6 +102,7 @@ SYSTEM: 약을 처방해줄까? [ID:EP1_P2_PRESCRIBE_Q]
 # ── 다음 환자 호출 → 프리온 ───────────────────────────────────────────
 $> stage.field("EP1_HINT_CLINIC", "door")
 $> stage.player_at(Vector2(536, 248))
+$> stage.player_sit(true)
 $> stage.npc_look("Patient", "frion")
 $> stage.npc("Patient", true)
 $> stage.cam_set(Vector2(627, 352), 1.6)

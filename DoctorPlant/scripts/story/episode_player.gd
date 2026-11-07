@@ -26,10 +26,10 @@ const VIEWS: Dictionary = {
 ## 인물 겉모습(스프라이트 시트). 대본에서 stage.npc_look("Patient", "frion") 처럼 부른다.
 ## 진료실 NPC 하나를 환자마다 다른 시트로 바꿔 쓴다. 모두 임시 시트(_tmp)다.
 const LOOKS: Dictionary = {
-	"patient1": "res://assets/characters/sprite/patient1_tmp.png",
-	"patient2": "res://assets/characters/sprite/patient2_tmp.png",
-	"patient3": "res://assets/characters/sprite/patient3_tmp.png",
-	"patient4": "res://assets/characters/sprite/patient4_tmp.png",
+	"patient1": "res://assets/characters/sprite/npc_extra_08_tmp.png",
+	"patient2": "res://assets/characters/sprite/npc_extra_02_tmp.png",
+	"patient3": "res://assets/characters/sprite/npc_extra_05_tmp.png",
+	"patient4": "res://assets/characters/sprite/npc_extra_09_tmp.png",
 	"frion": "res://assets/characters/sprite/frion_tmp.png",
 }
 ## 시간대 색조. 대본에서 stage.tint("morning", 초) 처럼 부른다.
@@ -185,6 +185,7 @@ func _on_dialogue_mutated(mutation: Dictionary) -> void:
 #   card(label, title, sub, 초)         장·에피소드 카드. 인자는 문자열 키, 안 쓰는 칸은 ""
 #   room(방)                            필드 씬 교체. 방 이름은 ROOMS
 #   player_at(위치) / player_hide()     플레이어 세우기(없으면 만든다) / 숨기기
+#   player_sit(켬)                      플레이어 앉기 / 일어서기(앉은 자세 시트가 있을 때만)
 #   tint(시간대, 초)                    방 전체 색조. 시간대는 TINTS
 #   npc(id, 보임)                       방 안 NPC 표시/숨김
 #   npc_look(id, 모습)                  방 안 NPC 겉모습 바꾸기. 모습은 LOOKS
@@ -256,6 +257,12 @@ func player_at(at: Vector2) -> void:
 func player_hide() -> void:
 	if _player != null:
 		_player.visible = false
+
+
+## 의사를 그 자리에 앉히거나 일으킨다(진료 중 책상 앞 등). 필드 조작이 시작되면 저절로 일어선다.
+func player_sit(on: bool) -> void:
+	if _player != null:
+		_player.set_sitting(on)
 
 
 func tint(preset: String, time: float) -> void:
@@ -391,6 +398,7 @@ func field(hint_key: String, exit_id: String) -> void:
 		_spawn_player(_room.spawn_point)
 	_dialogue.close()
 	_player.visible = true
+	_player.set_sitting(false)
 	_camera_follow = true
 	_camera.zoom = Vector2(FOLLOW_ZOOM, FOLLOW_ZOOM)
 	if not hint_key.is_empty():

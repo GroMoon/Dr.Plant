@@ -34,6 +34,7 @@ $> wait(0.6)
 # ══════════════════════════════════════════════════════════════════════
 $> stage.room("clinic")
 $> stage.player_at(Vector2(536, 248))
+$> stage.player_sit(true)
 $> stage.tint("morning", 0.0)
 $> stage.cam_set(Vector2(627, 352), 1.6)
 $> stage.enable("sun_button", false)
@@ -60,6 +61,7 @@ SYSTEM: 약을 처방해줄까? [ID:EP2_P3_PRESCRIBE_Q]
 # ── 다음 환자 호출 → 환자4 ────────────────────────────────────────────
 $> stage.field("EP1_HINT_CLINIC", "door")
 $> stage.player_at(Vector2(536, 248))
+$> stage.player_sit(true)
 $> stage.npc_look("Patient", "patient4")
 $> stage.npc("Patient", true)
 $> stage.cam_set(Vector2(627, 352), 1.6)
@@ -79,6 +81,7 @@ SYSTEM: 약을 처방해줄까? [ID:EP2_P4_PRESCRIBE_Q]
 # ── 다음 환자 호출 → 프리온 (맨드레이크 낌새) ─────────────────────────
 $> stage.field("EP1_HINT_CLINIC", "door")
 $> stage.player_at(Vector2(536, 248))
+$> stage.player_sit(true)
 $> stage.npc_look("Patient", "frion")
 $> stage.npc("Patient", true)
 $> stage.cam_set(Vector2(627, 352), 1.6)

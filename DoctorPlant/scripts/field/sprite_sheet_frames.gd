@@ -1,0 +1,74 @@
+extends RefCounted
+class_name SpriteSheetFrames
+## 필드 스프라이트 시트(칸 64x96, 8열 5행)를 walk_*/idle_* 애니메이션으로 자른다.
+## 플레이어(FieldPlayer)와 인물(PlantFigure)이 같이 쓴다.
+##
+## 시트 규격: 0행 idle(앞) · 1행 걷기 아래 · 2행 걷기 위 · 3행 걷기 왼쪽 · 4행 걷기 오른쪽.
+
+const DIRECTIONS: Array[String] = ["down", "up", "left", "right"]
+const DEFAULT_COLUMNS: int = 8
+const DEFAULT_ROWS: int = 5
+## 걸을 때 쓸 행 번호. 아래·위·왼쪽·오른쪽 순서.
+const DEFAULT_WALK_ROWS: PackedInt32Array = [1, 2, 3, 4]
+## 제자리에 설 때 쓸 행 번호. 걷기 행과 같으면 그 행의 첫 프레임만 쓴다.
+const DEFAULT_IDLE_ROWS: PackedInt32Array = [0, 2, 3, 4]
+
+
+## 걷기 행과 idle 행이 같으면 그 행의 첫 프레임(서 있는 자세)을 idle 로,
+## 다르면 idle 행 전체를 전용 idle 애니메이션(idle_fps)으로 만든다.
+static func build(
+	sheet: Texture2D,
+	columns: int = DEFAULT_COLUMNS,
+	rows: int = DEFAULT_ROWS,
+	walk_rows: PackedInt32Array = DEFAULT_WALK_ROWS,
+	idle_rows: PackedInt32Array = DEFAULT_IDLE_ROWS,
+	fps: float = 10.0,
+	idle_fps: float = 5.0
+) -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	frames.remove_animation(&"default")
+	var frame_size := Vector2(
+		float(sheet.get_width()) / float(maxi(columns, 1)),
+		float(sheet.get_height()) / float(maxi(rows, 1))
+	)
+	for i: int in DIRECTIONS.size():
+		var walk_row: int = _row_at(walk_rows, i, 0, rows)
+		var idle_row: int = _row_at(idle_rows, i, walk_row, rows)
+		_add_row(frames, sheet, StringName("walk_%s" % DIRECTIONS[i]), walk_row, frame_size, columns, fps)
+		if idle_row == walk_row:
+			_add_row(frames, sheet, StringName("idle_%s" % DIRECTIONS[i]), idle_row, frame_size, 1, fps)
+		else:
+			_add_row(frames, sheet, StringName("idle_%s" % DIRECTIONS[i]), idle_row, frame_size, columns, idle_fps)
+	return frames
+
+
+## 한 줄짜리 시트(예: 앉은 자세 8프레임)를 animation_name 애니메이션으로 더한다.
+static func add_strip(frames: SpriteFrames, sheet: Texture2D, animation_name: StringName, columns: int, fps: float) -> void:
+	var frame_size := Vector2(float(sheet.get_width()) / float(maxi(columns, 1)), float(sheet.get_height()))
+	_add_row(frames, sheet, animation_name, 0, frame_size, columns, fps)
+
+
+static func _row_at(list: PackedInt32Array, index: int, fallback: int, rows: int) -> int:
+	if index >= list.size():
+		return fallback
+	return clampi(list[index], 0, rows - 1)
+
+
+static func _add_row(
+	frames: SpriteFrames,
+	sheet: Texture2D,
+	animation_name: StringName,
+	row: int,
+	frame_size: Vector2,
+	columns: int,
+	fps: float
+) -> void:
+	frames.add_animation(animation_name)
+	frames.set_animation_speed(animation_name, fps)
+	for column: int in columns:
+		var atlas := AtlasTexture.new()
+		atlas.atlas = sheet
+		atlas.region = Rect2(Vector2(column, row) * frame_size, frame_size)
+		# 이웃 프레임의 픽셀이 새어 들어오는 것(테두리 지지직거림)을 막는다.
+		atlas.filter_clip = true
+		frames.add_frame(animation_name, atlas)
