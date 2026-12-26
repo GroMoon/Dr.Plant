@@ -1,0 +1,179 @@
+{
+ "source": "treatment-moring.png",
+ "image_size": [
+  1672,
+  941
+ ],
+ "draw_order": [
+  "rug",
+  "window",
+  "frame_a",
+  "frame_b",
+  "frame_c",
+  "frame_d",
+  "frame_e",
+  "bookshelf",
+  "drawer_cabinet",
+  "curtain_stand",
+  "bed",
+  "bed_stool",
+  "desk_chair",
+  "side_drawer",
+  "trash_can",
+  "desk",
+  "binders",
+  "computer",
+  "pen_cup",
+  "patient_stool_a",
+  "patient_stool_b",
+  "sink_counter",
+  "cart",
+  "door"
+ ],
+ "props": {
+  "rug": {
+   "x": 535,
+   "y": 335,
+   "w": 412,
+   "h": 214
+  },
+  "bed": {
+   "x": 53,
+   "y": 230,
+   "w": 132,
+   "h": 290
+  },
+  "bed_stool": {
+   "x": 210,
+   "y": 383,
+   "w": 69,
+   "h": 85
+  },
+  "curtain_stand": {
+   "x": 323,
+   "y": 66,
+   "w": 63,
+   "h": 453
+  },
+  "window": {
+   "x": 436,
+   "y": 85,
+   "w": 454,
+   "h": 108
+  },
+  "frame_a": {
+   "x": 930,
+   "y": 96,
+   "w": 71,
+   "h": 76
+  },
+  "frame_b": {
+   "x": 1030,
+   "y": 114,
+   "w": 75,
+   "h": 82
+  },
+  "frame_c": {
+   "x": 1130,
+   "y": 97,
+   "w": 65,
+   "h": 64
+  },
+  "frame_d": {
+   "x": 1144,
+   "y": 162,
+   "w": 44,
+   "h": 48
+  },
+  "frame_e": {
+   "x": 1230,
+   "y": 107,
+   "w": 60,
+   "h": 85
+  },
+  "bookshelf": {
+   "x": 1328,
+   "y": 83,
+   "w": 185,
+   "h": 218
+  },
+  "drawer_cabinet": {
+   "x": 1512,
+   "y": 82,
+   "w": 126,
+   "h": 219
+  },
+  "cart": {
+   "x": 1299,
+   "y": 405,
+   "w": 98,
+   "h": 145
+  },
+  "sink_counter": {
+   "x": 1393,
+   "y": 341,
+   "w": 245,
+   "h": 201
+  },
+  "door": {
+   "x": 666,
+   "y": 576,
+   "w": 182,
+   "h": 194
+  },
+  "desk_chair": {
+   "x": 662,
+   "y": 282,
+   "w": 104,
+   "h": 79
+  },
+  "side_drawer": {
+   "x": 822,
+   "y": 284,
+   "w": 79,
+   "h": 77
+  },
+  "trash_can": {
+   "x": 900,
+   "y": 334,
+   "w": 47,
+   "h": 58
+  },
+  "patient_stool_a": {
+   "x": 620,
+   "y": 473,
+   "w": 72,
+   "h": 79
+  },
+  "patient_stool_b": {
+   "x": 752,
+   "y": 473,
+   "w": 72,
+   "h": 78
+  },
+  "desk": {
+   "x": 566,
+   "y": 356,
+   "w": 334,
+   "h": 134
+  },
+  "binders": {
+   "x": 576,
+   "y": 362,
+   "w": 56,
+   "h": 66
+  },
+  "computer": {
+   "x": 630,
+   "y": 362,
+   "w": 132,
+   "h": 73
+  },
+  "pen_cup": {
+   "x": 760,
+   "y": 385,
+   "w": 32,
+   "h": 49
+  }
+ }
+}
