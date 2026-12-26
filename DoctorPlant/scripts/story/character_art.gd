@@ -9,7 +9,7 @@ const PORTRAITS: Dictionary = {
 	"의사": "res://assets/characters/illustration/doctor_tmp.png",
 	"안젤리카": "res://assets/characters/illustration/angelica_tmp.png",
 	"그리아": "res://assets/characters/illustration/gria_tmp.png",
-	"프리온": "res://assets/characters/illustration/frion_tmp.png",
+	"프리안": "res://assets/characters/illustration/frion_tmp.png",
 	"베티": "res://assets/characters/illustration/betty_tmp.png",
 	"클리티에": "res://assets/characters/illustration/clytie_tmp.png",
 	"이덴": "res://assets/characters/illustration/eden_tmp.png",

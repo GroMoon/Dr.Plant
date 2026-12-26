@@ -24,10 +24,11 @@ $> stage.save("ep3_s1_morning")
 그리아: 안녕하세요? 오늘도 힘내봐요! [ID:EP3_GRIA_01]
 =>< ask_start
 
-$> stage.sfx("door_open")
+# 어두워진 다음 진료실 문이 끼익 열린다(11-22 사용자 요청: 끼익은 암전 뒤에).
 $> stage.fade_out(1.2)
 $> stage.amb_stop("murmur")
-$> wait(0.6)
+$> stage.sfx("door_open")
+$> wait(1.4)
 
 # ══════════════════════════════════════════════════════════════════════
 # 장면 2 : 진료실
@@ -60,15 +61,15 @@ SYSTEM: 처음보는 증상입니다. 약을 처방할 수 없습니다. [ID:EP3
 환자5: 의사이니, 방법을 찾아주시겠지요. [ID:EP3_P5_04]
 =>< patient_leaves
 
-# ── 다음 환자 호출 → 프리온 (몸살) ────────────────────────────────────
+# ── 다음 환자 호출 → 프리안 (몸살) ────────────────────────────────────
 $> stage.field("EP1_HINT_CLINIC", "call_next")
 $> stage.player_at(Vector2(536, 248))
 $> stage.player_sit(true)
 $> stage.npc_look("Patient", "frion")
 $> stage.npc("Patient", true)
 $> stage.cam_set(Vector2(627, 352), 1.6)
-프리온: 으슬으슬 하고 몸에 기운이 없네요. 몸살같은데, 약만 처방해주시면 될 듯 해요. [ID:EP3_FRION_01]
-프리온: 자주 이렇게 몸살이 오거든요. [ID:EP3_FRION_02]
+프리안: 으슬으슬 하고 몸에 기운이 없네요. 몸살같은데, 약만 처방해주시면 될 듯 해요. [ID:EP3_FRION_01]
+프리안: 자주 이렇게 몸살이 오거든요. [ID:EP3_FRION_02]
 $> stage.minigame(false)
 
 # ── 페이드 아웃 후 검은 화면 유지 → 알림음 ────────────────────────────
@@ -77,7 +78,7 @@ $> stage.bgm_stop(1.2)
 $> stage.fade_out(1.2)
 $> stage.npc("Patient", false)
 $> wait(2.0)
-$> stage.sfx("chime")
+$> stage.sfx("sunbath_chime")
 $> wait(1.0)
 알림: 해바라기 10분 전입니다. [ID:EP3_NOTICE_SUNBATH]
 $> stage.fade_in(1.4)
@@ -115,12 +116,13 @@ $> stage.save("ep3_s3_evening")
 안젤리카: 다 닥터의 노력이죠. 전… 이 직업이 참 좋아요. [ID:EP3_ANGELICA_03]
 안젤리카: 말이 길었네요! 내일 뵈어요, 닥터. [ID:EP3_ANGELICA_04]
 
-# 문 밖으로 나가려고 하면 페이드 아웃.
+# 문 밖으로 나가려고 하면 페이드 아웃, 어두워진 뒤 문이 끼익 열린다.
 $> stage.field("EP1_HINT_EXIT", "exit_door")
-$> stage.sfx("door_open")
 SYSTEM: 오늘은 조금 덜 피곤한 듯 싶기도 하다. [ID:EP3_SYS_LESS_TIRED]
 $> stage.bgm_stop(2.2)
 $> stage.fade_out(2.2)
+$> stage.sfx("door_open")
+$> wait(1.4)
 $> stage.card("", "EP3_END", "", 2.4)
 => END
 
@@ -161,7 +163,7 @@ SYSTEM: 진료실 컴퓨터. 화면에 몇 가지 항목이 떠 있다. [ID:EP3_
 	$> stage.call_next()
 - TODAY 환자 리스트 [ID:EP3_OPT_PATIENT_LIST]
 	SYSTEM: TODAY 환자 리스트. 오늘은 두 명뿐이다. [ID:EP3_SYS_PATIENT_LIST]
-	SYSTEM: 당일 접수 — 어르신, 얼굴이 상했다며 아침 일찍 오심. 재진 — 프리온 님, 몸살 기운. [ID:EP3_SYS_PATIENT_LIST_2]
+	SYSTEM: 당일 접수 — 어르신, 얼굴이 상했다며 아침 일찍 오심. 재진 — 프리안 님, 몸살 기운. [ID:EP3_SYS_PATIENT_LIST_2]
 	=> inspect_computer
 - 원내 메신저 [ID:EP3_OPT_MESSENGER]
 	SYSTEM: 원내 메신저. 새 메시지가 두 개 있다. [ID:EP3_SYS_MESSENGER]

@@ -108,6 +108,24 @@ func test_host_time_limit_fails_and_closes() -> void:
 	assert_eq(result["game"], "leaf")
 
 
+## "진료 생략": 버튼을 누르면 판이 멈추고 생략 결과로 닫힌다. 준비 중에 눌러도 판이 시작되지 않는다.
+func test_host_skip_button_closes_as_skipped() -> void:
+	var host := HOST_SCENE.instantiate() as MinigameHost
+	host.game_id = "leaf"
+	add_child_autofree(host)
+	watch_signals(host)
+	var skip: Button = host.get_node("SkipButton")
+	assert_eq(skip.focus_mode, Control.FOCUS_NONE, "생략 버튼이 키 입력 포커스를 가져간다.")
+	skip.pressed.emit()
+	await wait_seconds(MinigameHost.READY_TIME + 0.2)
+	assert_false(host.current_game().active, "생략했는데 판이 시작됐다.")
+	await wait_for_signal(host.finished, 5.0)
+	assert_signal_emitted(host, "finished")
+	var result: Dictionary = get_signal_parameters(host, "finished")[0]
+	assert_true(bool(result["skipped"]))
+	assert_false(bool(result["complete"]))
+
+
 func test_host_without_time_limit_does_not_fail() -> void:
 	var host := HOST_SCENE.instantiate() as MinigameHost
 	host.game_id = "leaf"

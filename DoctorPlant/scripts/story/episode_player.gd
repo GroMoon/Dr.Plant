@@ -49,6 +49,10 @@ const CHATTER_CUE_PREFIX: String = "chatter_"
 ## 조사 지점이 아니라 컴퓨터 메뉴의 "다음 환자 호출"(대본에서 stage.call_next())로 끝난다.
 const CALL_NEXT_EXIT: String = "call_next"
 
+## 선택지 질문을 선택지 창에 그대로 띄우는 화자(나레이션 · 시스템). 그 밖의 인물이 묻는 줄은
+## 대사창에 이름 · 얼굴창과 함께 먼저 보여 주고, 선택지 창에는 질문을 다시 쓰지 않는다.
+const NARRATION_SPEAKERS: Array[String] = ["", "SYSTEM", "알림"]
+
 const FOLLOW_ZOOM: float = 1.6
 ## 카메라가 플레이어를 따라가는 빠르기(클수록 바짝 붙는다). 예전 물리 틱 lerp(틱마다 8 × delta)와 비슷하게 맞췄다.
 const CAMERA_FOLLOW_SPEED: float = 8.0
@@ -176,11 +180,18 @@ func _say(line: DialogueLine) -> void:
 	_awaiting_advance = false
 
 
+## 인물이 묻는 줄(예: 환자5 "앞으로 어찌 하면 되겠소?")은 그 인물의 대사로 먼저 보여 주고,
+## 대사창을 띄운 채 선택지를 연다. 시스템 질문("약을 처방해줄까?")은 선택지 창에 질문으로 띄운다.
 func _choose(line: DialogueLine) -> DialogueResponse:
-	_dialogue.close()
-	_choices.open(line)
+	var spoken: bool = not NARRATION_SPEAKERS.has(line.character)
+	if spoken:
+		await _say(line)
+	else:
+		_dialogue.close()
+	_choices.open(line, not spoken)
 	var response: DialogueResponse = await _choices.chosen
 	_choices.close()
+	_dialogue.close()
 	return response
 
 
@@ -559,6 +570,7 @@ func _enable_field(active: bool) -> void:
 		_chatter.set_listening(active)
 	if not active:
 		_prompt.hide()
+		_set_interact_hint(false)
 	elif _room != null and _room.focus() != null:
 		_on_focus_changed(_room.focus())
 
@@ -586,12 +598,20 @@ func _on_interaction_requested(_target: Interactable) -> void:
 	pass
 
 
+## 조사할 수 있는 지점 앞에 서면 화면 아래 안내와 함께 의사 머리 위에 "!" 말풍선을 띄운다.
 func _on_focus_changed(target: Interactable) -> void:
 	if target == null or not _field_active:
 		_prompt.hide()
+		_set_interact_hint(false)
 		return
 	_prompt.text = tr("FIELD_INTERACT_HINT").format([target.label()])
 	_prompt.show()
+	_set_interact_hint(true)
+
+
+func _set_interact_hint(on: bool) -> void:
+	if _player != null and is_instance_valid(_player):
+		_player.set_interact_hint(on)
 
 
 ## 에피소드를 마친다. 다음 화가 있으면 그 화부터 이어 하도록 다음 씬을 저장한다.

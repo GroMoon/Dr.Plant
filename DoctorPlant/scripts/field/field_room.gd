@@ -19,6 +19,8 @@ const FIGURE_HOLDERS: Array[String] = ["Npcs", "Crowd"]
 var _player: Node2D = null
 var _nearby: Array[Interactable] = []
 var _focus: Interactable = null
+## 방 씬만 따로 실행(에디터 F6)했을 때 붙이는 카메라. 게임에서는 EpisodePlayer 가 카메라를 맡는다.
+var _solo_camera: Camera2D = null
 
 
 func _ready() -> void:
@@ -27,6 +29,28 @@ func _ready() -> void:
 		target.body_exited.connect(_on_body_exited.bind(target))
 		target.interacted.connect(_on_interacted)
 		target.set_highlight(false)
+	if get_parent() == get_tree().root:
+		_start_solo()
+
+
+## 방 씬만 따로 실행했을 때(에디터 F6) 의사와 카메라를 붙여 바로 걸어 다닐 수 있게 한다.
+## 게임에서는 EpisodePlayer 가 방을 자기 밑에 붙이므로 이 경로를 타지 않는다.
+## 카메라 확대 · 추적 빠르기는 EpisodePlayer.FOLLOW_ZOOM · CAMERA_FOLLOW_SPEED 와 같게 맞췄다.
+func _start_solo() -> void:
+	var player: Node2D = (load("res://scenes/field/field_player.tscn") as PackedScene).instantiate()
+	add_child(player)
+	set_player(player)
+	player.set("controllable", true)
+	set_input_enabled(true)
+	_solo_camera = Camera2D.new()
+	_solo_camera.zoom = Vector2(1.6, 1.6)
+	_solo_camera.limit_left = int(camera_bounds.position.x)
+	_solo_camera.limit_top = int(camera_bounds.position.y)
+	_solo_camera.limit_right = int(camera_bounds.end.x)
+	_solo_camera.limit_bottom = int(camera_bounds.end.y)
+	add_child(_solo_camera)
+	_solo_camera.global_position = player.global_position
+	_solo_camera.make_current()
 
 
 func interactables() -> Array[Interactable]:
@@ -82,8 +106,11 @@ func try_interact() -> bool:
 	return true
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	_update_focus()
+	if _solo_camera != null and _player != null:
+		var weight: float = 1.0 - exp(-8.0 * delta)
+		_solo_camera.global_position = _solo_camera.global_position.lerp(_player.global_position, weight)
 
 
 func _update_focus() -> void:

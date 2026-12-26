@@ -4,6 +4,8 @@ class_name MinigameHost
 ##
 ## 흐름: 등장 → 제목·안내 → "준비…" → 플레이 → "완료!" → 퇴장.
 ## 제한 시간이 있으면 남은 시간을 보여 주고, 다 되면 "실패…" 를 띄우고 스스로 닫힌다(어려운 진찰).
+## 창 오른쪽의 "진료 생략" 버튼을 누르면 언제든 진찰을 건너뛴다(진료를 안 할 수도 있다는 게임 컨셉, 11-22 사용자 요청).
+## 결과의 "skipped" 가 true 가 된다. 버튼은 마우스로만 누른다(키 입력은 미니게임 조작에 쓰이므로 포커스를 받지 않는다).
 ## 에피소드 대본에서는 `$> stage.minigame(튜토리얼)` 로 부른다(episode_player.gd).
 ## 요구사항: design/requirements/ch1/02-minigame.md
 
@@ -42,11 +44,15 @@ static var last_game_id: String = ""
 @onready var _slot: Control = $Slot
 @onready var _status: Label = $Status
 @onready var _stamp: Label = $Stamp
+@onready var _skip_button: Button = $SkipButton
 
 var _entry: Dictionary = {}
 var _game: Minigame = null
 var _elapsed: float = 0.0
 var _playing: bool = false
+## 완료 · 실패 · 생략 중 하나로 닫히는 중이다. 두 번 닫히지 않게 한다.
+var _closing: bool = false
+var _skipped: bool = false
 var _status_tween: Tween = null
 
 
@@ -88,6 +94,8 @@ func _ready() -> void:
 	_stamp.text = tr("MG_CLEAR")
 	_stamp.hide()
 	_status.text = ""
+	_skip_button.text = tr("MG_SKIP")
+	_skip_button.pressed.connect(_on_skip_pressed)
 
 	_game = (load(String(_entry["scene"])) as PackedScene).instantiate() as Minigame
 	_game.progress_changed.connect(_on_progress_changed)
@@ -100,6 +108,8 @@ func _ready() -> void:
 	tween.tween_property(self, "modulate:a", 1.0, FADE_TIME)
 	_show_status(tr("MG_READY"), Minigame.COLOR_TEXT, READY_TIME)
 	await get_tree().create_timer(READY_TIME, false).timeout
+	if _closing:
+		return
 	_playing = true
 	_game.begin()
 
@@ -147,12 +157,16 @@ func _update_time_left() -> void:
 
 
 func _on_completed() -> void:
+	if _closing:
+		return
 	_playing = false
 	AudioManager.play_sfx(&"chime")
 	await _close_with_stamp(true)
 
 
 func _on_timed_out() -> void:
+	if _closing:
+		return
 	_playing = false
 	_game.stop()
 	AudioManager.play_sfx(&"buzz")
@@ -161,7 +175,22 @@ func _on_timed_out() -> void:
 	await _close_with_stamp(false)
 
 
+## "진료 생략": 하던 미니게임을 멈추고 "생략" 도장을 찍고 닫는다.
+func _on_skip_pressed() -> void:
+	if _closing:
+		return
+	_playing = false
+	_skipped = true
+	_game.stop()
+	AudioManager.play_select()
+	_stamp.text = tr("MG_SKIPPED")
+	_stamp.add_theme_color_override("font_color", Minigame.COLOR_TEXT)
+	await _close_with_stamp(false)
+
+
 func _close_with_stamp(complete: bool) -> void:
+	_closing = true
+	_skip_button.disabled = true
 	_stamp.show()
 	_stamp.pivot_offset = _stamp.size * 0.5
 	_stamp.scale = Vector2(1.6, 1.6)
@@ -176,6 +205,7 @@ func _close_with_stamp(complete: bool) -> void:
 	finished.emit({
 		"game": current_game_id(),
 		"complete": complete,
+		"skipped": _skipped,
 		"mistakes": _game.mistakes,
 		"time": _elapsed,
 	})

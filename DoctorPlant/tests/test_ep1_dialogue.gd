@@ -39,7 +39,12 @@ func test_chatter_cues_speak() -> void:
 		await _walk("chatter_gria", stage),
 		PackedStringArray(["EP1_CHAT_GRIA_01", "EP1_CHAT_GRIA_02", "EP1_CHAT_GRIA_03"])
 	)
-	assert_eq(await _walk("chatter_walker2", stage), PackedStringArray(["EP1_CHAT_WALKER2_01"]))
+	assert_eq(await _walk("chatter_benchd", stage), PackedStringArray(["EP1_CHAT_BENCH_D_01"]))
+	# 대기실 인물마다 저녁 혼잣말이 있다.
+	var lobby: Node = load("res://scenes/field/room_lobby.tscn").instantiate()
+	for figure: Node in lobby.get_node("Crowd").get_children() + lobby.get_node("Npcs").get_children():
+		assert_true(_dialogue.cues.has(EpisodePlayer.chatter_cue(figure)), "혼잣말이 없는 대기실 인물: %s" % figure.name)
+	lobby.free()
 	stage.free()
 
 
@@ -50,7 +55,7 @@ func test_full_run_reaches_end() -> void:
 	var spoken: PackedStringArray = await _walk("start", stage)
 	assert_eq(spoken.size(), 26, "대사 줄 수가 달라졌다: %s" % ", ".join(spoken))
 	assert_eq(spoken[0], "EP1_P1_01")
-	assert_true(spoken.has("EP1_FRION_02"), "프리온 진찰이 빠졌다.")
+	assert_true(spoken.has("EP1_FRION_02"), "프리안 진찰이 빠졌다.")
 	assert_eq(spoken[spoken.size() - 1], "EP1_SYS_TIRED")
 	assert_eq(stage.calls_named("field"), [
 		["EP1_HINT_CLINIC", "call_next"],

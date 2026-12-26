@@ -96,6 +96,13 @@ func is_sitting() -> bool:
 	return _sitting
 
 
+## 조사할 수 있는 지점 앞에 섰을 때 머리 위 "!" 말풍선을 켜고 끈다(임시 표시, InteractIcon).
+func set_interact_hint(on: bool) -> void:
+	var icon: InteractIcon = get_node_or_null("InteractIcon")
+	if icon != null:
+		icon.set_shown(on)
+
+
 ## 시트의 방향별 행 매핑을 바꾸고 애니메이션을 다시 만든다(test 씬에서 확인용).
 func set_direction_rows(walk: PackedInt32Array, idle: PackedInt32Array) -> void:
 	direction_rows = walk

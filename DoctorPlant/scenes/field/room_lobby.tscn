@@ -134,7 +134,7 @@ shape = SubResource("RectangleShape2D_166_5x84")
 
 [node name="Crowd" type="Node2D" parent="."]
 
-[node name="Seated1" type="Node2D" parent="Crowd"]
+[node name="BenchA" type="Node2D" parent="Crowd"]
 position = Vector2(384.75, 390)
 script = ExtResource("3_figure")
 sprite_sheet = ExtResource("sheet_npc_extra_01_tmp")
@@ -142,23 +142,25 @@ petal_color = Color(0.945, 0.694, 0.78, 1)
 coat_color = Color(0.827, 0.855, 0.867, 1)
 figure_scale = 1.6
 
-[node name="Seated2" type="Node2D" parent="Crowd"]
-position = Vector2(510, 390)
+[node name="Reception" type="Node2D" parent="Crowd"]
+position = Vector2(474, 300)
 script = ExtResource("3_figure")
 sprite_sheet = ExtResource("sheet_npc_extra_02_tmp")
 petal_color = Color(0.867, 0.784, 0.953, 1)
 coat_color = Color(0.867, 0.839, 0.808, 1)
 figure_scale = 1.6
+facing = "up"
 
-[node name="Seated3" type="Node2D" parent="Crowd"]
-position = Vector2(741, 390)
+[node name="Magazine" type="Node2D" parent="Crowd"]
+position = Vector2(74, 270)
 script = ExtResource("3_figure")
 sprite_sheet = ExtResource("sheet_npc_extra_03_tmp")
 petal_color = Color(0.976, 0.855, 0.545, 1)
 coat_color = Color(0.816, 0.847, 0.827, 1)
 figure_scale = 1.6
+facing = "up"
 
-[node name="Seated4" type="Node2D" parent="Crowd"]
+[node name="BenchB" type="Node2D" parent="Crowd"]
 position = Vector2(866.25, 390)
 script = ExtResource("3_figure")
 sprite_sheet = ExtResource("sheet_npc_extra_04_tmp")
@@ -166,45 +168,49 @@ petal_color = Color(0.784, 0.898, 0.788, 1)
 coat_color = Color(0.859, 0.843, 0.812, 1)
 figure_scale = 1.6
 
-[node name="Seated5" type="Node2D" parent="Crowd"]
-position = Vector2(447.75, 472.5)
+[node name="BenchD" type="Node2D" parent="Crowd"]
+position = Vector2(742, 472.5)
 script = ExtResource("3_figure")
 sprite_sheet = ExtResource("sheet_npc_extra_05_tmp")
 petal_color = Color(0.945, 0.757, 0.663, 1)
 coat_color = Color(0.827, 0.855, 0.867, 1)
 figure_scale = 1.6
 
-[node name="Seated6" type="Node2D" parent="Crowd"]
-position = Vector2(803.25, 472.5)
+[node name="Table" type="Node2D" parent="Crowd"]
+position = Vector2(566, 432)
 script = ExtResource("3_figure")
 sprite_sheet = ExtResource("sheet_npc_extra_06_tmp")
 petal_color = Color(0.816, 0.878, 0.969, 1)
 coat_color = Color(0.867, 0.839, 0.808, 1)
 figure_scale = 1.6
+facing = "right"
 
-[node name="Walker1" type="Node2D" parent="Crowd"]
-position = Vector2(997.5, 480)
+[node name="DoorWait" type="Node2D" parent="Crowd"]
+position = Vector2(872, 285)
 script = ExtResource("3_figure")
 sprite_sheet = ExtResource("sheet_npc_extra_07_tmp")
 petal_color = Color(0.937, 0.729, 0.816, 1)
 coat_color = Color(0.949, 0.945, 0.933, 1)
 figure_scale = 1.6
+facing = "right"
 
-[node name="Walker2" type="Node2D" parent="Crowd"]
-position = Vector2(1080, 525)
+[node name="Plant" type="Node2D" parent="Crowd"]
+position = Vector2(1176, 286)
 script = ExtResource("3_figure")
 sprite_sheet = ExtResource("sheet_npc_extra_09_tmp")
 petal_color = Color(0.843, 0.906, 0.749, 1)
 coat_color = Color(0.902, 0.898, 0.886, 1)
 figure_scale = 1.6
+facing = "up"
 
-[node name="Walker3" type="Node2D" parent="Crowd"]
-position = Vector2(1140, 465)
+[node name="WaterCooler" type="Node2D" parent="Crowd"]
+position = Vector2(1072, 270)
 script = ExtResource("3_figure")
 sprite_sheet = ExtResource("sheet_npc_extra_10_tmp")
 petal_color = Color(0.976, 0.855, 0.639, 1)
 coat_color = Color(0.949, 0.945, 0.933, 1)
 figure_scale = 1.6
+facing = "up"
 
 [node name="Tint" type="ColorRect" parent="."]
 offset_right = 1253.0
@@ -215,8 +221,7 @@ color = Color(1, 1, 1, 0)
 [node name="Npcs" type="Node2D" parent="."]
 
 [node name="Gria" type="Node2D" parent="Npcs"]
-visible = false
-position = Vector2(570, 313.5)
+position = Vector2(548, 212)
 script = ExtResource("3_figure")
 sprite_sheet = ExtResource("sheet_gria_tmp")
 petal_color = Color(0.969, 0.682, 0.616, 1)
@@ -224,8 +229,7 @@ coat_color = Color(0.953, 0.804, 0.812, 1)
 figure_scale = 1.6
 
 [node name="Angelica" type="Node2D" parent="Npcs"]
-visible = false
-position = Vector2(678.75, 321)
+position = Vector2(678, 212)
 script = ExtResource("3_figure")
 sprite_sheet = ExtResource("sheet_angelica_tmp")
 petal_color = Color(0.98, 0.961, 0.878, 1)
@@ -244,12 +248,6 @@ label_key = "EP1_OBJ_DOOR"
 position = Vector2(0, -71.25)
 shape = SubResource("CircleShape2D_r46")
 
-[node name="Marker" type="Polygon2D" parent="Interactables/ExitDoor"]
-modulate = Color(1, 1, 1, 0.35)
-position = Vector2(0, -57)
-color = Color(1, 0.898, 0.494, 1)
-polygon = PackedVector2Array(0, 16, -14, -8, 14, -8)
-
 [node name="ClinicDoor" type="Area2D" parent="Interactables"]
 position = Vector2(945, 240)
 script = ExtResource("2_interactable")
@@ -260,9 +258,3 @@ enabled = false
 [node name="Shape" type="CollisionShape2D" parent="Interactables/ClinicDoor"]
 position = Vector2(0, 10)
 shape = SubResource("CircleShape2D_r46")
-
-[node name="Marker" type="Polygon2D" parent="Interactables/ClinicDoor"]
-modulate = Color(1, 1, 1, 0.35)
-position = Vector2(0, -24)
-color = Color(1, 0.898, 0.494, 1)
-polygon = PackedVector2Array(0, 16, -14, -8, 14, -8)

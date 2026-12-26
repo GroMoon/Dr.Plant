@@ -13,6 +13,8 @@ const STRINGS: Dictionary = {
 		"MG_READY": "준비…",
 		"MG_CLEAR": "완료!",
 		"MG_FAIL": "실패…",
+		"MG_SKIP": "진료 생략",
+		"MG_SKIPPED": "생략",
 		"MG_TIME_LEFT": "남은 시간 {0}초",
 
 		# ── 청진 주파수 맞추기 ─────────────────────────────────────
@@ -86,6 +88,8 @@ const STRINGS: Dictionary = {
 		"MG_READY": "Ready…",
 		"MG_CLEAR": "Done!",
 		"MG_FAIL": "Failed…",
+		"MG_SKIP": "Skip exam",
+		"MG_SKIPPED": "Skipped",
 		"MG_TIME_LEFT": "Time left {0}s",
 
 		"MG_STETHO_TITLE": "Tune the Stethoscope",

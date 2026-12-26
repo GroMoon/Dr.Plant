@@ -35,7 +35,8 @@ const SHEET_TOP: float = 92.0
 const BODY_RADIUS: float = 12.0
 const BODY_OFFSET: Vector2 = Vector2(0.0, -4.0)
 
-var facing: String = "down":
+## 바라보는 방향. 씬에서 정해 둘 수 있다(정수기 앞에서 위를 보며 물을 마시는 행인 등).
+@export_enum("down", "up", "left", "right") var facing: String = "down":
 	set(value):
 		facing = value
 		queue_redraw()

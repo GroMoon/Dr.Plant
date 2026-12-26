@@ -29,14 +29,10 @@ func label() -> String:
 	return tr(label_key) if not label_key.is_empty() else id
 
 
+## 플레이어가 다가와 조사할 수 있게 된 지점. 지금은 화면 아래 안내 문구(InteractPrompt)로만 알린다.
+## (11-22 노란 화살표 표시를 뺐다. 다른 표시 방식이 정해지면 여기서 켜고 끈다.)
 func set_highlight(value: bool) -> void:
-	if _highlight == value:
-		return
 	_highlight = value
-	var marker: Node = get_node_or_null("Marker")
-	if marker is CanvasItem:
-		var tween := create_tween()
-		tween.tween_property(marker, "modulate:a", 1.0 if value else 0.35, 0.15)
 
 
 func trigger() -> void:

@@ -54,7 +54,7 @@ func test_dialogue_box_shows_portrait_only_for_named_speakers() -> void:
 	var box: DialogueBox = (load("res://scenes/ui/dialogue_box.tscn") as PackedScene).instantiate()
 	add_child_autofree(box)
 	var line := DialogueLine.new()
-	line.character = "프리온"
+	line.character = "프리안"
 	line.text = "안녕하세요"
 	box.show_line(line)
 	var portrait: Control = box.get_node("Box/Margin/Content/Portrait")

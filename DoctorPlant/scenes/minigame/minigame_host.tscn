@@ -141,6 +141,21 @@ theme_override_font_sizes/font_size = 24
 text = "MG_TIME_LEFT"
 vertical_alignment = 1
 
+[node name="SkipButton" type="Button" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 600.0
+offset_top = -266.0
+offset_right = 840.0
+offset_bottom = -202.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "MG_SKIP"
+
 [node name="Stamp" type="Label" parent="."]
 anchor_left = 0.5
 anchor_top = 0.5

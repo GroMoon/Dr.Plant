@@ -94,6 +94,6 @@ func test_inspect_cues_are_day_2() -> void:
 
 func test_morning_chatter_speaks() -> void:
 	var stage := _new_stage()
-	assert_eq(await _walk("chatter_seated3", stage), PackedStringArray(["EP2_CHAT_SEATED3_01", "EP2_CHAT_SEATED3_02"]))
-	assert_eq(await _walk("chatter_walker2", stage), PackedStringArray(["EP2_CHAT_WALKER2_01"]))
+	assert_eq(await _walk("chatter_magazine", stage), PackedStringArray(["EP2_CHAT_MAGAZINE_01", "EP2_CHAT_MAGAZINE_02"]))
+	assert_eq(await _walk("chatter_benchd", stage), PackedStringArray(["EP2_CHAT_BENCH_D_01"]))
 	stage.free()

@@ -34,7 +34,7 @@ const DIALOGUE: Dictionary = {
 		"SYSTEM": "SYSTEM",
 		"알림": "Announcement",
 		"환자5": "Patient 5",
-		"프리온": "Frion",
+		"프리안": "Frian",
 		"그리아": "Gria",
 		"안젤리카": "Angelica",
 
@@ -54,7 +54,7 @@ const DIALOGUE: Dictionary = {
 		"EP3_P5_REPLY_UNKNOWN": "Tell them you've never seen these symptoms.",
 		"EP3_P5_04": "You're the doctor. I trust you'll find a way.",
 
-		# ── 장면 2 : 진료실 / 프리온 ───────────────────────────────
+		# ── 장면 2 : 진료실 / 프리안 ───────────────────────────────
 		"EP3_FRION_01": "I feel chilly and drained. Probably just body aches, so a prescription should do.",
 		"EP3_FRION_02": "I get these aches pretty often.",
 
@@ -75,7 +75,7 @@ const DIALOGUE: Dictionary = {
 		"EP3_SYS_COMPUTER": "The clinic computer. A few items are up on the screen.",
 		"EP3_OPT_PATIENT_LIST": "TODAY patient list",
 		"EP3_SYS_PATIENT_LIST": "TODAY patient list. Only two today.",
-		"EP3_SYS_PATIENT_LIST_2": "Walk-in — an elderly patient who came early, saying their face had gone bad. Follow-up — Frion, feeling achy.",
+		"EP3_SYS_PATIENT_LIST_2": "Walk-in — an elderly patient who came early, saying their face had gone bad. Follow-up — Frian, feeling achy.",
 		"EP3_OPT_MESSENGER": "Internal messenger",
 		"EP3_SYS_MESSENGER": "Internal messenger. Two new messages.",
 		"EP3_SYS_MESSENGER_2": "〈Angelica〉 That elderly patient kept their face covered the whole time in the lobby, too. I hope they're all right...",

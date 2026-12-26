@@ -6,10 +6,12 @@ class_name ChoiceBox
 
 signal chosen(response: DialogueResponse)
 
+@onready var _dim: ColorRect = $Dim
 @onready var _prompt: Label = $Center/Panel/Rows/Prompt
 @onready var _buttons_box: VBoxContainer = $Center/Panel/Rows/Buttons
 
 var _line: DialogueLine = null
+var _show_prompt: bool = true
 var _responses: Array[DialogueResponse] = []
 var _buttons: Array[Button] = []
 
@@ -19,9 +21,12 @@ func _ready() -> void:
 	hide()
 
 
-## 줄의 본문이 비면 질문 줄을 숨긴다.
-func open(line: DialogueLine) -> void:
+## 줄의 본문이 비거나 show_prompt 가 false 면(인물이 대사창에서 이미 물었을 때) 질문 줄을 숨긴다.
+func open(line: DialogueLine, show_prompt: bool = true) -> void:
 	_line = line
+	_show_prompt = show_prompt
+	# 인물이 물은 경우 아래 대사창이 어두워지지 않도록 배경 어둡게 하기를 끈다.
+	_dim.visible = show_prompt
 	_clear_buttons()
 	for response: DialogueResponse in line.responses:
 		if response.is_allowed:
@@ -46,7 +51,7 @@ func close() -> void:
 
 
 func _render() -> void:
-	_prompt.visible = not _line.text.is_empty()
+	_prompt.visible = _show_prompt and not _line.text.is_empty()
 	_prompt.text = _line.text
 	for i: int in _buttons.size():
 		_buttons[i].text = _responses[i].text

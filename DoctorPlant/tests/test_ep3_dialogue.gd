@@ -39,7 +39,7 @@ func test_full_run_reaches_end() -> void:
 	assert_eq(spoken[0], "EP3_ANGELICA_01")
 	assert_eq(spoken[spoken.size() - 1], "EP3_SYS_LESS_TIRED")
 	assert_eq(spoken.count("EP3_SYS_START_Q"), 1)
-	# 프리온 진찰 뒤에는 대본대로 처방 선택 없이 바로 해바라기 알림으로 넘어간다.
+	# 프리안 진찰 뒤에는 대본대로 처방 선택 없이 바로 해바라기 알림으로 넘어간다.
 	assert_eq(spoken[spoken.find("EP3_FRION_02") + 1], "EP3_NOTICE_SUNBATH")
 	assert_eq(stage.calls_named("field"), [
 		["EP1_HINT_CLINIC", "call_next"],

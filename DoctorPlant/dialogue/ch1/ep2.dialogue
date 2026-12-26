@@ -33,10 +33,11 @@ $> stage.enable("clinic_door", true)
 $> stage.chatter(true)
 $> stage.field("EP2_HINT_TO_CLINIC", "clinic_door")
 $> stage.chatter(false)
-$> stage.sfx("door_open")
+# 어두워진 다음 진료실 문이 끼익 열린다(11-22 사용자 요청: 끼익은 암전 뒤에).
 $> stage.fade_out(1.2)
 $> stage.amb_stop("murmur")
-$> wait(0.6)
+$> stage.sfx("door_open")
+$> wait(1.4)
 
 # ══════════════════════════════════════════════════════════════════════
 # 장면 2 : 진료실
@@ -56,7 +57,7 @@ $> stage.save("ep2_s2_clinic")
 환자3: 안녕하세요, 닥터. [ID:EP2_P3_01]
 환자3: 창피하지만…며칠 째 설사를 해요. [ID:EP2_P3_02]
 환자3: 원인이 뭘까요? [ID:EP2_P3_03]
-SYSTEM: 약을 처방하기 전에는 진료과정이 꼭 필요합니다. [ID:EP2_SYS_NEED_EXAM]
+SYSTEM: 약을 처방하기 전에 진료를 할 수 있습니다. [ID:EP2_SYS_NEED_EXAM]
 $> stage.minigame(false)
 
 SYSTEM: 약을 처방해줄까? [ID:EP2_P3_PRESCRIBE_Q]
@@ -118,7 +119,7 @@ SYSTEM: 약을 처방해줄까? [ID:EP2_P4_PRESCRIBE_Q]
 $> stage.bgm_stop(1.2)
 $> stage.fade_out(1.2)
 $> wait(2.0)
-$> stage.sfx("chime")
+$> stage.sfx("sunbath_chime")
 $> wait(1.0)
 알림: 해바라기 10분 전입니다. [ID:EP2_NOTICE_SUNBATH]
 $> stage.fade_in(1.4)
@@ -157,12 +158,13 @@ $> stage.save("ep2_s3_evening")
 안젤리카: …요즘 뉴스에 옆 도시 이야기가 자주 나오던데, 우리 도시는 괜찮겠죠? [ID:EP2_ANGELICA_03]
 안젤리카: 아니에요, 괜한 걱정이에요. 내일 뵈어요. [ID:EP2_ANGELICA_04]
 
-# 문 밖으로 나가려고 하면 페이드 아웃.
+# 문 밖으로 나가려고 하면 페이드 아웃, 어두워진 뒤 문이 끼익 열린다.
 $> stage.field("EP1_HINT_EXIT", "exit_door")
-$> stage.sfx("door_open")
 SYSTEM: 어제보다 피로가 더 몰려온다. [ID:EP2_SYS_TIRED]
 $> stage.bgm_stop(2.2)
 $> stage.fade_out(2.2)
+$> stage.sfx("door_open")
+$> wait(1.4)
 $> stage.card("", "EP2_END", "", 2.4)
 => END
 
@@ -198,7 +200,7 @@ SYSTEM: 진료실 컴퓨터. 화면에 몇 가지 항목이 떠 있다. [ID:EP2_
 - 원내 메신저 [ID:EP2_OPT_MESSENGER]
 	SYSTEM: 원내 메신저. 새 메시지가 두 개 있다. [ID:EP2_SYS_MESSENGER]
 	SYSTEM: 〈그리아〉 거봐요, 제 말 맞죠? 오후까지 꽉 찼어요! 점심은 김밥으로 버텨요 우리~ [ID:EP2_SYS_MESSENGER_2]
-	SYSTEM: 〈안젤리카〉 프리온 님이 내일 오전으로 예약하셨어요. 몸살 기운이 있으시대요. [ID:EP2_SYS_MESSENGER_3]
+	SYSTEM: 〈안젤리카〉 프리안 님이 내일 오전으로 예약하셨어요. 몸살 기운이 있으시대요. [ID:EP2_SYS_MESSENGER_3]
 	=> inspect_computer
 - 인터넷 [ID:EP2_OPT_INTERNET]
 	SYSTEM: 인터넷. 오늘의 소식이 떠 있다. [ID:EP2_SYS_INTERNET]
@@ -237,42 +239,47 @@ SYSTEM: 오늘 스케줄. 오후 칸이 빼곡하다. 그 사이에도 오후 2�
 오늘도 2시 해바라기, 잊지 마세요. [ID:EP2_CHAT_ANGELICA_02]
 => END
 
-~ chatter_seated1
-어제 받은 약, 벌써 다 먹었어… [ID:EP2_CHAT_SEATED1_01]
-더 받아 가야지. [ID:EP2_CHAT_SEATED1_02]
+# 대기실 인물 자리는 ep1.dialogue 와 같다(벤치 · 접수대 앞 · 잡지꽂이 · 탁자 · 진료실 문 앞 · 화분 · 정수기).
+
+~ chatter_bencha
+어제 받은 약, 벌써 다 먹었어… [ID:EP2_CHAT_BENCH_A_01]
+더 받아 가야지. [ID:EP2_CHAT_BENCH_A_02]
 => END
 
-~ chatter_seated2
-쿨… 쿨… [ID:EP2_CHAT_SEATED2_01]
+~ chatter_reception
+접수요! 어제 왔던 사람인데요~ [ID:EP2_CHAT_RECEPTION_01]
+울렁거림은 많이 나았어요. 그래도 약은 받아야죠. [ID:EP2_CHAT_RECEPTION_02]
 => END
 
-~ chatter_seated3
-잎 끝이 아직도 말려 있어. 어제보다 더… [ID:EP2_CHAT_SEATED3_01]
-옆 도시 병원은 줄이 그렇게 길대. [ID:EP2_CHAT_SEATED3_02]
+~ chatter_magazine
+잡지가 어제랑 똑같네. [ID:EP2_CHAT_MAGAZINE_01]
+잎 끝이 아직도 말려 있어. 어제보다 더… [ID:EP2_CHAT_MAGAZINE_02]
 => END
 
-~ chatter_seated4
-해바라기까지 몇 시간 남았지? [ID:EP2_CHAT_SEATED4_01]
+~ chatter_benchb
+해바라기까지 몇 시간 남았지? [ID:EP2_CHAT_BENCH_B_01]
 => END
 
-~ chatter_seated5
-흥… 흐흥… [ID:EP2_CHAT_SEATED5_01]
+~ chatter_benchd
+쿨… 쿨… [ID:EP2_CHAT_BENCH_D_01]
 => END
 
-~ chatter_seated6
-어젯밤엔 한숨도 못 잤어. 이유도 없이. [ID:EP2_CHAT_SEATED6_01]
-닥터 얼굴 보면 좀 나아지겠지. [ID:EP2_CHAT_SEATED6_02]
+~ chatter_table
+어젯밤엔 한숨도 못 잤어. 이유도 없이. [ID:EP2_CHAT_TABLE_01]
+닥터 얼굴 보면 좀 나아지겠지. [ID:EP2_CHAT_TABLE_02]
 => END
 
-~ chatter_walker1
-오늘은 신발 끈을 두 번 묶고 왔지. [ID:EP2_CHAT_WALKER1_01]
+~ chatter_doorwait
+내 차례는 언제 오려나. [ID:EP2_CHAT_DOOR_WAIT_01]
+오늘은 신발 끈을 두 번 묶고 왔지. [ID:EP2_CHAT_DOOR_WAIT_02]
 => END
 
-~ chatter_walker2
-해가 좋다. 해가… [ID:EP2_CHAT_WALKER2_01]
+~ chatter_plant
+해가 좋다. 해가… [ID:EP2_CHAT_PLANT_01]
+옥상에 올라가면 해가 더 잘 들 텐데. [ID:EP2_CHAT_PLANT_02]
 => END
 
-~ chatter_walker3
-어제 그분이다. 닥터. [ID:EP2_CHAT_WALKER3_01]
-오늘도 물 마실 시간을 놓쳤네… [ID:EP2_CHAT_WALKER3_02]
+~ chatter_watercooler
+아침엔 물부터 한 잔 해야지. [ID:EP2_CHAT_WATER_COOLER_01]
+저 양반이 그 닥터인가. [ID:EP2_CHAT_WATER_COOLER_02]
 => END
