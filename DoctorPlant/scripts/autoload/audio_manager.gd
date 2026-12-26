@@ -18,6 +18,8 @@ const SFX_DOOR_CLOSE_PATH: String = "res://assets/audio/sfx/door_2.mp3"
 const SFX_STEPS_PATH: String = "res://assets/audio/sfx/step_1.mp3"
 const SFX_KNOCK_PATH: String = "res://assets/audio/sfx/knock.wav"
 const SFX_CHIME_PATH: String = "res://assets/audio/sfx/chime.wav"
+## 해바라기 시간 알림. 다른 알림음(chime)과 구분되게 따로 둔다.
+const SFX_SUNBATH_CHIME_PATH: String = "res://assets/audio/sfx/sunbath_chime.wav"
 const SFX_WINDOW_PATH: String = "res://assets/audio/sfx/window_open.wav"
 const SFX_BUZZ_PATH: String = "res://assets/audio/sfx/buzz.wav"
 const AMB_MURMUR_PATH: String = "res://assets/audio/ambience/murmur.ogg"
@@ -94,6 +96,7 @@ func _ready() -> void:
 		&"door_close": _load_or_generate(SFX_DOOR_CLOSE_PATH, _make_creak()),
 		&"knock": _load_or_generate(SFX_KNOCK_PATH, _make_knock()),
 		&"chime": _load_or_generate(SFX_CHIME_PATH, _make_chime()),
+		&"sunbath_chime": _load_or_generate(SFX_SUNBATH_CHIME_PATH, _make_sunbath_chime()),
 		&"window_open": _load_or_generate(SFX_WINDOW_PATH, _make_whoosh()),
 		&"buzz": _load_or_generate(SFX_BUZZ_PATH, _make_buzz()),
 	}
@@ -157,7 +160,7 @@ func play_typing(pitch: float = 1.0, volume_db: float = TYPING_VOLUME_DB) -> voi
 	_typing_player.play()
 
 
-## 챕터 연출용 효과음. id: door_open / door_close / knock / chime / window_open / buzz
+## 챕터 연출용 효과음. id: door_open / door_close / knock / chime / sunbath_chime / window_open / buzz
 ## 대사·발소리와 겹칠 수 있어 일회용 플레이어로 재생한다.
 func play_sfx(id: StringName) -> void:
 	var stream: AudioStream = _sfx_table.get(id, null)
@@ -358,6 +361,29 @@ func _make_chime() -> AudioStreamWAV:
 			if dt < 0.0:
 				continue
 			sample += sin(TAU * notes[n] * dt) * exp(-dt * 3.2) * 0.22
+		_write_sample(data, i, sample)
+	return _make_wav(data, false, 0, 0)
+
+
+## 해바라기 시간 알림음. 병원 알림음(두 음 띵동)과 달리 네 음이 따스하게 올라가는 차임이다.
+## 배음을 섞어 종소리처럼 길게 울린다.
+func _make_sunbath_chime() -> AudioStreamWAV:
+	var duration: float = 2.6
+	var frames: int = int(MIX_RATE * duration)
+	var data := PackedByteArray()
+	data.resize(frames * 2)
+	# 도 · 미 · 솔 · (높은) 도
+	var notes: Array[float] = [523.25, 659.25, 783.99, 1046.5]
+	for i: int in frames:
+		var t: float = float(i) / MIX_RATE
+		var sample: float = 0.0
+		for n: int in notes.size():
+			var dt: float = t - n * 0.22
+			if dt < 0.0:
+				continue
+			var envelope: float = exp(-dt * 1.8) * minf(dt * 60.0, 1.0)
+			var f: float = notes[n]
+			sample += (sin(TAU * f * dt) + 0.35 * sin(TAU * f * 2.0 * dt) + 0.12 * sin(TAU * f * 3.0 * dt)) * envelope * 0.13
 		_write_sample(data, i, sample)
 	return _make_wav(data, false, 0, 0)
 
