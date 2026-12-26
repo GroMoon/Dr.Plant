@@ -4,10 +4,10 @@
 [ext_resource type="Script" path="res://scripts/field/interactable.gd" id="2_interactable"]
 [ext_resource type="Script" path="res://scripts/field/plant_figure.gd" id="3_figure"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/hospital-robby.png" id="4_bg"]
-[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_01_tmp.png" id="sheet_npc_extra_01_tmp"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_grass_ear.png" id="sheet_npc_grass_ear"]
 [ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_02_tmp.png" id="sheet_npc_extra_02_tmp"]
 [ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_03_tmp.png" id="sheet_npc_extra_03_tmp"]
-[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_04_tmp.png" id="sheet_npc_extra_04_tmp"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_grass_blade.png" id="sheet_npc_grass_blade"]
 [ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_05_tmp.png" id="sheet_npc_extra_05_tmp"]
 [ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_06_tmp.png" id="sheet_npc_extra_06_tmp"]
 [ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_07_tmp.png" id="sheet_npc_extra_07_tmp"]
@@ -137,7 +137,7 @@ shape = SubResource("RectangleShape2D_166_5x84")
 [node name="BenchA" type="Node2D" parent="Crowd"]
 position = Vector2(384.75, 390)
 script = ExtResource("3_figure")
-sprite_sheet = ExtResource("sheet_npc_extra_01_tmp")
+sprite_sheet = ExtResource("sheet_npc_grass_ear")
 petal_color = Color(0.945, 0.694, 0.78, 1)
 coat_color = Color(0.827, 0.855, 0.867, 1)
 figure_scale = 1.6
@@ -163,7 +163,7 @@ facing = "up"
 [node name="BenchB" type="Node2D" parent="Crowd"]
 position = Vector2(866.25, 390)
 script = ExtResource("3_figure")
-sprite_sheet = ExtResource("sheet_npc_extra_04_tmp")
+sprite_sheet = ExtResource("sheet_npc_grass_blade")
 petal_color = Color(0.784, 0.898, 0.788, 1)
 coat_color = Color(0.859, 0.843, 0.812, 1)
 figure_scale = 1.6

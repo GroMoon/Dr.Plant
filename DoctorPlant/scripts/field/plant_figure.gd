@@ -2,11 +2,8 @@ extends Node2D
 class_name PlantFigure
 ## 필드의 식물 인물. 스프라이트 시트가 있으면 시트를 그리고, 없으면 도형으로 그린다.
 ## 도형: 흰 가운(몸통) + 꽃잎 머리. (CLAUDE.md 기본 규칙 5 — 에셋이 없으면 단순 도형으로 만든다)
-## 시트는 FieldPlayer 와 같은 배치(칸 64x96, 8열 5행)다. 지금 NPC 시트는 모두 임시(_tmp)다.
+## 시트는 FieldPlayer 와 같은 배치(SpriteSheetFrames 참고)다. 이름 끝이 _tmp 인 시트는 임시다.
 
-## 시트 한 칸 크기.
-const SHEET_CELL: Vector2 = Vector2(64.0, 96.0)
-const SHEET_COLUMNS: int = 8
 ## 방향별로 서 있을 때 쓰는 행. 아래쪽은 숨 쉬는 전용 행이라 칸을 돌려 가며 그린다 (FieldPlayer.idle_rows 와 같다).
 const SHEET_IDLE_ROWS: Dictionary = {"down": 0, "up": 2, "left": 3, "right": 4}
 const SHEET_IDLE_FPS: float = 5.0
@@ -17,7 +14,8 @@ const SHEET_TOP: float = 92.0
 @export var sprite_sheet: Texture2D = null:
 	set(value):
 		sprite_sheet = value
-		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if value != null else CanvasItem.TEXTURE_FILTER_PARENT_NODE
+		_sheet_columns = SpriteSheetFrames.columns_of(value) if value != null else 1
+		texture_filter = SpriteSheetFrames.filter_of(value) if value != null else CanvasItem.TEXTURE_FILTER_PARENT_NODE
 		queue_redraw()
 @export var petal_color: Color = Color(0.945, 0.694, 0.780)
 @export var center_color: Color = Color(0.976, 0.847, 0.451)
@@ -46,6 +44,7 @@ var walking: bool = false
 var _time: float = 0.0
 var _bob: float = 0.0
 var _sheet_frame: int = 0
+var _sheet_columns: int = 1
 var _body_shape: CollisionShape2D = null
 
 
@@ -90,7 +89,7 @@ func head_height() -> float:
 func _process(delta: float) -> void:
 	_time += delta
 	if sprite_sheet != null:
-		var frame: int = int(_time * SHEET_IDLE_FPS) % SHEET_COLUMNS if facing == "down" else 0
+		var frame: int = int(_time * SHEET_IDLE_FPS) % _sheet_columns if facing == "down" else 0
 		if frame != _sheet_frame:
 			_sheet_frame = frame
 			queue_redraw()
@@ -151,8 +150,9 @@ func _draw() -> void:
 func _draw_sheet() -> void:
 	var row: int = int(SHEET_IDLE_ROWS.get(facing, 0))
 	var column: int = _sheet_frame if facing == "down" else 0
+	var frame_size: Vector2 = SpriteSheetFrames.frame_size_of(sprite_sheet)
 	draw_texture_rect_region(
 		sprite_sheet,
-		Rect2(Vector2(-SHEET_CELL.x * 0.5, -SHEET_TOP), SHEET_CELL),
-		Rect2(Vector2(column, row) * SHEET_CELL, SHEET_CELL)
+		Rect2(Vector2(-SpriteSheetFrames.CELL.x * 0.5, -SHEET_TOP), SpriteSheetFrames.CELL),
+		Rect2(Vector2(column, row) * frame_size, frame_size)
 	)

@@ -14,7 +14,7 @@
 - 씬 파일: `scenes/` 하위, `snake_case.tscn`
 - 스크립트: `scripts/` 하위, 대응하는 씬과 같은 이름
 - 에셋: `assets/` 하위
-  - `characters/sprite/` 필드 스프라이트 시트 (칸 64x96, 8열 5행) · `characters/illustration/` 캐릭터 원화
+  - `characters/sprite/` 필드 스프라이트 시트 (5행. 정식은 칸 128x192 · 6열, 임시 `_tmp`는 칸 64x96 · 8열) · `characters/illustration/` 캐릭터 원화(얼굴창용은 `_portrait`)
   - `backgrounds/` 배경 · `audio/bgm/` · `audio/sfx/` · `fonts/<글꼴명>/` · `icons/`
   - 이름이 정해지지 않은 임시 에셋은 `_tmp` 를 붙인다 (예: `doctor_tmp.png`)
 - 대사: `dialogue/ch<번호>/ep<번호>.dialogue` (Dialogue Manager)

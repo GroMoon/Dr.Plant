@@ -15,7 +15,6 @@ const TURN_ACCELERATION: float = ACCELERATION + FRICTION
 
 ## 스프라이트 시트(없으면 도형으로 대체).
 @export var sprite_sheet: Texture2D = null
-@export var sheet_columns: int = 8
 @export var sheet_rows: int = 5
 ## 걸을 때 쓸 행 번호. 아래·위·왼쪽·오른쪽 순서.
 @export var direction_rows: PackedInt32Array = PackedInt32Array([1, 2, 3, 4])
@@ -27,10 +26,7 @@ const TURN_ACCELERATION: float = ACCELERATION + FRICTION
 ## 전용 idle 행은 보통 더 느리게 재생한다.
 @export var idle_fps: float = 5.0
 @export var sprite_scale: float = 1.0
-## 픽셀 아트 시트를 쓸 때 켠다. 최근접 필터로 그린다.
-## (화면 픽셀 맞춤은 프로젝트 설정 rendering/2d/snap/snap_2d_transforms_to_pixel 이 맡는다)
-@export var pixel_snap: bool = false
-## 앉은 자세 시트(칸 64x96, 8열 1행). 비우면 앉기 명령은 아무것도 하지 않는다.
+## 앉은 자세 시트(한 줄, 칸 크기는 sprite_sheet 와 같게). 비우면 앉기 명령은 아무것도 하지 않는다.
 @export var sit_sheet: Texture2D = null
 
 var controllable: bool = false:
@@ -54,11 +50,13 @@ func _ready() -> void:
 	process_priority = -1
 	if sprite_sheet != null:
 		_anim.sprite_frames = _build_sprite_frames()
-		_anim.scale = Vector2.ONE * sprite_scale
+		var cell_scale: float = SpriteSheetFrames.draw_scale_of(sprite_sheet, sheet_rows)
+		_anim.scale = Vector2.ONE * sprite_scale * cell_scale
+		# 씬에 적은 offset 은 64x96 칸 기준이라, 칸 해상도가 높으면 그만큼 키워야 발 위치가 같다.
+		_anim.offset /= cell_scale
+		_anim.texture_filter = SpriteSheetFrames.filter_of(sprite_sheet, sheet_rows)
 		_anim.visible = true
 		_placeholder.visible = false
-		if pixel_snap:
-			_anim.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	else:
 		_anim.visible = false
 		_placeholder.visible = true
@@ -148,8 +146,8 @@ func _update_animation(direction: Vector2) -> void:
 ## 시트를 행 단위로 잘라 walk_*/idle_* 애니메이션을 만든다.
 func _build_sprite_frames() -> SpriteFrames:
 	var frames: SpriteFrames = SpriteSheetFrames.build(
-		sprite_sheet, sheet_columns, sheet_rows, direction_rows, idle_rows, animation_fps, idle_fps
+		sprite_sheet, sheet_rows, direction_rows, idle_rows, animation_fps, idle_fps
 	)
 	if sit_sheet != null:
-		SpriteSheetFrames.add_strip(frames, sit_sheet, &"sit", sheet_columns, idle_fps)
+		SpriteSheetFrames.add_strip(frames, sit_sheet, &"sit", idle_fps)
 	return frames
