@@ -4,7 +4,7 @@ extends GutTest
 
 const EPISODE_PLAYER: Script = preload("res://scripts/story/episode_player.gd")
 ## 원화가 없어도 되는 화자. 이름 없는 환자는 "환자"로 시작한다.
-const NO_PORTRAIT: PackedStringArray = ["SYSTEM", "알림"]
+const NO_PORTRAIT: PackedStringArray = ["SYSTEM", "알림", "폐기물 수거업체 직원"]
 
 
 func test_every_room_figure_has_a_sheet() -> void:

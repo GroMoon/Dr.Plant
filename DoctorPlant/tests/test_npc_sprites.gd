@@ -8,6 +8,8 @@ const SPRITE_DIR: String = "res://assets/characters/sprite/"
 ## 정식 시트. 아직 게임에 안 나오는 인물도 규격은 맞춰 둔다.
 const FINAL_SHEETS: PackedStringArray = [
 	"doctor", "frion", "eden", "candle", "clytie", "clytie_red", "moon_priest", "npc_grass_ear", "npc_grass_blade",
+	"gria", "angelica_tmp", "npc_fern", "npc_cotton", "npc_dandelion", "npc_hydrangea", "npc_pine", "npc_maple", "npc_bamboo",
+	"npc_leek", "npc_ginkgo", "npc_sunflower", "npc_grass_muhly", "npc_grass_long", "npc_grass_bush",
 ]
 
 
@@ -55,7 +57,7 @@ func test_final_sheets_have_no_empty_cell_and_level_feet() -> void:
 ## 칸 해상도가 달라도 게임에서는 같은 크기 · 같은 발 위치로 그려진다.
 func test_sheet_resolution_does_not_change_drawn_size() -> void:
 	var final_sheet: Texture2D = load(SPRITE_DIR + "doctor.png")
-	var tmp_sheet: Texture2D = load(SPRITE_DIR + "npc_extra_01_tmp.png")
+	var tmp_sheet: Texture2D = ImageTexture.create_from_image(Image.create(512, 480, false, Image.FORMAT_RGBA8))
 	for sheet: Texture2D in [final_sheet, tmp_sheet]:
 		assert_eq(SpriteSheetFrames.frame_size_of(sheet) * SpriteSheetFrames.draw_scale_of(sheet), SpriteSheetFrames.CELL)
 	assert_eq(SpriteSheetFrames.filter_of(final_sheet), CanvasItem.TEXTURE_FILTER_LINEAR)
@@ -64,6 +66,7 @@ func test_sheet_resolution_does_not_change_drawn_size() -> void:
 		var player := (load("res://scenes/field/field_player.tscn") as PackedScene).instantiate() as FieldPlayer
 		player.sprite_sheet = sheet
 		player.sit_sheet = null
+		player.stand_sheet = null
 		add_child_autofree(player)
 		var sprite := player.get_node("Sprite") as AnimatedSprite2D
 		var drawn: Vector2 = sprite.sprite_frames.get_frame_texture(&"idle_down", 0).get_size() * sprite.scale
@@ -99,3 +102,47 @@ func test_player_sits_and_stands_up() -> void:
 	assert_eq(sprite.animation, &"sit")
 	player.set_sitting(false)
 	assert_eq(sprite.animation, &"idle_down")
+
+
+## 진료실에 앉는 인물은 모두 앉은 자세 시트가 있고, 칸 크기가 서 있는 시트와 같다.
+func test_every_patient_look_has_a_seated_sheet() -> void:
+	for look: String in EPISODE_PLAYER.LOOKS.keys():
+		var path: String = EPISODE_PLAYER.LOOKS[look]
+		var sit_path: String = EPISODE_PLAYER.sit_sheet_path(path)
+		assert_true(ResourceLoader.exists(sit_path), "앉은 자세 시트가 없다: %s" % sit_path)
+		if ResourceLoader.exists(sit_path):
+			assert_eq(
+				SpriteSheetFrames.frame_size_of(load(sit_path), 1), SpriteSheetFrames.frame_size_of(load(path)), sit_path
+			)
+
+
+func test_clinic_patient_is_seated() -> void:
+	var room: FieldRoom = (load("res://scenes/field/room_clinic.tscn") as PackedScene).instantiate()
+	add_child_autofree(room)
+	var patient := room.get_node("Npcs/Patient") as PlantFigure
+	assert_true(patient.is_seated())
+	patient.sit_sheet = null
+	assert_false(patient.is_seated(), "앉은 그림이 없으면 선 채로 그린다")
+
+
+## 서 있는 자세 시트가 있으면 위 · 왼쪽 · 오른쪽으로 선 모습은 걷기 첫 칸이 아니라 그 그림이다.
+func test_player_stands_with_the_stand_sheet() -> void:
+	var player := (load("res://scenes/field/field_player.tscn") as PackedScene).instantiate() as FieldPlayer
+	add_child_autofree(player)
+	var frames: SpriteFrames = (player.get_node("Sprite") as AnimatedSprite2D).sprite_frames
+	assert_eq(SpriteSheetFrames.frame_size_of(player.stand_sheet, 3), SpriteSheetFrames.frame_size_of(player.sprite_sheet))
+	for side: String in ["up", "left", "right"]:
+		var texture := frames.get_frame_texture(StringName("idle_" + side), 0) as AtlasTexture
+		assert_eq(texture.atlas, player.stand_sheet, side)
+		assert_eq((frames.get_frame_texture(StringName("walk_" + side), 0) as AtlasTexture).atlas, player.sprite_sheet, side)
+
+
+## 앉으면 그림이 의자 높이로 내려가고, 일어서면 제자리로 돌아온다.
+func test_seated_player_is_lowered_onto_the_chair() -> void:
+	var player := (load("res://scenes/field/field_player.tscn") as PackedScene).instantiate() as FieldPlayer
+	add_child_autofree(player)
+	var sprite := player.get_node("Sprite") as AnimatedSprite2D
+	player.set_sitting(true)
+	assert_eq(sprite.position, player.sit_offset)
+	player.set_sitting(false)
+	assert_eq(sprite.position, Vector2.ZERO)

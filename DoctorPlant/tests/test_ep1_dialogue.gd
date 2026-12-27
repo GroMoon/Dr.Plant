@@ -40,9 +40,11 @@ func test_chatter_cues_speak() -> void:
 		PackedStringArray(["EP1_CHAT_GRIA_01", "EP1_CHAT_GRIA_02", "EP1_CHAT_GRIA_03"])
 	)
 	assert_eq(await _walk("chatter_benchd", stage), PackedStringArray(["EP1_CHAT_BENCH_D_01"]))
-	# 대기실 인물마다 저녁 혼잣말이 있다.
+	# 대기실 인물마다 저녁 혼잣말이 있다. 숨겨 둔 인물(4화 연출에만 나오는 수거업체 직원)은 뺀다.
 	var lobby: Node = load("res://scenes/field/room_lobby.tscn").instantiate()
 	for figure: Node in lobby.get_node("Crowd").get_children() + lobby.get_node("Npcs").get_children():
+		if not (figure as CanvasItem).visible:
+			continue
 		assert_true(_dialogue.cues.has(EpisodePlayer.chatter_cue(figure)), "혼잣말이 없는 대기실 인물: %s" % figure.name)
 	lobby.free()
 	stage.free()

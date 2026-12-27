@@ -8,8 +8,8 @@ extends GutTest
 const EPISODE_PLAYER: Script = preload("res://scripts/story/episode_player.gd")
 const RECORDING_STAGE: Script = preload("res://tests/recording_stage.gd")
 const STAGE_CALL_PATTERN: String = "\\$>\\s*stage\\.(\\w+)\\("
-const NPC_CALL_PATTERN: String = "\\$>\\s*stage\\.(?:npc|npc_look)\\(\"(\\w+)\""
-const ENABLE_CALL_PATTERN: String = "\\$>\\s*stage\\.enable\\(\"(\\w+)\""
+const NPC_CALL_PATTERN: String = "\\$>\\s*stage\\.(?:npc|npc_at|npc_look)\\(\"(\\w+)\""
+const ENABLE_CALL_PATTERN: String = "\\$>\\s*stage\\.(?:enable|place)\\(\"(\\w+)\""
 
 var _dialogue: DialogueResource = null
 
@@ -98,11 +98,9 @@ func test_scene_uses_dialogue() -> void:
 func test_npc_ids_exist_in_rooms() -> void:
 	var ids: PackedStringArray = []
 	for path: String in EPISODE_PLAYER.ROOMS.values():
-		var room: Node = (load(path) as PackedScene).instantiate()
-		var holder: Node = room.get_node_or_null("Npcs")
-		if holder != null:
-			for child: Node in holder.get_children():
-				ids.append(String(child.name))
+		var room: FieldRoom = (load(path) as PackedScene).instantiate()
+		for figure: Node2D in room.figures():
+			ids.append(String(figure.name))
 		room.free()
 	var unknown: PackedStringArray = []
 	for id: String in _matches(NPC_CALL_PATTERN):

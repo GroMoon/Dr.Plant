@@ -1,0 +1,677 @@
+# 챕터 1 / 4화 대본. episode_player.gd 가 ~ start 부터 실행한다.
+# 원문: design/requirements/ch1/07-ep4-script.md (사용자 작성 1-4)
+# 쓰는 법은 ep1.dialogue 머리말과 같다.
+# 한국어 원문을 고치면 영어 번역(scripts/story/ep4_lines.gd 의 DIALOGUE)도 함께 확인한다.
+#
+# ※ 키에 _X_ 가 들어간 줄은 원문에 없는 줄이다. 장면을 잇고 길을 알려 주려고 Claude가 썼다(확정 필요).
+#
+# ── 진행 단계 (StoryState 플래그 ep4_phase) ───────────────────────────
+#   sort  약물 보관실에서 약 5개 고르기      home  임시휴업 뒤 집으로        lab   지하 연구실 문 열기 · 자료 찾기
+#   mix   보관실에서 치료제 조합            phone 로비 전화 받기            rest  집에 가서 쉬기
+#   spare 다음 날 치료제 여분 만들기
+# 방에 들어설 때마다 enter_<방> 구간이 단계에 맞게 인물과 문을 정리한다.
+
+~ start
+
+# ══════════════════════════════════════════════════════════════════════
+# 장면 1 : 병원 내부(오전)
+# ══════════════════════════════════════════════════════════════════════
+$> StoryState.set_flag("ep4_phase", "")
+$> StoryState.set_flag("ep4_sorted", false)
+$> StoryState.set_flag("ep4_lab_open", false)
+$> StoryState.set_flag("ep4_recipe", false)
+$> stage.card("EP1_CHAPTER_LABEL", "EP1_CHAPTER_TITLE", "EP4_EPISODE_LABEL", 2.4)
+$> stage.room("lobby")
+$> stage.tint("morning", 0.0)
+$> stage.crowd(false)
+$> stage.npc_at("Angelica", Vector2(600, 336), "right")
+$> stage.npc_at("Gria", Vector2(680, 336), "left")
+$> stage.player_at(Vector2(626, 500))
+$> stage.player_face("up")
+$> stage.cam_set(Vector2(600, 390), 1.9)
+$> stage.sfx("door_close")
+$> stage.fade_in(1.6)
+$> stage.save("ep4_s1_morning")
+# 병원 내부로 들어서면, 안젤리카와 그리아가 심각하게 대화를 하고 있다.
+$> wait(0.8)
+$> stage.player_walk(Vector2(563, 476))
+$> stage.player_walk(Vector2(563, 340))
+$> stage.player_walk(Vector2(516, 338))
+$> stage.player_face("right")
+$> stage.npc_at("Angelica", Vector2(600, 336), "down")
+
+안젤리카: …닥터, 좋은 아침이에요. [ID:EP4_ANGELICA_01]
+그리아: 청소를 할 때가 아닌 것 같은데? 안젤리카. [ID:EP4_GRIA_01]
+# 안젤리카의 나빠진 상태를 보여주는 이미지컷이 나온다
+$> stage.view_open("angelica_sick", 0.9)
+$> wait(0.8)
+안젤리카: 이건 대체… [ID:EP4_ANGELICA_02]
+$> stage.view_close(0.7)
+=>< ask_examine
+
+$> stage.fade_out(1.2)
+$> stage.sfx("door_open")
+$> wait(1.4)
+
+# ══════════════════════════════════════════════════════════════════════
+# 장면 2 : 진료실
+# ══════════════════════════════════════════════════════════════════════
+$> stage.room("clinic")
+$> stage.player_at(Vector2(536, 248))
+$> stage.player_sit(true)
+$> stage.tint("morning", 0.0)
+$> stage.cam_set(Vector2(627, 352), 1.6)
+$> stage.enable("sun_button", false)
+$> stage.npc_look("Patient", "angelica")
+$> stage.npc("Patient", true)
+$> stage.npc("Gria", true)
+$> stage.fade_in(1.2)
+$> stage.save("ep4_s2_clinic")
+
+SYSTEM: 붉은 반점이 어제 그 어르신과 똑같은 모양으로 번져 있다. [ID:EP4_X_SYMPTOM]
+- 치료하기 [ID:EP4_OPT_TREAT]
+# 게임 난이도가 매우 높다 / 실패하면 미니게임 창이 자동으로 꺼진다. 3화 환자5(8초)보다 더 짧게 준다.
+$> stage.minigame(false, "leaf", 6.0)
+
+SYSTEM: 처음보는 증상입니다. 약을 처방할 수 없습니다. [ID:EP4_SYS_UNKNOWN]
+안젤리카: 감사해요 닥터, 역시 해결 방법은 없는 걸까요… [ID:EP4_ANGELICA_03]
+안젤리카: 어제 비슷한 증상으로 내원한 환자들이 많았죠? [ID:EP4_ANGELICA_04]
+그리아: 전염 가능성은요? 전 피부관리하는데에 돈, 시간 전부 쏟는다구요. [ID:EP4_GRIA_02]
+안젤리카: … [ID:EP4_ANGELICA_05]
+안젤리카: 우선 청소를 시작해볼까요! [ID:EP4_ANGELICA_06]
+안젤리카: 닥터, 폐기물 수거업체가 오기전에 약물 보관실의 너무 오래된 약물들은 선별 부탁드려요. 테이블 위에 두신 것 빼고는 폐기할게요. [ID:EP4_ANGELICA_07]
+SYSTEM: 약물 보관실로 가자. [ID:EP4_SYS_GO_STORAGE]
+
+# ══════════════════════════════════════════════════════════════════════
+# 장면 3 : 약물 보관실
+# ══════════════════════════════════════════════════════════════════════
+$> StoryState.set_flag("ep4_phase", "sort")
+$> stage.enable("clinic_exit", true)
+$> stage.bgm("ch1", 2.0)
+$> stage.roam("EP4_HINT_STORAGE", "storage")
+$> stage.save("ep4_s3_storage")
+SYSTEM: 진열랙에 약 여덟 병이 놓여 있다. 벽의 보관 규칙을 보고, 남겨 둘 다섯 병을 테이블에 두자. [ID:EP4_X_SORT_INTRO]
+$> stage.inventory(true)
+# 테이블에 다섯 개를 바르게 놓고 문으로 가면(inspect_storage_exit) 끝난다.
+$> stage.roam("EP4_HINT_SORT")
+$> stage.inventory(false)
+
+# ══════════════════════════════════════════════════════════════════════
+# 장면 4 : 병원 내부(오전)
+# ══════════════════════════════════════════════════════════════════════
+$> stage.bgm_stop(1.2)
+$> stage.fade_out(0.8)
+$> stage.sfx("door_open")
+$> StoryState.set_flag("ep4_phase", "home")
+$> stage.enter("lobby", "storage_door")
+$> stage.enable("storage_door", false)
+$> stage.enable("clinic_door", false)
+$> stage.npc_at("Gria", Vector2(512, 336), "right")
+$> stage.npc_at("Angelica", Vector2(588, 336), "right")
+$> stage.npc_at("Collector", Vector2(684, 336), "left")
+$> stage.cam_set(Vector2(520, 352), 1.6)
+$> stage.fade_in(1.0)
+$> stage.save("ep4_s4_lobby")
+폐기물 수거업체 직원: 그래서 다른 지역도 아주 난리도 아니에요. [ID:EP4_COLLECTOR_01]
+$> stage.player_walk(Vector2(250, 300))
+$> stage.player_walk(Vector2(430, 322))
+$> stage.player_face("right")
+폐기물 수거업체 직원: 아, 정리가 끝나셨나보네요. 이만 마저 수거하고 철수하겠습니다. [ID:EP4_COLLECTOR_02]
+
+# 페이드 아웃 후, 다시 밝아지며 환경이 보인다. 직원은 없어졌음
+$> stage.fade_out(0.9)
+$> stage.npc("Collector", false)
+$> stage.discard_rest()
+$> stage.npc_at("Angelica", Vector2(588, 336), "left")
+$> stage.sfx("truck")
+$> wait(1.6)
+$> stage.fade_in(0.9)
+
+안젤리카: 닥터. 이 병을 타지에서는 ‘맨드레이크’라고 부르고 있대요. 어디서부터 시작된 것 인지는 잘 모르겠지만, 다른 지역에서도 발견되고 있다고 하네요. [ID:EP4_ANGELICA_08]
+그리아: 그말은 즉슨, 만약 우리 병원에서 치료제 개발에 성공한다면 그야말로 돈방석에 앉는다는 이야기죠!!! [ID:EP4_GRIA_03]
+안젤리카: … [ID:EP4_ANGELICA_09]
+안젤리카: 주제넘는 말 일수도 있지만, 이런 상황이야말로 저는 저의 사명을 다 할 수 있는 기회라고 생각해요. 제게도 발병한 이유가 바로 그 이유겠죠. [ID:EP4_ANGELICA_10]
+안젤리카: 닥터. 저를 치료해주세요. 제가 실험쥐가 되어도 좋아요. 불안에 떠는 환자들을 위해 치료제를 개발해주세요. [ID:EP4_ANGELICA_11]
+그리아: 저도 협력할래요! 뭐부터 할까요? 네? [ID:EP4_GRIA_04]
+안젤리카: 최근 같은 증상인 환자들이 거의 내원했으니, 병원 운영은 의미가 없어요. 병원은 잠시 문을 닫고 치료제 개발에 전념하시는 거 어떠세요? [ID:EP4_ANGELICA_12]
+- 임시휴업을 개시한다. [ID:EP4_OPT_CLOSE_CLINIC]
+안젤리카: 감사해요, 닥터. [ID:EP4_ANGELICA_13]
+안젤리카: 과거 문헌들이나 의료기록을 참고해보면 좋을 것 같아요. 저랑 그리아도 돌아가서 정보를 수집해볼게요. 감이 오시면 불러주세요! [ID:EP4_ANGELICA_14]
+
+# 페이드 아웃 후, 다시 밝아지며 환경이 보인다. 직원은 없어졌음
+$> stage.fade_out(0.9)
+$> stage.npc("Gria", false)
+$> stage.npc("Angelica", false)
+$> stage.enable("storage_door", true)
+$> stage.enable("clinic_door", true)
+$> stage.sfx("door_close")
+$> wait(0.8)
+$> stage.fade_in(0.9)
+SYSTEM: 문 앞에 '임시휴업' 팻말을 걸었다. 자료라면 집 지하 연구실에 쌓여 있다. [ID:EP4_X_CLOSED_SIGN]
+
+# ══════════════════════════════════════════════════════════════════════
+# 장면 5 : 식물의사의 집(오후) + 지하 연구실
+# ══════════════════════════════════════════════════════════════════════
+$> stage.tint("afternoon", -1.0)
+$> stage.bgm("ch1", 2.0)
+$> stage.roam("EP4_HINT_HOME", "home")
+$> StoryState.set_flag("ep4_phase", "lab")
+$> stage.save("ep4_s5_home")
+$> stage.sfx("sunbath_chime")
+$> wait(1.0)
+SYSTEM: 햇빛이 가장 강한 14시가 되었습니다. 해바라기를 진행합니다. [ID:EP4_SYS_SUNBATH_TIME]
+$> stage.field("EP4_HINT_WINDOW", "home_window")
+$> stage.sfx("window_open")
+$> stage.view_open("sunbathing", 1.2)
+SYSTEM: 따스한 기운이 충만해진다. [ID:EP4_SYS_SUNBATH]
+$> stage.fade_out(1.4)
+$> stage.view_close(0.0)
+$> wait(0.6)
+$> stage.fade_in(1.2)
+$> stage.roam("EP4_HINT_LAB", "lab")
+$> stage.save("ep4_s5_lab")
+SYSTEM: 지하 연구실. 연구자료와 서적이 잔뜩 쌓여 있다. [ID:EP4_SYS_LAB]
+# 필기노트를 읽고 → 병원 약물 보관실에서 조합하고 → 로비의 전화를 받으면 끝난다(inspect_phone).
+$> stage.roam("EP4_HINT_BOOKS")
+
+SYSTEM: 뿌듯하면서도 피곤한 것 같다. 집에 가서 휴식을 취하자. [ID:EP4_SYS_TIRED]
+$> StoryState.set_flag("ep4_phase", "rest")
+$> stage.save("ep4_s5_rest")
+$> stage.roam("EP4_HINT_REST")
+$> stage.fade_out(1.8)
+$> wait(1.6)
+
+# ══════════════════════════════════════════════════════════════════════
+# 장면 6 : 병원 내부(오전)
+# ══════════════════════════════════════════════════════════════════════
+$> StoryState.set_flag("ep4_phase", "")
+$> stage.room("lobby")
+$> stage.tint("morning", 0.0)
+$> stage.crowd(false)
+$> stage.npc_at("Angelica", Vector2(600, 336), "down")
+$> stage.npc_at("Gria", Vector2(680, 336), "down")
+$> stage.player_at(Vector2(626, 500))
+$> stage.player_face("up")
+$> stage.cam_set(Vector2(600, 390), 1.9)
+$> stage.bgm("ch1", 2.0)
+$> stage.fade_in(1.4)
+$> stage.save("ep4_s6_morning")
+$> stage.player_walk(Vector2(563, 476))
+$> stage.player_walk(Vector2(563, 340))
+$> stage.player_walk(Vector2(516, 338))
+$> stage.player_face("right")
+안젤리카: 닥터! 정말 치료제를 개발하신거예요? 정말 대단하세요! [ID:EP4_ANGELICA_19]
+그리아: 당장 안젤리카에게 투여해보죠~ 그리고 양산을 시작하는거예요. 흐흣. [ID:EP4_GRIA_05]
+=>< ask_dose
+안젤리카: 붉은 반점이 눈에 띌 정도로 빠르게 퍼지고 있었으니, 효과가 있다면 오후에도 오전과 같은 모습이겠죠. [ID:EP4_ANGELICA_20]
+안젤리카: 좋은 결과가 있었으면 좋겠네요. [ID:EP4_ANGELICA_21]
+$> stage.fade_out(1.8)
+$> wait(1.4)
+
+# ══════════════════════════════════════════════════════════════════════
+# 장면 7 : 병원 내부(오후)
+# ══════════════════════════════════════════════════════════════════════
+$> stage.tint("afternoon", 0.0)
+$> stage.npc_at("Angelica", Vector2(600, 336), "right")
+$> stage.npc_at("Gria", Vector2(680, 336), "left")
+$> stage.player_at(Vector2(516, 338))
+$> stage.player_face("right")
+$> stage.cam_set(Vector2(600, 390), 1.9)
+$> stage.fade_in(1.4)
+$> stage.save("ep4_s7_afternoon")
+안젤리카: 어때? 그리아. [ID:EP4_ANGELICA_22]
+그리아: 응, 응! [ID:EP4_GRIA_06]
+그리아: 더 번지거나 변화가 생기지 않았어. 성공인가본데?! [ID:EP4_GRIA_07]
+$> stage.npc_at("Angelica", Vector2(600, 336), "down")
+안젤리카: 닥터…! 이제 많은 사람들을 도울 수 있어요! [ID:EP4_ANGELICA_23]
+안젤리카: 치료제 여분을 더 만들어서 병원 운영을 재개하면 될 것 같아요. [ID:EP4_ANGELICA_24]
+$> StoryState.set_flag("ep4_phase", "spare")
+$> stage.enable("storage_door", true)
+$> stage.chatter(true)
+# 보관실 테이블에서 조합을 1회 하면 끝난다(inspect_storage_table).
+$> stage.roam("EP4_HINT_SPARE")
+$> stage.bgm_stop(1.4)
+$> stage.fade_out(1.0)
+# 치료제를 만드는 과정과 함께, 병원이 재개하여 환자들이 병원을 찾는 모습이 영상으로 나온다.
+$> stage.bgm("ch1", 2.0)
+$> stage.view_open("reopening", 0.0)
+$> stage.fade_in(0.8)
+$> stage.view_wait()
+$> stage.fade_out(1.0)
+$> stage.view_close(0.0)
+$> stage.bgm_stop(1.6)
+$> wait(0.8)
+SYSTEM: 며칠 뒤 [ID:EP4_SYS_DAYS_LATER]
+
+# ══════════════════════════════════════════════════════════════════════
+# 장면 8 : 병원 내부(오전) — 원문의 마지막 장면
+# ══════════════════════════════════════════════════════════════════════
+$> stage.room("clinic")
+$> stage.player_at(Vector2(536, 248))
+$> stage.player_sit(true)
+$> stage.tint("morning", 0.0)
+$> stage.cam_set(Vector2(627, 352), 1.6)
+$> stage.enable("sun_button", false)
+$> stage.fade_in(1.4)
+$> stage.save("ep4_s8_days_later")
+$> wait(1.0)
+$> stage.sfx("knock")
+$> wait(1.2)
+$> stage.sfx("door_open")
+$> stage.fade_out(1.8)
+환자6: 안녕하세요. 제가 맨드레이크…그 무서운 병이 도진 걸까요? [ID:EP4_P6_01]
+$> wait(0.6)
+$> stage.card("", "EP4_END", "", 2.4)
+=> END
+
+# ══════════════════════════════════════════════════════════════════════
+# 묻는 구간
+# ══════════════════════════════════════════════════════════════════════
+
+# 취소하면 대기실을 걷다가 안젤리카에게 다가가 다시 묻는다.
+~ ask_examine
+SYSTEM: 안젤리카를 진찰할까? [ID:EP4_SYS_EXAMINE_Q]
+- 진찰한다 [ID:EP4_OPT_EXAMINE]
+- 취소 [ID:EP4_OPT_CANCEL]
+	$> stage.place("angelica", Vector2(600, 340))
+	$> stage.field("EP4_HINT_ASK_AGAIN", "angelica")
+	=> ask_examine
+=> END
+
+~ ask_dose
+SYSTEM: 안젤리카에게 치료제를 투여할까? [ID:EP4_SYS_DOSE_Q]
+- 투여한다 [ID:EP4_OPT_DOSE]
+- 취소 [ID:EP4_OPT_DOSE_CANCEL]
+	$> stage.place("angelica", Vector2(600, 340))
+	$> stage.field("EP4_HINT_ASK_AGAIN", "angelica")
+	=> ask_dose
+=> END
+
+# ══════════════════════════════════════════════════════════════════════
+# 방에 들어설 때 (stage.roam · stage.enter)
+# ══════════════════════════════════════════════════════════════════════
+
+~ enter_lobby
+$> stage.crowd(false)
+$> stage.npc("Gria", false)
+$> stage.npc("Angelica", false)
+$> stage.enable("storage_door", true)
+if StoryState.get_flag("ep4_phase", "") != "sort"
+	$> stage.enable("clinic_door", true)
+if StoryState.get_flag("ep4_phase", "") == "phone"
+	$> stage.enable("phone", true)
+if StoryState.get_flag("ep4_phase", "") == "spare"
+	$> stage.npc_at("Angelica", Vector2(600, 336), "down")
+	$> stage.npc_at("Gria", Vector2(680, 336), "down")
+	$> stage.chatter(true)
+=> END
+
+~ enter_clinic
+$> stage.enable("clinic_exit", true)
+=> END
+
+# 폐기물을 수거한 뒤에는 테이블에 남긴 다섯 병만 있다.
+~ enter_storage
+if StoryState.get_flag("ep4_phase", "") != "sort"
+	$> stage.enable("med_dendritic", false)
+	$> stage.enable("med_obsidian", false)
+	$> stage.enable("med_unakite", false)
+	$> stage.enable("med_larimar", false)
+	$> stage.enable("med_cinnabar", false)
+	$> stage.enable("med_mica", false)
+	$> stage.enable("med_realgar", false)
+	$> stage.enable("med_spinel", false)
+=> END
+
+# 상점 앞 사람은 수거업체 직원과 같은 그림이라 4화에서는 숨긴다.
+~ enter_town
+$> stage.npc("ShopFront", false)
+$> stage.chatter(true)
+=> END
+
+# ══════════════════════════════════════════════════════════════════════
+# 약물 보관실
+# ══════════════════════════════════════════════════════════════════════
+
+~ inspect_storage_rule
+SYSTEM: 〈약품 보관 규칙〉 제조 연도는 △ > ○ > □ 로 적는다. 차례로 1, 2, 3이다. [ID:EP4_X_RULE_1]
+SYSTEM: 숫자가 작을수록 오래된 약이다. 오래된 약부터 폐기한다. [ID:EP4_X_RULE_2]
+=> END
+
+# 진열랙의 약. 이름 · 효과 · 제조 연도(도형)는 Medicine 표(scripts/story/medicine.gd)에서 가져온다.
+~ inspect_med_dendritic
+$> stage.look_at_medicine("dendritic")
+=> look_medicine
+
+~ inspect_med_obsidian
+$> stage.look_at_medicine("obsidian")
+=> look_medicine
+
+~ inspect_med_unakite
+$> stage.look_at_medicine("unakite")
+=> look_medicine
+
+~ inspect_med_larimar
+$> stage.look_at_medicine("larimar")
+=> look_medicine
+
+~ inspect_med_cinnabar
+$> stage.look_at_medicine("cinnabar")
+=> look_medicine
+
+~ inspect_med_mica
+$> stage.look_at_medicine("mica")
+=> look_medicine
+
+~ inspect_med_realgar
+$> stage.look_at_medicine("realgar")
+=> look_medicine
+
+~ inspect_med_spinel
+$> stage.look_at_medicine("spinel")
+=> look_medicine
+
+~ look_medicine
+if stage.is_holding_it()
+	SYSTEM: {{stage.med_name()}} 병이 있던 빈자리다. 도로 꽂아 둘까? [ID:EP4_X_EMPTY_SLOT]
+	- 꽂아 둔다 [ID:EP4_X_OPT_PUT_BACK]
+		$> stage.put_back()
+	- 그냥 둔다 [ID:EP4_X_OPT_KEEP]
+else
+	SYSTEM: {{stage.med_name()}} - {{stage.med_effect()}}. 제조 연도 {{stage.med_year()}} [ID:EP4_MEDICINE]
+	- 집어들기 [ID:EP4_OPT_TAKE]
+		if stage.can_take()
+			$> stage.take()
+		else
+			SYSTEM: 이미 다섯 병을 골랐다. 하나를 도로 꽂아 두어야 한다. [ID:EP4_X_HANDS_FULL]
+	- 그냥두기 [ID:EP4_OPT_LEAVE]
+=> END
+
+# 테이블 옆의 약품 개발서
+~ inspect_medicine_book
+SYSTEM: 닥터의 약품 개발서. [ID:EP4_SYS_BOOK_1]
+SYSTEM: [스피넬+옵시디언+덴드리틱=위험 등급 우울증에 효과]라는 글씨는 비교적 최근에 작성된 듯 하다. [ID:EP4_SYS_BOOK_2]
+=> END
+
+~ inspect_storage_table
+if StoryState.get_flag("ep4_phase", "") == "sort"
+	if StoryState.get_flag("ep4_sorted", false)
+		SYSTEM: 남겨 둘 약 다섯 병이 나란히 놓여 있다. [ID:EP4_X_TABLE_DONE]
+	elif stage.held_count() < 5
+		SYSTEM: 비어 있는 테이블. 남겨 둘 약 다섯 병을 골라 여기에 두자. [ID:EP4_X_TABLE_EMPTY]
+	else
+		=> place_medicine
+elif StoryState.get_flag("ep4_phase", "") == "mix"
+	=> mix_medicine
+elif StoryState.get_flag("ep4_phase", "") == "spare"
+	=> mix_spare
+elif StoryState.get_flag("ep4_phase", "") == "phone" or StoryState.get_flag("ep4_phase", "") == "rest"
+	SYSTEM: 갓 만든 치료제가 유리병 안에서 은은하게 빛난다. [ID:EP4_X_TABLE_CURE]
+else
+	SYSTEM: 남겨 둔 약 다섯 병과 약을 섞는 유리 기구. 무엇을 섞어야 할지 아직은 모르겠다. [ID:EP4_X_TABLE_WAIT]
+=> END
+
+~ place_medicine
+SYSTEM: 고른 약 다섯 병을 테이블에 내려놓을까? [ID:EP4_X_PLACE_Q]
+- 내려놓는다 [ID:EP4_X_OPT_PLACE]
+	$> stage.place_held()
+	if stage.right_keep()
+		$> StoryState.set_flag("ep4_sorted", true)
+		$> stage.inventory(false)
+		SYSTEM: 가장 최근에 만든 다섯 병이다. 나머지 세 병은 폐기해도 되겠다. [ID:EP4_X_SORT_RIGHT]
+		SYSTEM: 테이블에는 약을 섞을 때 쓰는 유리 기구도 그대로 놓여 있다. [ID:EP4_X_SORT_GLASS]
+		$> stage.hint("EP4_HINT_SORTED")
+	else
+		SYSTEM: …더 오래된 약이 섞여 있다. 제조 연도를 다시 보자. [ID:EP4_X_SORT_WRONG]
+		$> stage.take_back_all()
+- 조금 더 본다 [ID:EP4_X_OPT_LOOK]
+=> END
+
+~ mix_medicine
+SYSTEM: 남겨 둔 약 다섯 병. 노트에서 본 대로 조합해 볼까? [ID:EP4_X_MIX_Q]
+- 조합한다 [ID:EP4_X_OPT_MIX]
+	$> stage.panel("mixing")
+	if stage.solved()
+		$> stage.minigame(false, "measure")
+		SYSTEM: 맨드레이크 치료제, ‘디파인’제조에 성공했다. [ID:EP4_SYS_DEFINE]
+		$> StoryState.set_flag("ep4_phase", "phone")
+		# (병원 로비의 전화기가 울린다)
+		$> stage.bgm_stop(1.2)
+		$> stage.amb_start("phone_ring", -8.0)
+		$> stage.hint("EP4_HINT_PHONE")
+- 그만둔다 [ID:EP4_X_OPT_NOT_NOW]
+=> END
+
+~ mix_spare
+SYSTEM: 치료제 여분을 만들까? [ID:EP4_X_SPARE_Q]
+- 조합한다 [ID:EP4_X_OPT_SPARE]
+	$> stage.minigame(false, "measure")
+	$> stage.roam_end()
+- 그만둔다 [ID:EP4_X_OPT_SPARE_NO]
+=> END
+
+# 문 밖으로 나서려 하면, 바깥에서 폐기물 수거업체의 트럭소리가 들린다.
+~ inspect_storage_exit
+if StoryState.get_flag("ep4_phase", "") == "sort"
+	$> stage.block_door()
+	if StoryState.get_flag("ep4_sorted", false)
+		$> stage.sfx("truck")
+		$> wait(1.2)
+		SYSTEM: 바깥에서 폐기물 수거업체의 트럭 소리가 들린다. [ID:EP4_SYS_TRUCK]
+		$> stage.roam_end()
+	else
+		SYSTEM: 아직 정리가 끝나지 않았다. 남겨 둘 약 다섯 병을 테이블에 두자. [ID:EP4_X_NOT_SORTED]
+elif StoryState.get_flag("ep4_phase", "") == "spare"
+	SYSTEM: 치료제 여분부터 만들자. [ID:EP4_X_SPARE_FIRST]
+	$> stage.block_door()
+=> END
+
+# ══════════════════════════════════════════════════════════════════════
+# 병원 로비 · 진료실
+# ══════════════════════════════════════════════════════════════════════
+
+~ inspect_exit_door
+if StoryState.get_flag("ep4_phase", "") == "sort" or StoryState.get_flag("ep4_phase", "") == "spare"
+	SYSTEM: 지금은 약물 보관실에 가야 한다. [ID:EP4_X_EXIT_STORAGE]
+	$> stage.block_door()
+elif StoryState.get_flag("ep4_phase", "") == "phone"
+	SYSTEM: 전화가 울리고 있다. [ID:EP4_X_EXIT_PHONE]
+	$> stage.block_door()
+=> END
+
+~ inspect_phone
+$> stage.amb_stop("phone_ring")
+안젤리카: 여보세요? 닥터? [ID:EP4_ANGELICA_15]
+안젤리카: 늦은 시간인데 병원메신저로 출입알림이 와서요. 누군가 싶어서… 도둑은 아니시군요(웃음). 어쩐 일이세요? [ID:EP4_ANGELICA_16]
+안젤리카: 네-에?! 치료제를 만들어내셨다고요? [ID:EP4_ANGELICA_17]
+안젤리카: 어,어… 그리아는 지금 자고 있을 텐데… [ID:EP4_ANGELICA_17B]
+안젤리카: 그,그러니까… 우선 너무 고생 많으셨어요 닥터. 오늘은 조금 쉬시고 내일 오전에 병원에서 이야기해요…! 하하, 이럴수가! [ID:EP4_ANGELICA_18]
+# (뚝)
+$> stage.sfx("phone_down")
+$> stage.enable("phone", false)
+$> wait(0.8)
+$> stage.roam_end()
+=> END
+
+# 컴퓨터: 항목을 하나 읽으면 목록으로 돌아온다. 메신저의 내 상태 메시지가 지하 연구실 비밀번호다.
+~ inspect_computer
+SYSTEM: 진료실 컴퓨터. 화면에 몇 가지 항목이 떠 있다. [ID:EP4_X_COMPUTER]
+- TODAY 환자 리스트 [ID:EP4_X_OPT_PATIENT_LIST]
+	SYSTEM: TODAY 환자 리스트. 임시휴업. 오늘 예약은 모두 미뤄 두었다. [ID:EP4_X_PATIENT_LIST]
+	=> inspect_computer
+- 원내 메신저 [ID:EP4_X_OPT_MESSENGER]
+	=>< messenger
+	=> inspect_computer
+- 인터넷 [ID:EP4_X_OPT_INTERNET]
+	SYSTEM: 「'맨드레이크' 확산… 치료제는 아직 없어」 [ID:EP4_X_INTERNET]
+	=> inspect_computer
+- 닫는다 [ID:EP4_X_OPT_CLOSE]
+=> END
+
+~ messenger
+SYSTEM: 원내 메신저. 누구의 프로필을 볼까? [ID:EP4_X_MESSENGER]
+- 내 프로필 [ID:EP4_X_OPT_ME]
+	SYSTEM: 상태 메시지 「07.26」 [ID:EP4_SYS_STATUS]
+	=> messenger
+- 안젤리카 [ID:EP4_X_OPT_ANGELICA]
+	SYSTEM: 상태 메시지 「오늘도 물 한 컵, 햇빛 한 줌」 [ID:EP4_X_STATUS_ANGELICA]
+	=> messenger
+- 그리아 [ID:EP4_X_OPT_GRIA]
+	SYSTEM: 상태 메시지 「피부는 배신하지 않는다」 [ID:EP4_X_STATUS_GRIA]
+	=> messenger
+- 뒤로 [ID:EP4_X_OPT_BACK]
+=> END
+
+~ inspect_frame_a
+SYSTEM: 액자 A. 의사 면허증. 오늘따라 글씨가 무겁게 보인다. [ID:EP4_X_FRAME_A]
+=> END
+
+~ inspect_frame_b
+SYSTEM: 액자 B. 식물 해부도. 붉은 반점이 번진 자리를 눈으로 따라가 본다. [ID:EP4_X_FRAME_B]
+=> END
+
+~ inspect_scheduler
+SYSTEM: 오늘 스케줄. '임시휴업'이라고만 적혀 있다. [ID:EP4_X_SCHEDULER]
+=> END
+
+# ══════════════════════════════════════════════════════════════════════
+# 의사의 집 · 지하 연구실
+# ══════════════════════════════════════════════════════════════════════
+
+~ inspect_closed_door
+SYSTEM: [개발 중] [ID:EP4_X_CLOSED_DOOR]
+=> END
+
+~ inspect_home_desk
+SYSTEM: 식탁 위 화분이 창 쪽으로 기울어 있다. [ID:EP4_X_HOME_DESK]
+=> END
+
+~ inspect_bed
+if StoryState.get_flag("ep4_phase", "") == "rest"
+	=> go_to_bed
+else
+	SYSTEM: 아직 누울 때가 아니다. [ID:EP4_X_BED_LATER]
+=> END
+
+~ go_to_bed
+SYSTEM: 침대에 누울까? [ID:EP4_X_BED_Q]
+- 눕는다 [ID:EP4_X_OPT_SLEEP]
+	$> stage.roam_end()
+- 조금 더 있는다 [ID:EP4_X_OPT_STAY]
+=> END
+
+~ inspect_lab_door
+if StoryState.get_flag("ep4_phase", "") == "home"
+	SYSTEM: 14시가 다 되어 간다. 해바라기부터 하자. [ID:EP4_X_LAB_SUN_FIRST]
+	$> stage.block_door()
+elif not StoryState.get_flag("ep4_lab_open", false)
+	=> unlock_lab
+=> END
+
+~ unlock_lab
+SYSTEM: 지하 연구실 문이 잠겨 있다. 비밀번호 네 자리를 눌러야 한다. [ID:EP4_X_LAB_LOCKED]
+- 번호를 누른다 [ID:EP4_X_OPT_KEYPAD]
+	$> stage.panel("keypad")
+	if stage.solved()
+		$> StoryState.set_flag("ep4_lab_open", true)
+		SYSTEM: 철컥. 잠금이 풀렸다. [ID:EP4_X_LAB_UNLOCKED]
+	else
+		$> stage.block_door()
+		SYSTEM: 번호가 가물가물하다. 병원 컴퓨터 메신저에 적어 둔 것 같은데… [ID:EP4_X_LAB_FORGOT]
+		$> stage.hint("EP4_HINT_PASSWORD")
+- 물러선다 [ID:EP4_X_OPT_STEP_BACK]
+	$> stage.block_door()
+=> END
+
+# 아래 모든 자료 선택 시, [펼쳐본다 / 꽂아둔다] 메세지 발생.
+~ inspect_book_skin_rate
+SYSTEM: [피부 손상도에 따른 재생률 계산] [ID:EP4_SYS_BOOK_SKIN]
+- 펼쳐본다 [ID:EP4_OPT_OPEN_SKIN]
+	SYSTEM: 손상된 자리가 넓을수록 재생은 느려진다. 번지는 속도가 재생보다 빠르면, 먼저 멈춰 세워야 한다. [ID:EP4_X_BOOK_SKIN_TEXT]
+- 꽂아둔다 [ID:EP4_OPT_SHELVE_SKIN]
+=> END
+
+~ inspect_book_organic
+SYSTEM: [유기물의 구성요소] [ID:EP4_SYS_BOOK_ORGANIC]
+- 펼쳐본다 [ID:EP4_OPT_OPEN_ORGANIC]
+	SYSTEM: 물과 빛, 그리고 흙에서 온 것들. 기초적인 내용이다. 지금 찾는 답은 없다. [ID:EP4_X_BOOK_ORGANIC_TEXT]
+- 꽂아둔다 [ID:EP4_OPT_SHELVE_ORGANIC]
+=> END
+
+~ inspect_book_pandemic
+SYSTEM: [팬데믹이 미치는 심리적 타격] [ID:EP4_SYS_BOOK_PANDEMIC]
+- 펼쳐본다 [ID:EP4_OPT_OPEN_PANDEMIC]
+	SYSTEM: 병이 도는 곳에서는 불안이 병보다 먼저 번진다고 적혀 있다. [ID:EP4_X_BOOK_PANDEMIC_TEXT]
+- 꽂아둔다 [ID:EP4_OPT_SHELVE_PANDEMIC]
+=> END
+
+~ inspect_book_dusty
+SYSTEM: 먼지가 많이 쌓여 글자조차 알아볼 수가 없다 [ID:EP4_SYS_DUSTY]
+=> END
+
+~ inspect_book_notes
+SYSTEM: [필기노트] [ID:EP4_SYS_NOTES]
+- 펼쳐본다 [ID:EP4_OPT_OPEN_NOTES]
+	=>< open_notes
+- 꽂아둔다 [ID:EP4_OPT_SHELVE_NOTES]
+=> END
+
+~ open_notes
+SYSTEM: 어느 카테고리를 펼칠까? [ID:EP4_SYS_NOTES_Q]
+- 1. 기관지 [ID:EP4_OPT_NOTES_1]
+	SYSTEM: 기관지 : 마른기침이 길어지면 뿌리부터 물이 부족한 경우가 많다. [ID:EP4_X_NOTES_1]
+	=> open_notes
+- 2. 신경계열 [ID:EP4_OPT_NOTES_2]
+	SYSTEM: 신경계열 : 잎이 저릴 때는 억지로 움직이지 말고, 감각이 돌아오기를 기다린다. [ID:EP4_X_NOTES_2]
+	=> open_notes
+- 3. 피부 [ID:EP4_OPT_NOTES_3]
+	SYSTEM: 피부 : 피부질병이 번지는 경우, 더 이상의 피부손상을 줄이고자 피부세포를 급속 냉각시킨다. [ID:EP4_SYS_NOTES_3]
+	SYSTEM: P.S 냉각효과에는 열감을 감소시키는 약물을 함께 사용하면 시너지가 좋으며, 피부의 추가 감염을 막기위해 외부 자극을 차단하는 차단제를 함께 투여한다. [ID:EP4_SYS_NOTES_3_PS]
+	=>< found_recipe
+- 덮는다 [ID:EP4_X_OPT_NOTES_CLOSE]
+=> END
+
+~ found_recipe
+if not StoryState.get_flag("ep4_recipe", false)
+	$> StoryState.set_flag("ep4_recipe", true)
+	$> StoryState.set_flag("ep4_phase", "mix")
+	SYSTEM: 냉각, 열감 감소, 외부 자극 차단… 보관실에 남겨 둔 약들이 떠오른다. [ID:EP4_X_RECIPE]
+	SYSTEM: 자료에 파묻혀 있는 사이 밖은 캄캄해졌다. 병원 약물 보관실로 가 보자. [ID:EP4_X_NIGHT]
+	$> stage.tint("evening", -1.0)
+	$> stage.hint("EP4_HINT_MIX")
+=> END
+
+# ══════════════════════════════════════════════════════════════════════
+# 말풍선 혼잣말. 쓰는 법은 ep1.dialogue "말풍선 혼잣말" 절과 같다.
+# ══════════════════════════════════════════════════════════════════════
+
+~ chatter_angelica
+보관실 문은 열어 뒀어요. [ID:EP4_X_CHAT_ANGELICA_01]
+=> END
+
+~ chatter_gria
+많이, 많이 만들어 주세요! [ID:EP4_X_CHAT_GRIA_01]
+=> END
+
+# 병원 앞 벤치(환자1)
+~ chatter_hospitalbench
+임시휴업…? 약 받으러 왔는데. [ID:EP4_X_CHAT_HOSPITAL_BENCH_01]
+=> END
+
+~ chatter_cafefront
+다른 동네에 잎이 붉어지는 병이 돈다며. [ID:EP4_X_CHAT_CAFE_01]
+…우리 동네는 괜찮겠지. [ID:EP4_X_CHAT_CAFE_02]
+=> END
+
+~ chatter_bridge
+요 며칠 새 다리 건너는 사람이 줄었어. [ID:EP4_X_CHAT_BRIDGE_01]
+=> END
+
+~ chatter_fountain
+사람 많은 데는 가지 말라던데… [ID:EP4_X_CHAT_FOUNTAIN_01]
+그래도 해는 쬐어야지. [ID:EP4_X_CHAT_FOUNTAIN_02]
+=> END
+
+~ chatter_playground
+아무도 없네. 다들 집에만 있나 봐. [ID:EP4_X_CHAT_PLAYGROUND_01]
+=> END

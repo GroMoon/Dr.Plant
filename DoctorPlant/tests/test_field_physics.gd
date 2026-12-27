@@ -57,7 +57,7 @@ func test_player_moves_every_frame_and_turns_quickly() -> void:
 
 func test_player_stops_at_a_person() -> void:
 	var person := PlantFigure.new()
-	person.sprite_sheet = load("res://assets/characters/sprite/npc_extra_01_tmp.png")
+	person.sprite_sheet = load("res://assets/characters/sprite/npc_fern.png")
 	add_child_autofree(person)
 	person.global_position = Vector2(120, 0)
 	var player := _spawn_player(Vector2(0, 0))
@@ -85,3 +85,47 @@ func test_interact_icon_shows_over_player() -> void:
 		for target: Interactable in room.interactables():
 			assert_null(target.get_node_or_null("Marker"), "노란 화살표가 남아 있다: %s" % target.id)
 		room.free()
+
+
+## 배경 그림을 바꾸거나 가구 충돌을 고쳐도, 등장 위치에서 모든 조사 지점까지 걸어갈 수 있어야 한다.
+func test_every_interactable_is_reachable() -> void:
+	for scene_path: String in ["res://scenes/field/room_lobby.tscn", "res://scenes/field/room_clinic.tscn"]:
+		var room: FieldRoom = load(scene_path).instantiate()
+		add_child_autofree(room)
+		await wait_physics_frames(2)
+		var reached: Array[Vector2] = _walkable_from(room, room.spawn_point)
+		for target: Interactable in room.interactables():
+			var shape := target.get_node("Shape") as CollisionShape2D
+			var radius: float = (shape.shape as CircleShape2D).radius
+			var nearest: float = INF
+			for at: Vector2 in reached:
+				nearest = minf(nearest, (at + Vector2(0, -4)).distance_to(shape.global_position))
+			# 의사 몸(반지름 16)이 조사 범위에 닿으면 조사할 수 있다. 스치기만 해도 되는 자리는 빼려고 4 를 남긴다.
+			assert_lt(nearest, radius + 12.0, "%s: 걸어가서 조사할 수 없다 — %s" % [scene_path.get_file(), target.id])
+		room.queue_free()
+		await wait_physics_frames(2)
+
+
+## 의사 몸 크기로 걸어서 갈 수 있는 자리들. 로비 통로 여유가 7~8px 인 곳이 있어 격자를 그보다 촘촘히 둔다.
+func _walkable_from(room: FieldRoom, from: Vector2) -> Array[Vector2]:
+	const STEP: float = 6.0
+	var body := CircleShape2D.new()
+	body.radius = 16.0
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = body
+	var space: PhysicsDirectSpaceState2D = room.get_world_2d().direct_space_state
+	var seen: Dictionary = {Vector2i.ZERO: true}
+	var frontier: Array[Vector2i] = [Vector2i.ZERO]
+	var found: Array[Vector2] = []
+	while not frontier.is_empty():
+		var cell: Vector2i = frontier.pop_back()
+		var at: Vector2 = from + Vector2(cell) * STEP
+		query.transform = Transform2D(0.0, at + Vector2(0, -4))
+		if not space.intersect_shape(query, 1).is_empty():
+			continue
+		found.append(at)
+		for side: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			if not seen.has(cell + side):
+				seen[cell + side] = true
+				frontier.append(cell + side)
+	return found

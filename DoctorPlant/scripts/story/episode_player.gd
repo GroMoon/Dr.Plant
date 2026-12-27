@@ -17,22 +17,44 @@ const PLAYER_SCENE: PackedScene = preload("res://scenes/field/field_player.tscn"
 const ROOMS: Dictionary = {
 	"lobby": "res://scenes/field/room_lobby.tscn",
 	"clinic": "res://scenes/field/room_clinic.tscn",
+	"town": "res://scenes/field/room_town.tscn",
+	"storage": "res://scenes/field/room_storage.tscn",
+	"home": "res://scenes/field/room_home.tscn",
+	"lab": "res://scenes/field/room_lab.tscn",
+}
+## 걸어서 드나드는 문(roam): 이 방의 문 id → [건너편 방, 건너편에서 서는 자리(FieldRoom.arrival)].
+const DOORS: Dictionary = {
+	"exit_door": ["town", "hospital_door"], "hospital_door": ["lobby", "exit_door"],
+	"clinic_door": ["clinic", "clinic_exit"], "clinic_exit": ["lobby", "clinic_door"],
+	"storage_door": ["storage", "storage_exit"], "storage_exit": ["lobby", "storage_door"],
+	"home_door": ["home", "home_exit"], "home_exit": ["town", "home_door"],
+	"lab_door": ["lab", "lab_exit"], "lab_exit": ["home", "lab_door"],
 }
 ## 대본에서 전면 연출 씬을 이름으로 부른다: stage.view_open("sunbathing", 1.2)
 const VIEWS: Dictionary = {
 	"sunbathing": "res://scenes/ch1/sunbathing_view.tscn",
 	"sunbathing_day2": "res://scenes/ch1/sunbathing_view_day2.tscn",
 	"sunbathing_day3": "res://scenes/ch1/sunbathing_view_day3.tscn",
+	"angelica_sick": "res://scenes/ch1/angelica_sick_view.tscn",
+	"reopening": "res://scenes/ch1/reopening_view.tscn",
 }
+## 대본에서 조작하는 창을 이름으로 부른다: stage.panel("keypad"). 결과는 stage.solved() 로 읽는다.
+const PANELS: Dictionary = {
+	"keypad": "res://scenes/ui/keypad_panel.tscn",
+	"mixing": "res://scenes/ui/mixing_panel.tscn",
+}
+const INVENTORY_BAR: String = "res://scenes/ui/inventory_bar.tscn"
 ## 인물 겉모습(스프라이트 시트). 대본에서 stage.npc_look("Patient", "frion") 처럼 부른다.
 ## 진료실 NPC 하나를 환자마다 다른 시트로 바꿔 쓴다. 이름 끝이 _tmp 인 시트는 임시다.
+## 같은 이름에 _sit 을 붙인 앉은 자세 시트가 있으면 함께 바꾼다(sit_sheet_path).
 const LOOKS: Dictionary = {
-	"patient1": "res://assets/characters/sprite/npc_extra_08_tmp.png",
-	"patient2": "res://assets/characters/sprite/npc_extra_02_tmp.png",
-	"patient3": "res://assets/characters/sprite/npc_extra_05_tmp.png",
-	"patient4": "res://assets/characters/sprite/npc_extra_09_tmp.png",
-	"patient5": "res://assets/characters/sprite/npc_extra_10_tmp.png",
+	"patient1": "res://assets/characters/sprite/npc_fern.png",
+	"patient2": "res://assets/characters/sprite/npc_cotton.png",
+	"patient3": "res://assets/characters/sprite/npc_dandelion.png",
+	"patient4": "res://assets/characters/sprite/npc_hydrangea.png",
+	"patient5": "res://assets/characters/sprite/npc_pine.png",
 	"frion": "res://assets/characters/sprite/frion.png",
+	"angelica": "res://assets/characters/sprite/angelica_tmp.png",
 }
 ## 시간대 색조. 대본에서 stage.tint("morning", 초) 처럼 부른다.
 const TINTS: Dictionary = {
@@ -44,6 +66,10 @@ const TINTS: Dictionary = {
 const INSPECT_CUE_PREFIX: String = "inspect_"
 ## chatter 명령이 켜지면 인물마다 대본의 이 접두사 + 노드 이름(소문자) 구간을 말풍선으로 중얼거린다.
 const CHATTER_CUE_PREFIX: String = "chatter_"
+## 걸어서 방에 들어설 때마다(roam) 밝아지기 전에 대본의 이 접두사 + 방 이름 구간을 실행한다.
+const ENTER_CUE_PREFIX: String = "enter_"
+## 문을 지날 때 어두워지고 밝아지는 시간.
+const DOOR_FADE: float = 0.45
 
 ## 진료실에서 다음 환자를 부를 때까지의 필드 구간: stage.field(안내, "call_next").
 ## 조사 지점이 아니라 컴퓨터 메뉴의 "다음 환자 호출"(대본에서 stage.call_next())로 끝난다.
@@ -53,7 +79,6 @@ const CALL_NEXT_EXIT: String = "call_next"
 ## 대사창에 이름 · 얼굴창과 함께 먼저 보여 주고, 선택지 창에는 질문을 다시 쓰지 않는다.
 const NARRATION_SPEAKERS: Array[String] = ["", "SYSTEM", "알림"]
 
-const FOLLOW_ZOOM: float = 1.6
 ## 카메라가 플레이어를 따라가는 빠르기(클수록 바짝 붙는다). 예전 물리 틱 lerp(틱마다 8 × delta)와 비슷하게 맞췄다.
 const CAMERA_FOLLOW_SPEED: float = 8.0
 
@@ -99,6 +124,22 @@ var _field_exit: String = ""
 ## 대본이 필드 구간을 끝내 달라고 했다(컴퓨터의 "다음 환자 호출").
 var _field_exit_requested: bool = false
 var _awaiting_advance: bool = false
+## 걸어서 방을 드나드는 중인지(roam). 대본이 roam_end() 를 부르면 꺼진다.
+var _roaming: bool = false
+## 방금 조사한 문을 넘어가지 않는다(대본의 block_door()).
+var _door_blocked: bool = false
+## 지금 방 이름 · 색조. 문을 넘어가도 시간대가 이어진다.
+var _room_id: String = ""
+var _tint_id: String = ""
+## 들고 있는 약 · 보관실 테이블에 놓은 약(4화).
+var _looking: String = ""
+var _held: Array[String] = []
+var _placed: Array[String] = []
+var _discarded: Array[String] = []
+var _inventory: Control = null
+var _inventory_shown: bool = false
+## 마지막으로 연 창의 결과(panel).
+var _panel_result: Dictionary = {}
 ## 대본에 넘겨주는 상태. 대본에서 `stage.` 으로 이 노드를 부른다.
 var _states: Array = []
 
@@ -209,13 +250,17 @@ func _on_dialogue_mutated(mutation: Dictionary) -> void:
 #   room(방)                            필드 씬 교체. 방 이름은 ROOMS
 #   player_at(위치) / player_hide()     플레이어 세우기(없으면 만든다) / 숨기기
 #   player_sit(켬)                      플레이어 앉기 / 일어서기(앉은 자세 시트가 있을 때만)
-#   tint(시간대, 초)                    방 전체 색조. 시간대는 TINTS
-#   npc(id, 보임)                       방 안 NPC 표시/숨김
+#   tint(시간대, 초)                    방 전체 색조. 시간대는 TINTS. 초를 -1 로 주면 다음 방부터 바뀐다
+#   player_walk(위치) / player_face(방향)  플레이어를 그 자리까지 걷게 한다 / 보는 방향을 정한다
+#   npc(id, 보임)                       방 안 인물 표시/숨김(Npcs · Crowd)
+#   npc_at(id, 위치, 방향)              방 안 인물을 그 자리에 세우고 보인다
+#   crowd(켬)                           배경 인물(Crowd) 모두 표시/숨김
 #   npc_look(id, 모습)                  방 안 NPC 겉모습 바꾸기. 모습은 LOOKS
 #   enable(조사지점 id, 켬)             조사 지점 켜고 끄기
+#   place(조사지점 id, 위치)            조사 지점을 옮기고 켠다(말을 걸 인물 앞 등)
 #   cam_set(위치, 줌)                   카메라 즉시 이동
 #   cam_move(위치, 초, 줌=유지)         카메라 이동 연출
-#   cam_follow(켬, 줌)                  카메라가 플레이어를 따라감
+#   cam_follow(켬, 줌=방의 확대)        카메라가 플레이어를 따라감. 방의 확대는 FieldRoom.follow_zoom
 #   fade_in(초) / fade_out(초)          암전 풀기 / 암전
 #   sfx(id)                             효과음
 #   amb_start(id, dB) / amb_stop(id)    반복 환경음
@@ -227,8 +272,21 @@ func _on_dialogue_mutated(mutation: Dictionary) -> void:
 #                                       나가는 지점이 "call_next"면 컴퓨터의 "다음 환자 호출"로 끝난다
 #   call_next()                         다음 환자를 부르고 필드 구간을 끝낸다(컴퓨터 메뉴에서)
 #                                       메뉴 항목은 [if stage.can_call_next() /] 로 그때만 보인다
+#   roam(안내 키, 도착할 방="")          걸어서 방을 드나드는 구간. 문은 DOORS. 조사하면 inspect_<id> 구간 실행.
+#                                       방에 들어설 때마다 enter_<방> 구간을 실행한다. 도착할 방을 주면 거기 들어서며 끝나고,
+#                                       비우면 대본이 roam_end() 를 부를 때 끝난다
+#   enter(방, 문 id)                    그 방의 문 앞에 세운다(색조는 이어지고 enter_<방> 구간을 실행)
+#   block_door()                        방금 조사한 문을 넘어가지 않는다(문의 inspect_<id> 구간에서)
+#   hint(안내 키)                       필드 안내 문구 바꾸기
+#   panel(창)                           조작하는 창(PANELS). 결과는 [if stage.solved() /]
+#   inventory(켬)                       소지품 줄 보이기/숨기기
+#   look_at_medicine(약)                살펴볼 약을 정한다. 대사에는 {{stage.med_name()}} · med_effect() · med_year() 로 쓴다
+#   take() / put_back()                 살펴보는 약을 집는다 / 진열랙에 도로 둔다. 조건: is_holding_it() · can_take() · held_count()
+#   place_held() / take_back_all()      든 약을 모두 테이블에 놓는다 / 테이블의 약을 진열랙으로 되돌린다
+#   discard_rest()                      테이블에 놓지 않은 약을 진열랙에서 치운다(폐기물 수거)
 #   chatter(켬)                         필드 인물 혼잣말 말풍선. 인물별 대사는 chatter_<노드 이름 소문자>
 #   view_open(연출, 초) / view_close(초)  전면 연출 씬. 연출 이름은 VIEWS
+#   view_wait()                         열어 둔 전면 연출이 다 끝날 때까지(played) 기다린다
 #   save(체크포인트)                    진행 저장
 #
 # 대기는 Dialogue Manager 내장 `$> wait(초)`, 플래그는 `$> StoryState.set_flag(이름, 값)`.
@@ -258,6 +316,7 @@ func room(room_id: String) -> void:
 		push_error("필드 씬을 찾을 수 없다: %s" % room_id)
 		return
 	_clear_room()
+	_room_id = room_id
 	var packed: PackedScene = load(path)
 	_room = packed.instantiate()
 	_world.add_child(_room)
@@ -269,6 +328,7 @@ func room(room_id: String) -> void:
 	_camera.limit_top = int(_room.camera_bounds.position.y)
 	_camera.limit_right = int(_room.camera_bounds.end.x)
 	_camera.limit_bottom = int(_room.camera_bounds.end.y)
+	_refresh_rack()
 	await _sleep(0.0)
 
 
@@ -291,8 +351,21 @@ func player_sit(on: bool) -> void:
 		_player.set_sitting(on)
 
 
+## 연출: 플레이어를 그 자리까지 걷게 한다. 도착할 때까지 대본이 기다린다.
+func player_walk(to: Vector2) -> void:
+	if _player != null:
+		_player.set_sitting(false)
+		await _player.walk_to(to)
+
+
+func player_face(direction: String) -> void:
+	if _player != null:
+		_player.face(direction)
+
+
 func tint(preset: String, time: float) -> void:
-	if _room == null:
+	_tint_id = preset
+	if _room == null or time < 0.0:
 		return
 	if not TINTS.has(preset):
 		push_error("알 수 없는 색조: %s" % preset)
@@ -315,15 +388,36 @@ func tint(preset: String, time: float) -> void:
 func npc(id: String, shown: bool) -> void:
 	if _room == null:
 		return
-	var holder: Node = _room.get_node_or_null("Npcs")
-	if holder == null:
-		return
-	var target: Node = holder.get_node_or_null(NodePath(id))
+	var target: Node2D = _figure(id)
 	if target == null:
 		push_warning("NPC 를 찾을 수 없다: %s" % id)
 		return
-	if target is CanvasItem:
-		(target as CanvasItem).visible = shown
+	target.visible = shown
+
+
+func npc_at(id: String, at: Vector2, facing: String = "down") -> void:
+	var target: Node2D = _figure(id) if _room != null else null
+	if target == null:
+		push_warning("NPC 를 찾을 수 없다: %s" % id)
+		return
+	target.position = at
+	target.visible = true
+	if target is PlantFigure:
+		(target as PlantFigure).facing = facing
+
+
+func crowd(on: bool) -> void:
+	var holder: Node = _room.get_node_or_null("Crowd") if _room != null else null
+	if holder is CanvasItem:
+		(holder as CanvasItem).visible = on
+
+
+func _figure(id: String) -> Node2D:
+	for holder: String in FieldRoom.FIGURE_HOLDERS:
+		var found := _room.get_node_or_null(NodePath("%s/%s" % [holder, id])) as Node2D
+		if found != null:
+			return found
+	return null
 
 
 func npc_look(id: String, look: String) -> void:
@@ -336,7 +430,15 @@ func npc_look(id: String, look: String) -> void:
 	if not (target is PlantFigure):
 		push_warning("모습을 바꿀 NPC 를 찾을 수 없다: %s" % id)
 		return
-	(target as PlantFigure).sprite_sheet = load(String(LOOKS[look]))
+	var figure := target as PlantFigure
+	var path: String = String(LOOKS[look])
+	figure.sprite_sheet = load(path)
+	figure.sit_sheet = load(sit_sheet_path(path)) if ResourceLoader.exists(sit_sheet_path(path)) else null
+
+
+## 앉은 자세 시트의 경로. npc_fern.png → npc_fern_sit.png · angelica_tmp.png → angelica_sit.png
+static func sit_sheet_path(sheet_path: String) -> String:
+	return sheet_path.get_basename().trim_suffix("_tmp") + "_sit.png"
 
 
 func enable(id: String, on: bool) -> void:
@@ -347,6 +449,15 @@ func enable(id: String, on: bool) -> void:
 		push_warning("조사 지점을 찾을 수 없다: %s" % id)
 		return
 	target.enabled = on
+
+
+func place(id: String, at: Vector2) -> void:
+	var target: Interactable = _room.find_interactable(id) if _room != null else null
+	if target == null:
+		push_warning("조사 지점을 찾을 수 없다: %s" % id)
+		return
+	target.position = at
+	target.enabled = true
 
 
 func cam_set(at: Vector2, zoom: float) -> void:
@@ -368,10 +479,12 @@ func cam_move(to: Vector2, time: float, zoom: float = 0.0) -> void:
 	await tween.finished
 
 
-func cam_follow(on: bool, zoom: float = FOLLOW_ZOOM) -> void:
+## zoom 이 0 이하면 방에 정해 둔 확대(FieldRoom.follow_zoom)를 쓴다.
+func cam_follow(on: bool, zoom: float = 0.0) -> void:
 	_camera_follow = on
 	if _camera_follow and is_instance_valid(_player):
-		_camera.zoom = Vector2(zoom, zoom)
+		var applied: float = zoom if zoom > 0.0 else _room.follow_zoom
+		_camera.zoom = Vector2(applied, applied)
 
 
 func fade_in(time: float) -> void:
@@ -422,15 +535,7 @@ func field(hint_key: String, exit_id: String) -> void:
 		return
 	if _player == null:
 		_spawn_player(_room.spawn_point)
-	_dialogue.close()
-	_player.visible = true
-	_player.set_sitting(false)
-	_camera_follow = true
-	_camera.zoom = Vector2(FOLLOW_ZOOM, FOLLOW_ZOOM)
-	if not hint_key.is_empty():
-		_hint.text = "%s\n%s" % [tr(hint_key), tr("FIELD_MOVE_HINT")]
-		_hint.show()
-
+	_begin_field(hint_key)
 	_field_exit = exit_id
 	_field_exit_requested = false
 	while true:
@@ -442,12 +547,205 @@ func field(hint_key: String, exit_id: String) -> void:
 			break
 	_field_exit = ""
 	_field_exit_requested = false
+	_end_field()
 
+
+func _begin_field(hint_key: String) -> void:
+	_dialogue.close()
+	_player.visible = true
+	_player.set_sitting(false)
+	_camera_follow = true
+	_camera.zoom = Vector2(_room.follow_zoom, _room.follow_zoom)
+	hint(hint_key)
+
+
+func _end_field() -> void:
 	_hint.hide()
 	_prompt.hide()
 	_dialogue.close()
 	if _player != null:
 		_player.controllable = false
+
+
+## 필드 안내 문구. 비우면 숨긴다.
+func hint(hint_key: String) -> void:
+	_hint.visible = not hint_key.is_empty()
+	if _hint.visible:
+		_hint.text = "%s\n%s" % [tr(hint_key), tr("FIELD_MOVE_HINT")]
+
+
+## 문(DOORS)으로 방을 드나들며 돌아다니는 구간. 문을 조사하면 그 문의 inspect_<id> 구간을 먼저 실행하고,
+## 대본이 block_door() 로 막지 않으면 건너편 방으로 넘어간다.
+func roam(hint_key: String, until_room: String = "") -> void:
+	if _room == null:
+		push_error("roam 명령인데 방이 없다.")
+		return
+	if _player == null:
+		_spawn_player(_room.spawn_point)
+	_begin_field(hint_key)
+	_roaming = true
+	while _roaming:
+		_enable_field(true)
+		var target: Interactable = await _room.interaction_requested
+		_enable_field(false)
+		_door_blocked = false
+		var target_id: String = target.id
+		await _inspect(target)
+		if _roaming and DOORS.has(target_id) and not _door_blocked:
+			await _go_through(target_id)
+			if _room_id == until_room:
+				break
+	_roaming = false
+	_end_field()
+
+
+func roam_end() -> void:
+	_roaming = false
+
+
+func block_door() -> void:
+	_door_blocked = true
+
+
+## 문을 지나 건너편 방에 선다. 시간대 색조는 그대로 이어진다.
+func _go_through(door_id: String) -> void:
+	var link: Array = DOORS[door_id]
+	var facing: String = _player.facing() if _player != null else "down"
+	_prompt.hide()
+	await _fade_to(1.0, DOOR_FADE)
+	AudioManager.play_sfx(&"door_open")
+	await enter(String(link[0]), String(link[1]))
+	_player.face("up" if facing == "up" else "down")
+	await _sleep(0.15)
+	await _fade_to(0.0, DOOR_FADE)
+
+
+## 그 방의 문 앞에 플레이어를 세운다. 색조는 이어지고, 대본의 enter_<방> 구간(인물 · 문 정리)을 실행한다.
+func enter(room_id: String, door_id: String) -> void:
+	await room(room_id)
+	if not _tint_id.is_empty():
+		tint(_tint_id, 0.0)
+	player_at(_room.arrival(door_id))
+	var cue: String = ENTER_CUE_PREFIX + _room_id
+	if dialogue.cues.has(cue):
+		await _play(cue)
+	_camera_follow = true
+	_camera.zoom = Vector2(_room.follow_zoom, _room.follow_zoom)
+	_camera.global_position = _player.global_position
+
+
+## 조작하는 창(비밀번호 · 조합)을 띄우고 닫힐 때까지 기다린다.
+func panel(panel_id: String) -> void:
+	_panel_result = {}
+	var path: String = String(PANELS.get(panel_id, ""))
+	if not ResourceLoader.exists(path):
+		push_error("창을 찾을 수 없다: %s" % panel_id)
+		return
+	_dialogue.close()
+	_prompt.hide()
+	var shown: bool = _hint.visible
+	_hint.hide()
+	_minigame = (load(path) as PackedScene).instantiate()
+	if panel_id == "mixing":
+		_minigame.set("bottles", _placed.duplicate())
+	_minigame_layer.add_child(_minigame)
+	_panel_result = await _minigame.finished
+	_minigame.queue_free()
+	_minigame = null
+	_hint.visible = shown
+
+
+## 마지막 창에서 맞혔는지(비밀번호가 맞음 · 치료제 조합에 성공).
+func solved() -> bool:
+	return bool(_panel_result.get("solved", false)) or bool(_panel_result.get("mixed", false))
+
+
+# ── 소지품 (약물 보관실) ──
+
+func inventory(on: bool) -> void:
+	_inventory_shown = on
+	_refresh_rack()
+
+
+## 진열랙에서 살펴볼 약을 정한다. 아래 is_holding_it · med_name · take 등이 이 약을 가리킨다.
+func look_at_medicine(id: String) -> void:
+	_looking = id
+
+
+func is_holding_it() -> bool:
+	return _held.has(_looking)
+
+
+func med_name() -> String:
+	return tr(Medicine.name_key(_looking))
+
+
+func med_effect() -> String:
+	return tr(Medicine.effect_key(_looking))
+
+
+func med_year() -> String:
+	return Medicine.shapes(_looking)
+
+
+func held_count() -> int:
+	return _held.size()
+
+
+func can_take() -> bool:
+	return _held.size() < Medicine.KEEP_COUNT
+
+
+func take() -> void:
+	if can_take() and not _held.has(_looking) and not _placed.has(_looking):
+		_held.append(_looking)
+		AudioManager.play_sfx(&"bottle")
+	_refresh_rack()
+
+
+func put_back() -> void:
+	_held.erase(_looking)
+	AudioManager.play_sfx(&"bottle")
+	_refresh_rack()
+
+
+func place_held() -> void:
+	_placed.append_array(_held)
+	_held.clear()
+	AudioManager.play_sfx(&"bottle")
+	_refresh_rack()
+
+
+func take_back_all() -> void:
+	_placed.clear()
+	_held.clear()
+	_refresh_rack()
+
+
+func discard_rest() -> void:
+	_discarded.assign(Medicine.ids().filter(func(id: String) -> bool: return not _placed.has(id)))
+	_refresh_rack()
+
+
+## 테이블에 남긴 약이 규칙에 맞는지(오래된 약이 섞이지 않았는지).
+func right_keep() -> bool:
+	return Medicine.is_right_keep(_placed)
+
+
+## 진열랙 · 테이블의 병과 소지품 줄을 지금 상태에 맞춘다.
+func _refresh_rack() -> void:
+	var rack: Node = _room.get_node_or_null("Rack") if _room != null else null
+	if rack is MedicineRack:
+		(rack as MedicineRack).refresh(_held + _discarded, _placed)
+	if _inventory_shown and _inventory == null and is_inside_tree():
+		_inventory = (load(INVENTORY_BAR) as PackedScene).instantiate()
+		$Ui.add_child(_inventory)
+		$Ui.move_child(_inventory, 0)
+	if _inventory != null:
+		if _inventory_shown:
+			_inventory.call("show_items", _held)
+		else:
+			_inventory.call("clear")
 
 
 ## 지금이 다음 환자를 부를 수 있는 필드 구간인지. 대본의 컴퓨터 메뉴가 "다음 환자 호출"을 보일지 정한다.
@@ -503,6 +801,12 @@ func view_open(view_id: String, time: float = 0.8) -> void:
 		var tween := create_tween()
 		tween.tween_property(_view, "modulate:a", 1.0, time)
 		await tween.finished
+
+
+## 열어 둔 전면 연출이 다 끝날 때까지(played) 기다린다. 닫지는 않는다.
+func view_wait() -> void:
+	if _view != null and _view.has_signal("played"):
+		await Signal(_view, "played")
 
 
 func view_close(time: float = 0.4) -> void:

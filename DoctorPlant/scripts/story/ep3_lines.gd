@@ -19,12 +19,17 @@ const STRINGS: Dictionary = {
 
 		# ── 대기실 ─────────────────────────────────────────────────
 		"EP3_HINT_LOBBY": "대기실을 둘러보자. 진료실 문으로 다가가면 진료를 시작할지 다시 묻는다.",
+
+		# ── 퇴근길 ─────────────────────────────────────────────────
+		"EP3_HINT_TOWN": "퇴근길이다. 큰길 건너 카페 옆, 목조 집이 우리 집이다.",
 	},
 	"en": {
 		"EP3_EPISODE_LABEL": "EP. 3",
 		"EP3_END": "End of Episode 3",
 
 		"EP3_HINT_LOBBY": "Look around the lobby. Step up to the clinic door when you're ready to open the clinic.",
+
+		"EP3_HINT_TOWN": "On the way home. Our place is the timber house across the main road, next to the cafe.",
 	},
 }
 
@@ -90,5 +95,27 @@ const DIALOGUE: Dictionary = {
 		"EP3_SYS_FRAME_B": "Frame B. The plant anatomy chart. An illness where leaves burn away... is nowhere on it.",
 		"EP3_SYS_SCHEDULER": "Today's schedule. Only two appointments. 2 PM: 'Sunbathing'.",
 		"EP3_SYS_CALL_NEXT": "You call in the next patient.",
+
+		# ── 퇴근길 (마을 · 집) ─────────────────────────────────────
+		"EP3_SYS_CLOSED_DOOR": "[In development]",
+		"EP3_SYS_BED": "Call it a day?",
+		"EP3_OPT_SLEEP": "Lie down",
+		"EP3_OPT_STAY": "Stay up a little longer",
+		"EP3_SYS_HOME_DESK": "This morning's half-finished tea has gone cold.",
+		"EP3_SYS_HOME_WINDOW": "Once the sun goes down, this neighborhood falls quiet in no time.",
+		"EP3_SYS_LAB_DOOR": "The door down to the basement lab. Enough for today. Time to rest.",
+
+		# ── 말풍선 혼잣말 (마을) ─────────────────────────────────────
+		"EP3_CHAT_HOSPITAL_BENCH_01": "The fresh air clears my head.",
+		"EP3_CHAT_HOSPITAL_BENCH_02": "I'll still drop by again tomorrow.",
+		"EP3_CHAT_SHOP_01": "That's dinner sorted...",
+		"EP3_CHAT_SHOP_02": "I feel like I forgot something.",
+		"EP3_CHAT_CAFE_01": "This much for one dessert...?",
+		"EP3_CHAT_CAFE_02": "...Still, I'm curious.",
+		"EP3_CHAT_BRIDGE_01": "Listen to the water, and there goes the day.",
+		"EP3_CHAT_FOUNTAIN_01": "It feels nice when the spray hits my leaves.",
+		"EP3_CHAT_FOUNTAIN_02": "Just a little longer.",
+		"EP3_CHAT_PLAYGROUND_01": "Was the slide always this small?",
+		"EP3_CHAT_PLAYGROUND_02": "It looked so tall when I was little.",
 	},
 }

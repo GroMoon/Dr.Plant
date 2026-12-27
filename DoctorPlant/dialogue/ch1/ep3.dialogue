@@ -123,6 +123,21 @@ $> stage.bgm_stop(2.2)
 $> stage.fade_out(2.2)
 $> stage.sfx("door_open")
 $> wait(1.4)
+
+# ══════════════════════════════════════════════════════════════════════
+# 장면 4 : 퇴근길 (12-28 사용자 요청 — 원문에 없던 구간)
+# 마을을 돌아다니다가 의사의 집(임시로 목조 집) 침대에 누우면 3화가 끝난다.
+# 병원 ↔ 마을 ↔ 집을 오갈 수 있고, 다른 건물은 [개발 중] 이다.
+# ══════════════════════════════════════════════════════════════════════
+$> stage.enter("town", "hospital_door")
+$> stage.tint("evening", 0.0)
+$> stage.bgm("ch1", 3.0)
+$> stage.fade_in(1.6)
+$> stage.save("ep3_s4_way_home")
+$> stage.roam("EP3_HINT_TOWN")
+$> stage.bgm_stop(2.0)
+$> stage.fade_out(2.2)
+$> wait(0.8)
 $> stage.card("", "EP3_END", "", 2.4)
 => END
 
@@ -138,6 +153,17 @@ SYSTEM: 진료를 개시할까? [ID:EP3_SYS_START_Q]
 	$> stage.enable("clinic_door", true)
 	$> stage.field("EP3_HINT_LOBBY", "clinic_door")
 	=> ask_start
+=> END
+
+# 방에 들어설 때마다(stage.roam · stage.enter) 실행된다. 퇴근 뒤라 병원에는 아무도 없다.
+~ enter_lobby
+$> stage.crowd(false)
+$> stage.npc("Gria", false)
+$> stage.npc("Angelica", false)
+=> END
+
+~ enter_town
+$> stage.chatter(true)
 => END
 
 # 걸어 나가는 발소리 뒤에, 문이 열리고 닫히는 소리.
@@ -190,3 +216,71 @@ SYSTEM: 액자 B. 식물 해부도. 잎이 타들어 가는 병은… 이 그림
 SYSTEM: 오늘 스케줄. 예약은 두 건뿐이다. 오후 2시, '해바라기'. [ID:EP3_SYS_SCHEDULER]
 => END
 
+# ══════════════════════════════════════════════════════════════════════
+# 조사 대사 (퇴근길 — 마을 · 집). ※ 기획 문서에 없는 대사라 Claude가 썼다.
+# ══════════════════════════════════════════════════════════════════════
+
+# 아직 들어갈 수 없는 건물은 모두 이 지점 이름을 함께 쓴다(room_town.tscn). 건물 이름은 화면 아래 안내에 뜬다.
+~ inspect_closed_door
+SYSTEM: [개발 중] [ID:EP3_SYS_CLOSED_DOOR]
+=> END
+
+~ inspect_bed
+SYSTEM: 오늘은 이만 쉴까? [ID:EP3_SYS_BED]
+- 눕는다 [ID:EP3_OPT_SLEEP]
+	$> stage.roam_end()
+- 조금 더 있는다 [ID:EP3_OPT_STAY]
+=> END
+
+~ inspect_home_desk
+SYSTEM: 아침에 마시다 만 차가 그대로 식어 있다. [ID:EP3_SYS_HOME_DESK]
+=> END
+
+~ inspect_home_window
+SYSTEM: 해가 지면 이 동네는 금세 조용해진다. [ID:EP3_SYS_HOME_WINDOW]
+=> END
+
+~ inspect_lab_door
+$> stage.block_door()
+SYSTEM: 지하 연구실로 내려가는 문. 오늘은 그만 쉬자. [ID:EP3_SYS_LAB_DOOR]
+=> END
+
+# ══════════════════════════════════════════════════════════════════════
+# 말풍선 혼잣말 (장면 4 저녁의 마을). 쓰는 법은 ep1.dialogue "말풍선 혼잣말" 절과 같다.
+# ※ 기획 문서에 없던 대사라 Claude가 썼다.
+# ══════════════════════════════════════════════════════════════════════
+
+# 병원 앞 벤치(환자1)
+~ chatter_hospitalbench
+바깥바람 쐬니까 머리가 맑네. [ID:EP3_CHAT_HOSPITAL_BENCH_01]
+그래도 내일 또 들러야지. [ID:EP3_CHAT_HOSPITAL_BENCH_02]
+=> END
+
+# 상점 앞
+~ chatter_shopfront
+저녁거리는 다 샀고… [ID:EP3_CHAT_SHOP_01]
+뭔가 하나 빠뜨린 것 같은데. [ID:EP3_CHAT_SHOP_02]
+=> END
+
+# 이슬 카페 앞
+~ chatter_cafefront
+디저트 하나에 이 값이라고…? [ID:EP3_CHAT_CAFE_01]
+…그래도 궁금하긴 하네. [ID:EP3_CHAT_CAFE_02]
+=> END
+
+# 다리
+~ chatter_bridge
+물소리 듣고 있으면 하루가 다 가네. [ID:EP3_CHAT_BRIDGE_01]
+=> END
+
+# 분수
+~ chatter_fountain
+여기 물방울이 잎에 닿으면 기분 좋아. [ID:EP3_CHAT_FOUNTAIN_01]
+조금만 더 있다 가야지. [ID:EP3_CHAT_FOUNTAIN_02]
+=> END
+
+# 놀이터
+~ chatter_playground
+미끄럼틀이 이렇게 작았나. [ID:EP3_CHAT_PLAYGROUND_01]
+어릴 땐 엄청 높아 보였는데. [ID:EP3_CHAT_PLAYGROUND_02]
+=> END

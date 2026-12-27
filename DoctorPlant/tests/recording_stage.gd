@@ -35,6 +35,14 @@ func player_sit(on: bool) -> void:
 	calls.append(["player_sit", on])
 
 
+func player_walk(to: Vector2) -> void:
+	calls.append(["player_walk", to])
+
+
+func player_face(direction: String) -> void:
+	calls.append(["player_face", direction])
+
+
 func tint(preset: String, time: float) -> void:
 	assert(TINTS.has(preset), "알 수 없는 색조: %s" % preset)
 	calls.append(["tint", preset, time])
@@ -42,6 +50,14 @@ func tint(preset: String, time: float) -> void:
 
 func npc(id: String, shown: bool) -> void:
 	calls.append(["npc", id, shown])
+
+
+func npc_at(id: String, at: Vector2, facing: String = "down") -> void:
+	calls.append(["npc_at", id, at, facing])
+
+
+func crowd(on: bool) -> void:
+	calls.append(["crowd", on])
 
 
 func npc_look(id: String, look: String) -> void:
@@ -53,6 +69,10 @@ func enable(id: String, on: bool) -> void:
 	calls.append(["enable", id, on])
 
 
+func place(id: String, at: Vector2) -> void:
+	calls.append(["place", id, at])
+
+
 func cam_set(at: Vector2, zoom: float) -> void:
 	calls.append(["cam_set", at, zoom])
 
@@ -61,7 +81,7 @@ func cam_move(to: Vector2, time: float, zoom: float = 0.0) -> void:
 	calls.append(["cam_move", to, time, zoom])
 
 
-func cam_follow(on: bool, zoom: float = FOLLOW_ZOOM) -> void:
+func cam_follow(on: bool, zoom: float = 0.0) -> void:
 	calls.append(["cam_follow", on, zoom])
 
 
@@ -103,6 +123,42 @@ func field(hint_key: String, exit_id: String) -> void:
 	calls.append(["field", hint_key, exit_id])
 
 
+func roam(hint_key: String, until_room: String = "") -> void:
+	assert(until_room.is_empty() or ROOMS.has(until_room), "알 수 없는 방: %s" % until_room)
+	calls.append(["roam", hint_key, until_room])
+
+
+func enter(room_id: String, door_id: String) -> void:
+	assert(ROOMS.has(room_id), "알 수 없는 방: %s" % room_id)
+	calls.append(["enter", room_id, door_id])
+
+
+func roam_end() -> void:
+	calls.append(["roam_end"])
+
+
+func block_door() -> void:
+	calls.append(["block_door"])
+
+
+func hint(hint_key: String) -> void:
+	calls.append(["hint", hint_key])
+
+
+## 창은 띄우지 않고, 테스트가 정해 둔 결과(panel_answers)를 차례로 돌려준다. 없으면 맞힌 것으로 본다.
+var panel_answers: Array = []
+
+
+func panel(panel_id: String) -> void:
+	assert(PANELS.has(panel_id), "알 수 없는 창: %s" % panel_id)
+	calls.append(["panel", panel_id])
+	_panel_result = {"solved": panel_answers.pop_front() if not panel_answers.is_empty() else true}
+
+
+func inventory(on: bool) -> void:
+	calls.append(["inventory", on])
+
+
 func chatter(on: bool) -> void:
 	calls.append(["chatter", on])
 
@@ -110,6 +166,10 @@ func chatter(on: bool) -> void:
 func view_open(view_id: String, time: float = 0.8) -> void:
 	assert(VIEWS.has(view_id), "알 수 없는 연출: %s" % view_id)
 	calls.append(["view_open", view_id, time])
+
+
+func view_wait() -> void:
+	calls.append(["view_wait"])
 
 
 func view_close(time: float = 0.4) -> void:
