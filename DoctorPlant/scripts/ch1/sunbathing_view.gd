@@ -1,9 +1,9 @@
 extends Control
-## '해바라기' 창밖 연출. 배경 이미지(sunflower_time.png)를 화면에 꽉 채워 그린다.
+## '해바라기' 창밖 연출. 배경 이미지(bg_sunflower_time.png)를 화면에 꽉 채워 그린다.
 ##
 ## 따스한 햇빛 / 태양을 향해 멈춰 선 식물들 / 숨죽인 도시.
 
-const BACKGROUND: Texture2D = preload("res://assets/backgrounds/sunflower_time.png")
+const BACKGROUND: Texture2D = preload("res://assets/backgrounds/bg_sunflower_time.png")
 ## 이미지 안 태양의 위치 (이미지 크기에 대한 비율).
 const SUN_UV: Vector2 = Vector2(0.565, 0.13)
 const SUN_GLOW: Color = Color(1.0, 0.957, 0.792, 0.18)

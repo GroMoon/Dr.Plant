@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/confirm_popup.gd" id="1_confirm"]
-[ext_resource type="Theme" path="res://ui/theme/menu_theme.tres" id="menu_theme"]
+[ext_resource type="Theme" path="res://assets/theme/menu_theme.tres" id="menu_theme"]
 
 [node name="ConfirmPopup" type="Control"]
 theme = ExtResource("menu_theme")

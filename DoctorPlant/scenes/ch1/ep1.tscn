@@ -43,7 +43,7 @@ visible = false
 visible = false
 
 [node name="InteractPrompt" type="Label" parent="Ui"]
-theme_type_variation = &"UiLabel"
+theme_type_variation = &"FieldLabel"
 visible = false
 anchor_left = 0.5
 anchor_top = 1.0
@@ -56,13 +56,13 @@ offset_bottom = -80.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.949, 0.784, 0.95)
+theme_override_colors/font_color = Color(1, 0.949, 0.784, 1)
 theme_override_font_sizes/font_size = 24
 text = "FIELD_INTERACT_HINT"
 horizontal_alignment = 1
 
 [node name="FieldHint" type="Label" parent="Ui"]
-theme_type_variation = &"UiLabel"
+theme_type_variation = &"FieldLabel"
 visible = false
 anchor_right = 1.0
 offset_left = 64.0
@@ -71,7 +71,7 @@ offset_right = -64.0
 offset_bottom = 136.0
 grow_horizontal = 2
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.859, 0.902, 0.831, 0.85)
+theme_override_colors/font_color = Color(0.945, 0.969, 0.929, 1)
 theme_override_font_sizes/font_size = 20
 text = "FIELD_MOVE_HINT"
 

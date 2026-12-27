@@ -15,6 +15,8 @@ const FIGURE_HOLDERS: Array[String] = ["Npcs", "Crowd"]
 @export var camera_bounds: Rect2 = Rect2(0.0, 0.0, 960.0, 640.0)
 ## 플레이어 등장 위치.
 @export var spawn_point: Vector2 = Vector2(480.0, 420.0)
+## 카메라가 플레이어를 따라다닐 때의 확대. 넓은 바깥 맵은 실내보다 작게 둔다.
+@export var follow_zoom: float = 1.6
 
 var _player: Node2D = null
 var _nearby: Array[Interactable] = []
@@ -35,7 +37,7 @@ func _ready() -> void:
 
 ## 방 씬만 따로 실행했을 때(에디터 F6) 의사와 카메라를 붙여 바로 걸어 다닐 수 있게 한다.
 ## 게임에서는 EpisodePlayer 가 방을 자기 밑에 붙이므로 이 경로를 타지 않는다.
-## 카메라 확대 · 추적 빠르기는 EpisodePlayer.FOLLOW_ZOOM · CAMERA_FOLLOW_SPEED 와 같게 맞췄다.
+## 카메라 추적 빠르기는 EpisodePlayer.CAMERA_FOLLOW_SPEED 와 같게 맞췄다.
 func _start_solo() -> void:
 	var player: Node2D = (load("res://scenes/field/field_player.tscn") as PackedScene).instantiate()
 	add_child(player)
@@ -43,7 +45,7 @@ func _start_solo() -> void:
 	player.set("controllable", true)
 	set_input_enabled(true)
 	_solo_camera = Camera2D.new()
-	_solo_camera.zoom = Vector2(1.6, 1.6)
+	_solo_camera.zoom = Vector2(follow_zoom, follow_zoom)
 	_solo_camera.limit_left = int(camera_bounds.position.x)
 	_solo_camera.limit_top = int(camera_bounds.position.y)
 	_solo_camera.limit_right = int(camera_bounds.end.x)
@@ -82,10 +84,21 @@ func find_interactable(id: String) -> Interactable:
 	return null
 
 
+## 문으로 들어왔을 때 서는 자리. Arrivals 아래의 Marker2D 이름은 이 방에서 그 문의 조사 지점 id 와 같다.
+## 자리가 없으면 등장 위치(spawn_point)를 돌려준다.
+func arrival(door_id: String) -> Vector2:
+	var marker := get_node_or_null(NodePath("Arrivals/%s" % door_id)) as Node2D
+	return marker.position if marker != null else spawn_point
+
+
 func set_player(player: Node2D) -> void:
 	_player = player
 	if _player != null:
 		_player.global_position = spawn_point
+
+
+func player() -> Node2D:
+	return _player
 
 
 func focus() -> Interactable:

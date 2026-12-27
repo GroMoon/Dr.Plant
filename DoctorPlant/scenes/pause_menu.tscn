@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_pause"]
 [ext_resource type="PackedScene" path="res://scenes/settings_menu.tscn" id="2_settings"]
 [ext_resource type="PackedScene" path="res://scenes/confirm_popup.tscn" id="3_confirm"]
-[ext_resource type="Theme" path="res://ui/theme/menu_theme.tres" id="menu_theme"]
+[ext_resource type="Theme" path="res://assets/theme/menu_theme.tres" id="menu_theme"]
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3

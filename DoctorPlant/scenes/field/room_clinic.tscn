@@ -1,25 +1,15 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/field/field_room.gd" id="1_room"]
 [ext_resource type="Script" path="res://scripts/field/interactable.gd" id="2_interactable"]
 [ext_resource type="Script" path="res://scripts/field/plant_figure.gd" id="3_figure"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/treatment-moring.png" id="4_bg"]
-[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_08_tmp.png" id="sheet_npc_extra_08_tmp"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_clinic.webp" id="4_bg"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_fern.png" id="sheet_npc_fern"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_fern_sit.png" id="sheet_npc_fern_sit"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/gria.png" id="sheet_gria"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1254x171"]
 size = Vector2(1254, 171)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1254x171_75"]
-size = Vector2(1254, 171.75)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_30x705_75"]
-size = Vector2(30, 705.75)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_95_25x210"]
-size = Vector2(95.25, 210)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_37_5x42_75"]
-size = Vector2(37.5, 42.75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_33x213"]
 size = Vector2(33, 213)
@@ -48,6 +38,24 @@ size = Vector2(52.5, 40.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_64_5x86_25"]
 size = Vector2(64.5, 86.25)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1254x168"]
+size = Vector2(1254, 168)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_33x705"]
+size = Vector2(33, 705)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_28x705"]
+size = Vector2(28, 705)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_105x216"]
+size = Vector2(105, 216)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_38x43"]
+size = Vector2(38, 43)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_104x96"]
+size = Vector2(104, 96)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_r50"]
 radius = 50.0
 
@@ -62,11 +70,20 @@ script = ExtResource("1_room")
 camera_bounds = Rect2(0, 0, 1254, 705)
 spawn_point = Vector2(535.5, 247.5)
 
+[node name="Outside" type="ColorRect" parent="."]
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 1454.0
+offset_bottom = 905.0
+mouse_filter = 2
+color = Color(0.1333, 0.1529, 0.1922, 1)
+
 [node name="Background" type="Sprite2D" parent="."]
 texture_filter = 4
+position = Vector2(-1.5, -12)
+scale = Vector2(0.63, 0.63)
 texture = ExtResource("4_bg")
 centered = false
-scale = Vector2(0.75, 0.75)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 
@@ -75,27 +92,27 @@ position = Vector2(627, 85.5)
 shape = SubResource("RectangleShape2D_1254x171")
 
 [node name="WallBottom" type="CollisionShape2D" parent="Walls"]
-position = Vector2(627, 619.88)
-shape = SubResource("RectangleShape2D_1254x171_75")
+position = Vector2(627, 621)
+shape = SubResource("RectangleShape2D_1254x168")
 
 [node name="WallLeft" type="CollisionShape2D" parent="Walls"]
-position = Vector2(15, 352.88)
-shape = SubResource("RectangleShape2D_30x705_75")
+position = Vector2(16.5, 352.5)
+shape = SubResource("RectangleShape2D_33x705")
 
 [node name="WallRight" type="CollisionShape2D" parent="Walls"]
-position = Vector2(1239, 352.88)
-shape = SubResource("RectangleShape2D_30x705_75")
+position = Vector2(1240, 352.5)
+shape = SubResource("RectangleShape2D_28x705")
 
 [node name="Bed" type="CollisionShape2D" parent="Walls"]
-position = Vector2(88.88, 276)
-shape = SubResource("RectangleShape2D_95_25x210")
+position = Vector2(109.5, 292)
+shape = SubResource("RectangleShape2D_105x216")
 
 [node name="BedStool" type="CollisionShape2D" parent="Walls"]
-position = Vector2(186.75, 319.88)
-shape = SubResource("RectangleShape2D_37_5x42_75")
+position = Vector2(204, 319.5)
+shape = SubResource("RectangleShape2D_38x43")
 
 [node name="CurtainStand" type="CollisionShape2D" parent="Walls"]
-position = Vector2(264, 277.5)
+position = Vector2(262, 277.5)
 shape = SubResource("RectangleShape2D_33x213")
 
 [node name="Desk" type="CollisionShape2D" parent="Walls"]
@@ -118,6 +135,10 @@ shape = SubResource("RectangleShape2D_39x39")
 position = Vector2(591, 385.5)
 shape = SubResource("RectangleShape2D_39x39")
 
+[node name="Door" type="CollisionShape2D" parent="Walls"]
+position = Vector2(570, 492)
+shape = SubResource("RectangleShape2D_104x96")
+
 [node name="Shelves" type="CollisionShape2D" parent="Walls"]
 position = Vector2(1113.75, 198)
 shape = SubResource("RectangleShape2D_232_5x54")
@@ -135,6 +156,7 @@ position = Vector2(1010.25, 361.88)
 shape = SubResource("RectangleShape2D_64_5x86_25")
 
 [node name="Tint" type="ColorRect" parent="."]
+z_index = 1
 offset_right = 1254.0
 offset_bottom = 705.0
 mouse_filter = 2
@@ -144,12 +166,24 @@ color = Color(1, 1, 1, 0)
 
 [node name="Patient" type="Node2D" parent="Npcs"]
 visible = false
-position = Vector2(492, 396)
+position = Vector2(591, 396)
 script = ExtResource("3_figure")
-sprite_sheet = ExtResource("sheet_npc_extra_08_tmp")
+sprite_sheet = ExtResource("sheet_npc_fern")
+sit_sheet = ExtResource("sheet_npc_fern_sit")
+seated = true
 petal_color = Color(0.784, 0.867, 0.973, 1)
 coat_color = Color(0.886, 0.878, 0.839, 1)
 figure_scale = 1.6
+
+[node name="Gria" type="Node2D" parent="Npcs"]
+visible = false
+position = Vector2(668, 418)
+script = ExtResource("3_figure")
+sprite_sheet = ExtResource("sheet_gria")
+petal_color = Color(0.969, 0.682, 0.616, 1)
+coat_color = Color(0.953, 0.804, 0.812, 1)
+figure_scale = 1.6
+facing = "left"
 
 [node name="Interactables" type="Node2D" parent="."]
 
@@ -204,3 +238,20 @@ enabled = false
 [node name="Shape" type="CollisionShape2D" parent="Interactables/SunButton"]
 position = Vector2(0, 93.75)
 shape = SubResource("CircleShape2D_r48")
+
+[node name="ClinicExit" type="Area2D" parent="Interactables"]
+visible = false
+position = Vector2(570, 470)
+script = ExtResource("2_interactable")
+id = "clinic_exit"
+label_key = "CLINIC_OBJ_EXIT"
+enabled = false
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/ClinicExit"]
+position = Vector2(0, -42)
+shape = SubResource("CircleShape2D_r36")
+
+[node name="Arrivals" type="Node2D" parent="."]
+
+[node name="clinic_exit" type="Marker2D" parent="Arrivals"]
+position = Vector2(570, 428)

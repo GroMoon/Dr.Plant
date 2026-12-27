@@ -17,7 +17,7 @@ config/icon="res://assets/icons/icon_doctor_plant.png"
 
 [audio]
 
-buses/default_bus_layout="res://audio/default_bus_layout.tres"
+buses/default_bus_layout="res://assets/audio/default_bus_layout.tres"
 
 [autoload]
 
@@ -42,7 +42,7 @@ enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://add
 
 [gui]
 
-theme/custom="res://ui/theme/main_theme.tres"
+theme/custom="res://assets/theme/main_theme.tres"
 
 [input]
 
@@ -91,7 +91,7 @@ move_down={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://dialogue/ch1/ep1.dialogue", "res://dialogue/ch1/ep2.dialogue", "res://dialogue/ch1/ep3.dialogue")
+locale/translations_pot_files=PackedStringArray("res://dialogue/ch1/ep1.dialogue", "res://dialogue/ch1/ep2.dialogue", "res://dialogue/ch1/ep3.dialogue", "res://dialogue/ch1/ep4.dialogue")
 locale/fallback="ko"
 
 [rendering]

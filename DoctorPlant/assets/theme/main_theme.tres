@@ -1,11 +1,11 @@
 [gd_resource type="Theme" format=3 uid="uid://dbnb5ydtohh6w"]
 
-[ext_resource type="FontVariation" path="res://ui/theme/fonts/font_body.tres" id="1_body"]
-[ext_resource type="FontVariation" path="res://ui/theme/fonts/font_body_bold.tres" id="2_body_bold"]
-[ext_resource type="FontVariation" path="res://ui/theme/fonts/font_ui.tres" id="3_ui"]
-[ext_resource type="FontVariation" path="res://ui/theme/fonts/font_ui_bold.tres" id="4_ui_bold"]
-[ext_resource type="FontVariation" path="res://ui/theme/fonts/font_title.tres" id="5_title"]
-[ext_resource type="FontVariation" path="res://ui/theme/fonts/font_hand.tres" id="6_hand"]
+[ext_resource type="FontVariation" path="res://assets/theme/fonts/font_body.tres" id="1_body"]
+[ext_resource type="FontVariation" path="res://assets/theme/fonts/font_body_bold.tres" id="2_body_bold"]
+[ext_resource type="FontVariation" path="res://assets/theme/fonts/font_ui.tres" id="3_ui"]
+[ext_resource type="FontVariation" path="res://assets/theme/fonts/font_ui_bold.tres" id="4_ui_bold"]
+[ext_resource type="FontVariation" path="res://assets/theme/fonts/font_title.tres" id="5_title"]
+[ext_resource type="FontVariation" path="res://assets/theme/fonts/font_hand.tres" id="6_hand"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_disabled"]
 content_margin_left = 22.0
@@ -124,5 +124,8 @@ SpeakerLabel/base_type = &"Label"
 SpeakerLabel/fonts/font = ExtResource("2_body_bold")
 TitleLabel/base_type = &"Label"
 TitleLabel/fonts/font = ExtResource("5_title")
+FieldLabel/base_type = &"UiLabel"
+FieldLabel/colors/font_outline_color = Color(0.067, 0.086, 0.071, 0.92)
+FieldLabel/constants/outline_size = 12
 UiLabel/base_type = &"Label"
 UiLabel/fonts/font = ExtResource("3_ui")

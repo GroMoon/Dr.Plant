@@ -1,20 +1,24 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://scripts/field/field_room.gd" id="1_room"]
 [ext_resource type="Script" path="res://scripts/field/interactable.gd" id="2_interactable"]
 [ext_resource type="Script" path="res://scripts/field/plant_figure.gd" id="3_figure"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/hospital-robby.png" id="4_bg"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_lobby.png" id="4_bg"]
 [ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_grass_ear.png" id="sheet_npc_grass_ear"]
-[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_02_tmp.png" id="sheet_npc_extra_02_tmp"]
-[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_03_tmp.png" id="sheet_npc_extra_03_tmp"]
-[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_grass_blade.png" id="sheet_npc_grass_blade"]
-[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_05_tmp.png" id="sheet_npc_extra_05_tmp"]
-[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_06_tmp.png" id="sheet_npc_extra_06_tmp"]
-[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_07_tmp.png" id="sheet_npc_extra_07_tmp"]
-[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_09_tmp.png" id="sheet_npc_extra_09_tmp"]
-[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_extra_10_tmp.png" id="sheet_npc_extra_10_tmp"]
-[ext_resource type="Texture2D" path="res://assets/characters/sprite/gria_tmp.png" id="sheet_gria_tmp"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_cotton.png" id="sheet_npc_cotton"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_maple.png" id="sheet_npc_maple"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_sunflower.png" id="sheet_npc_sunflower"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_dandelion.png" id="sheet_npc_dandelion"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_leek.png" id="sheet_npc_leek"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_bamboo.png" id="sheet_npc_bamboo"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_hydrangea.png" id="sheet_npc_hydrangea"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_pine.png" id="sheet_npc_pine"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/gria.png" id="sheet_gria"]
 [ext_resource type="Texture2D" path="res://assets/characters/sprite/angelica_tmp.png" id="sheet_angelica_tmp"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_ginkgo.png" id="sheet_npc_ginkgo"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_grass_ear_bench.png" id="bench_npc_grass_ear"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_sunflower_bench.png" id="bench_npc_sunflower"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_dandelion_bench.png" id="bench_npc_dandelion"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1253_25x229_5"]
 size = Vector2(1253.25, 229.5)
@@ -135,9 +139,11 @@ shape = SubResource("RectangleShape2D_166_5x84")
 [node name="Crowd" type="Node2D" parent="."]
 
 [node name="BenchA" type="Node2D" parent="Crowd"]
-position = Vector2(384.75, 390)
+position = Vector2(384.75, 401)
 script = ExtResource("3_figure")
 sprite_sheet = ExtResource("sheet_npc_grass_ear")
+sit_sheet = ExtResource("bench_npc_grass_ear")
+seated = true
 petal_color = Color(0.945, 0.694, 0.78, 1)
 coat_color = Color(0.827, 0.855, 0.867, 1)
 figure_scale = 1.6
@@ -145,7 +151,7 @@ figure_scale = 1.6
 [node name="Reception" type="Node2D" parent="Crowd"]
 position = Vector2(474, 300)
 script = ExtResource("3_figure")
-sprite_sheet = ExtResource("sheet_npc_extra_02_tmp")
+sprite_sheet = ExtResource("sheet_npc_cotton")
 petal_color = Color(0.867, 0.784, 0.953, 1)
 coat_color = Color(0.867, 0.839, 0.808, 1)
 figure_scale = 1.6
@@ -154,24 +160,28 @@ facing = "up"
 [node name="Magazine" type="Node2D" parent="Crowd"]
 position = Vector2(74, 270)
 script = ExtResource("3_figure")
-sprite_sheet = ExtResource("sheet_npc_extra_03_tmp")
+sprite_sheet = ExtResource("sheet_npc_maple")
 petal_color = Color(0.976, 0.855, 0.545, 1)
 coat_color = Color(0.816, 0.847, 0.827, 1)
 figure_scale = 1.6
 facing = "up"
 
 [node name="BenchB" type="Node2D" parent="Crowd"]
-position = Vector2(866.25, 390)
+position = Vector2(866.25, 401)
 script = ExtResource("3_figure")
-sprite_sheet = ExtResource("sheet_npc_grass_blade")
+sprite_sheet = ExtResource("sheet_npc_sunflower")
+sit_sheet = ExtResource("bench_npc_sunflower")
+seated = true
 petal_color = Color(0.784, 0.898, 0.788, 1)
 coat_color = Color(0.859, 0.843, 0.812, 1)
 figure_scale = 1.6
 
 [node name="BenchD" type="Node2D" parent="Crowd"]
-position = Vector2(742, 472.5)
+position = Vector2(742, 483.5)
 script = ExtResource("3_figure")
-sprite_sheet = ExtResource("sheet_npc_extra_05_tmp")
+sprite_sheet = ExtResource("sheet_npc_dandelion")
+sit_sheet = ExtResource("bench_npc_dandelion")
+seated = true
 petal_color = Color(0.945, 0.757, 0.663, 1)
 coat_color = Color(0.827, 0.855, 0.867, 1)
 figure_scale = 1.6
@@ -179,7 +189,7 @@ figure_scale = 1.6
 [node name="Table" type="Node2D" parent="Crowd"]
 position = Vector2(566, 432)
 script = ExtResource("3_figure")
-sprite_sheet = ExtResource("sheet_npc_extra_06_tmp")
+sprite_sheet = ExtResource("sheet_npc_leek")
 petal_color = Color(0.816, 0.878, 0.969, 1)
 coat_color = Color(0.867, 0.839, 0.808, 1)
 figure_scale = 1.6
@@ -188,7 +198,7 @@ facing = "right"
 [node name="DoorWait" type="Node2D" parent="Crowd"]
 position = Vector2(872, 285)
 script = ExtResource("3_figure")
-sprite_sheet = ExtResource("sheet_npc_extra_07_tmp")
+sprite_sheet = ExtResource("sheet_npc_bamboo")
 petal_color = Color(0.937, 0.729, 0.816, 1)
 coat_color = Color(0.949, 0.945, 0.933, 1)
 figure_scale = 1.6
@@ -197,7 +207,7 @@ facing = "right"
 [node name="Plant" type="Node2D" parent="Crowd"]
 position = Vector2(1176, 286)
 script = ExtResource("3_figure")
-sprite_sheet = ExtResource("sheet_npc_extra_09_tmp")
+sprite_sheet = ExtResource("sheet_npc_hydrangea")
 petal_color = Color(0.843, 0.906, 0.749, 1)
 coat_color = Color(0.902, 0.898, 0.886, 1)
 figure_scale = 1.6
@@ -206,13 +216,14 @@ facing = "up"
 [node name="WaterCooler" type="Node2D" parent="Crowd"]
 position = Vector2(1072, 270)
 script = ExtResource("3_figure")
-sprite_sheet = ExtResource("sheet_npc_extra_10_tmp")
+sprite_sheet = ExtResource("sheet_npc_pine")
 petal_color = Color(0.976, 0.855, 0.639, 1)
 coat_color = Color(0.949, 0.945, 0.933, 1)
 figure_scale = 1.6
 facing = "up"
 
 [node name="Tint" type="ColorRect" parent="."]
+z_index = 1
 offset_right = 1253.0
 offset_bottom = 705.0
 mouse_filter = 2
@@ -221,20 +232,35 @@ color = Color(1, 1, 1, 0)
 [node name="Npcs" type="Node2D" parent="."]
 
 [node name="Gria" type="Node2D" parent="Npcs"]
-position = Vector2(548, 212)
+position = Vector2(548, 226)
 script = ExtResource("3_figure")
-sprite_sheet = ExtResource("sheet_gria_tmp")
+sprite_sheet = ExtResource("sheet_gria")
 petal_color = Color(0.969, 0.682, 0.616, 1)
 coat_color = Color(0.953, 0.804, 0.812, 1)
 figure_scale = 1.6
 
 [node name="Angelica" type="Node2D" parent="Npcs"]
-position = Vector2(678, 212)
+position = Vector2(678, 226)
 script = ExtResource("3_figure")
 sprite_sheet = ExtResource("sheet_angelica_tmp")
 petal_color = Color(0.98, 0.961, 0.878, 1)
 coat_color = Color(0.953, 0.804, 0.812, 1)
 figure_scale = 1.6
+
+[node name="Collector" type="Node2D" parent="Npcs"]
+visible = false
+position = Vector2(700, 330)
+script = ExtResource("3_figure")
+sprite_sheet = ExtResource("sheet_npc_ginkgo")
+petal_color = Color(0.976, 0.855, 0.545, 1)
+coat_color = Color(0.45, 0.48, 0.36, 1)
+figure_scale = 1.6
+
+[node name="CounterFront" type="Polygon2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("4_bg")
+polygon = PackedVector2Array(688, 263.5, 735.5, 263.5, 735.5, 284, 738, 282.5, 741, 284, 743, 279, 745.5, 276.5, 751, 280, 754, 276.5, 759.5, 276.5, 760.5, 290, 761, 279.5, 859.5, 279.5, 859.5, 284.5, 864.5, 280.5, 864.5, 267.5, 867, 266, 874.5, 266, 874.5, 263.5, 943.5, 263.5, 943.5, 279.5, 952, 279.5, 952, 326, 688, 326)
 
 [node name="Interactables" type="Node2D" parent="."]
 
@@ -258,3 +284,61 @@ enabled = false
 [node name="Shape" type="CollisionShape2D" parent="Interactables/ClinicDoor"]
 position = Vector2(0, 10)
 shape = SubResource("CircleShape2D_r46")
+
+[node name="StorageDoor" type="Area2D" parent="Interactables"]
+visible = false
+position = Vector2(183, 200)
+script = ExtResource("2_interactable")
+id = "storage_door"
+label_key = "LOBBY_OBJ_STORAGE_DOOR"
+enabled = false
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/StorageDoor"]
+position = Vector2(0, 50)
+shape = SubResource("CircleShape2D_r46")
+
+[node name="Angelica" type="Area2D" parent="Interactables"]
+visible = false
+position = Vector2(678, 300)
+script = ExtResource("2_interactable")
+id = "angelica"
+label_key = "LOBBY_OBJ_ANGELICA"
+enabled = false
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Angelica"]
+shape = SubResource("CircleShape2D_r46")
+
+[node name="Phone" type="Area2D" parent="Interactables"]
+visible = false
+position = Vector2(604, 246)
+script = ExtResource("2_interactable")
+id = "phone"
+label_key = "LOBBY_OBJ_PHONE"
+enabled = false
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Phone"]
+position = Vector2(0, 52)
+shape = SubResource("CircleShape2D_r46")
+
+[node name="Body" type="Polygon2D" parent="Interactables/Phone"]
+color = Color(0.235, 0.267, 0.286, 1)
+polygon = PackedVector2Array(-13, 0, -11, -9, 11, -9, 13, 0)
+
+[node name="Handset" type="Polygon2D" parent="Interactables/Phone"]
+color = Color(0.153, 0.18, 0.2, 1)
+polygon = PackedVector2Array(-14, -8, -14, -13, -11, -15, 11, -15, 14, -13, 14, -8, 9, -8, 8, -11, -8, -11, -9, -8)
+
+[node name="Lamp" type="Polygon2D" parent="Interactables/Phone"]
+color = Color(1, 0.35, 0.3, 1)
+polygon = PackedVector2Array(-2, -3, 2, -3, 2, -6, -2, -6)
+
+[node name="Arrivals" type="Node2D" parent="."]
+
+[node name="exit_door" type="Marker2D" parent="Arrivals"]
+position = Vector2(626, 500)
+
+[node name="clinic_door" type="Marker2D" parent="Arrivals"]
+position = Vector2(948, 264)
+
+[node name="storage_door" type="Marker2D" parent="Arrivals"]
+position = Vector2(183, 264)

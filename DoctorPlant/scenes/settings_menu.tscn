@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/settings_menu.gd" id="1_settings"]
 [ext_resource type="Script" path="res://scripts/ui/typing_label.gd" id="2_dialogue"]
-[ext_resource type="Theme" path="res://ui/theme/menu_theme.tres" id="menu_theme"]
+[ext_resource type="Theme" path="res://assets/theme/menu_theme.tres" id="menu_theme"]
 
 [node name="SettingsMenu" type="Control"]
 theme = ExtResource("menu_theme")
