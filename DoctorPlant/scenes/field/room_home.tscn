@@ -1,0 +1,272 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://scripts/field/field_room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/field/interactable.gd" id="2_interactable"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_home_tmp.png" id="3_background"]
+[ext_resource type="Texture2D" path="res://assets/props/home/table_tmp.png" id="4_table"]
+[ext_resource type="Texture2D" path="res://assets/props/home/desk_tmp.png" id="5_desk"]
+[ext_resource type="Texture2D" path="res://assets/props/home/coat_rack_tmp.png" id="6_coat_rack"]
+[ext_resource type="Texture2D" path="res://assets/props/home/plant_big_tmp.png" id="7_plant_big"]
+[ext_resource type="Texture2D" path="res://assets/props/home/plant_small_tmp.png" id="8_plant_small"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_854x172"]
+size = Vector2(854, 172)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36x620"]
+size = Vector2(36, 620)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_395x38"]
+size = Vector2(395, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_393x38"]
+size = Vector2(393, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_66x24"]
+size = Vector2(66, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_132x168"]
+size = Vector2(132, 168)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_46x35"]
+size = Vector2(46, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26x30"]
+size = Vector2(26, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_118x22"]
+size = Vector2(118, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_125x28"]
+size = Vector2(125, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_184x34"]
+size = Vector2(184, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_182x58"]
+size = Vector2(182, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_64x182"]
+size = Vector2(64, 182)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_46x20"]
+size = Vector2(46, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_40x38"]
+size = Vector2(40, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52x30"]
+size = Vector2(52, 30)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r30"]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r56"]
+radius = 56.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r44"]
+radius = 44.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r52"]
+radius = 52.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r40"]
+radius = 40.0
+
+[node name="RoomHome" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_room")
+camera_bounds = Rect2(0, 0, 1254, 705)
+spawn_point = Vector2(628, 600)
+
+[node name="Outside" type="ColorRect" parent="."]
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 1454.0
+offset_bottom = 905.0
+mouse_filter = 2
+color = Color(0.1333, 0.1529, 0.1922, 1)
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 4
+position = Vector2(212, 56)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_background")
+centered = false
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Back" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 126)
+shape = SubResource("RectangleShape2D_854x172")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(218, 350)
+shape = SubResource("RectangleShape2D_36x620")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1036, 350)
+shape = SubResource("RectangleShape2D_36x620")
+
+[node name="FrontLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(397.5, 641)
+shape = SubResource("RectangleShape2D_395x38")
+
+[node name="FrontRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(857.5, 641)
+shape = SubResource("RectangleShape2D_393x38")
+
+[node name="Doorstep" type="CollisionShape2D" parent="Walls"]
+position = Vector2(628, 648)
+shape = SubResource("RectangleShape2D_66x24")
+
+[node name="Bed" type="CollisionShape2D" parent="Walls"]
+position = Vector2(302, 296)
+shape = SubResource("RectangleShape2D_132x168")
+
+[node name="Nightstand" type="CollisionShape2D" parent="Walls"]
+position = Vector2(391, 229.5)
+shape = SubResource("RectangleShape2D_46x35")
+
+[node name="FirewoodBasket" type="CollisionShape2D" parent="Walls"]
+position = Vector2(658, 227)
+shape = SubResource("RectangleShape2D_26x30")
+
+[node name="Fireplace" type="CollisionShape2D" parent="Walls"]
+position = Vector2(730, 223)
+shape = SubResource("RectangleShape2D_118x22")
+
+[node name="Bookshelf" type="CollisionShape2D" parent="Walls"]
+position = Vector2(851.5, 226)
+shape = SubResource("RectangleShape2D_125x28")
+
+[node name="Table" type="CollisionShape2D" parent="Walls"]
+position = Vector2(560, 463)
+shape = SubResource("RectangleShape2D_184x34")
+
+[node name="Desk" type="CollisionShape2D" parent="Walls"]
+position = Vector2(927, 407)
+shape = SubResource("RectangleShape2D_182x58")
+
+[node name="PlanterAndPlant" type="CollisionShape2D" parent="Walls"]
+position = Vector2(268, 531)
+shape = SubResource("RectangleShape2D_64x182")
+
+[node name="WateringCan" type="CollisionShape2D" parent="Walls"]
+position = Vector2(323, 536)
+shape = SubResource("RectangleShape2D_46x20")
+
+[node name="CoatRack" type="CollisionShape2D" parent="Walls"]
+position = Vector2(734, 603)
+shape = SubResource("RectangleShape2D_40x38")
+
+[node name="PlantSmall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(992, 607)
+shape = SubResource("RectangleShape2D_52x30")
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Table" type="Sprite2D" parent="Props"]
+texture_filter = 4
+position = Vector2(462, 480)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_table")
+centered = false
+offset = Vector2(0, -192)
+
+[node name="Desk" type="Sprite2D" parent="Props"]
+texture_filter = 4
+position = Vector2(836, 438)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_desk")
+centered = false
+offset = Vector2(0, -244)
+
+[node name="CoatRack" type="Sprite2D" parent="Props"]
+texture_filter = 4
+position = Vector2(706, 619)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_coat_rack")
+centered = false
+offset = Vector2(0, -222)
+
+[node name="PlantBig" type="Sprite2D" parent="Props"]
+texture_filter = 4
+position = Vector2(222, 622)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_plant_big")
+centered = false
+offset = Vector2(0, -232)
+
+[node name="PlantSmall" type="Sprite2D" parent="Props"]
+texture_filter = 4
+position = Vector2(936, 617)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_plant_small")
+centered = false
+offset = Vector2(0, -190)
+
+[node name="Npcs" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="HomeExit" type="Area2D" parent="Interactables"]
+position = Vector2(628, 616)
+script = ExtResource("2_interactable")
+id = "home_exit"
+label_key = "HOME_OBJ_EXIT"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/HomeExit"]
+shape = SubResource("CircleShape2D_r30")
+
+[node name="Bed" type="Area2D" parent="Interactables"]
+position = Vector2(346, 362)
+script = ExtResource("2_interactable")
+id = "bed"
+label_key = "HOME_OBJ_BED"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Bed"]
+shape = SubResource("CircleShape2D_r56")
+
+[node name="HomeWindow" type="Area2D" parent="Interactables"]
+position = Vector2(533, 236)
+script = ExtResource("2_interactable")
+id = "home_window"
+label_key = "HOME_OBJ_WINDOW"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/HomeWindow"]
+shape = SubResource("CircleShape2D_r44")
+
+[node name="HomeDesk" type="Area2D" parent="Interactables"]
+position = Vector2(560, 463)
+script = ExtResource("2_interactable")
+id = "home_desk"
+label_key = "HOME_OBJ_TABLE"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/HomeDesk"]
+shape = SubResource("CircleShape2D_r52")
+
+[node name="LabDoor" type="Area2D" parent="Interactables"]
+position = Vector2(960, 238)
+script = ExtResource("2_interactable")
+id = "lab_door"
+label_key = "HOME_OBJ_LAB_DOOR"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/LabDoor"]
+shape = SubResource("CircleShape2D_r40")
+
+[node name="Arrivals" type="Node2D" parent="."]
+
+[node name="home_exit" type="Marker2D" parent="Arrivals"]
+position = Vector2(628, 600)
+
+[node name="lab_door" type="Marker2D" parent="Arrivals"]
+position = Vector2(960, 252)
+
+[node name="Tint" type="ColorRect" parent="."]
+z_index = 1
+offset_right = 1254.0
+offset_bottom = 705.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)

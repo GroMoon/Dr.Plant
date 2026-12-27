@@ -1,0 +1,400 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/keypad_panel.gd" id="1_panel"]
+[ext_resource type="Theme" path="res://assets/theme/menu_theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_device"]
+bg_color = Color(0.2, 0.235, 0.224, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.106, 0.133, 0.122, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 22
+shadow_offset = Vector2(0, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_screen"]
+bg_color = Color(0.047, 0.09, 0.067, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.106, 0.133, 0.122, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_led"]
+bg_color = Color(0.82, 0.28, 0.25, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+shadow_color = Color(0.82, 0.28, 0.25, 0.55)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_key"]
+bg_color = Color(0.859, 0.89, 0.851, 1)
+border_width_bottom = 7
+border_color = Color(0.573, 0.624, 0.573, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_key_hover"]
+bg_color = Color(0.945, 0.969, 0.929, 1)
+border_width_bottom = 7
+border_color = Color(0.478, 0.706, 0.49, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_key_pressed"]
+content_margin_top = 7.0
+bg_color = Color(0.749, 0.835, 0.737, 1)
+border_width_top = 3
+border_color = Color(0.478, 0.706, 0.49, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_key_focus"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.937, 0.729, 0.325, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[node name="KeypadPanel" type="Control"]
+theme = ExtResource("2_theme")
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_panel")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.043, 0.067, 0.059, 0.94)
+
+[node name="Header" type="VBoxContainer" parent="."]
+anchor_right = 1.0
+offset_left = 96.0
+offset_top = 32.0
+offset_right = -96.0
+offset_bottom = 180.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Header"]
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 38
+text = "PANEL_KEYPAD_TITLE"
+
+[node name="Hint" type="Label" parent="Header"]
+theme_override_colors/font_color = Color(0.859, 0.902, 0.831, 1)
+theme_override_font_sizes/font_size = 23
+text = "PANEL_KEYPAD_HINT"
+autowrap_mode = 3
+
+[node name="Controls" type="Label" parent="Header"]
+theme_override_colors/font_color = Color(0.859, 0.902, 0.831, 0.6)
+theme_override_font_sizes/font_size = 20
+text = "PANEL_KEYPAD_CONTROLS"
+autowrap_mode = 3
+
+[node name="Device" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -330.0
+offset_right = 230.0
+offset_bottom = 376.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_device")
+
+[node name="Led" type="Panel" parent="Device"]
+offset_left = 398.0
+offset_top = 26.0
+offset_right = 416.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_led")
+
+[node name="Screen" type="Panel" parent="Device"]
+offset_left = 36.0
+offset_top = 62.0
+offset_right = 424.0
+offset_bottom = 192.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_screen")
+
+[node name="Digits" type="HBoxContainer" parent="Device/Screen"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Digit0" type="Label" parent="Device/Screen/Digits"]
+custom_minimum_size = Vector2(66, 0)
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 72
+auto_translate_mode = 2
+text = "_"
+horizontal_alignment = 1
+
+[node name="Digit1" type="Label" parent="Device/Screen/Digits"]
+custom_minimum_size = Vector2(66, 0)
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 72
+auto_translate_mode = 2
+text = "_"
+horizontal_alignment = 1
+
+[node name="Dot" type="Label" parent="Device/Screen/Digits"]
+custom_minimum_size = Vector2(30, 0)
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 72
+auto_translate_mode = 2
+text = "."
+horizontal_alignment = 1
+
+[node name="Digit2" type="Label" parent="Device/Screen/Digits"]
+custom_minimum_size = Vector2(66, 0)
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 72
+auto_translate_mode = 2
+text = "_"
+horizontal_alignment = 1
+
+[node name="Digit3" type="Label" parent="Device/Screen/Digits"]
+custom_minimum_size = Vector2(66, 0)
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 72
+auto_translate_mode = 2
+text = "_"
+horizontal_alignment = 1
+
+[node name="Keys" type="GridContainer" parent="Device"]
+offset_left = 36.0
+offset_top = 218.0
+offset_right = 424.0
+offset_bottom = 672.0
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 3
+
+[node name="Key1" type="Button" parent="Device/Keys"]
+custom_minimum_size = Vector2(120, 103)
+theme_override_colors/font_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_hover_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_focus_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.34, 0.2, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_key")
+theme_override_styles/hover = SubResource("StyleBoxFlat_key_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_key_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_key_focus")
+text = "1"
+
+[node name="Key2" type="Button" parent="Device/Keys"]
+custom_minimum_size = Vector2(120, 103)
+theme_override_colors/font_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_hover_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_focus_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.34, 0.2, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_key")
+theme_override_styles/hover = SubResource("StyleBoxFlat_key_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_key_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_key_focus")
+text = "2"
+
+[node name="Key3" type="Button" parent="Device/Keys"]
+custom_minimum_size = Vector2(120, 103)
+theme_override_colors/font_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_hover_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_focus_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.34, 0.2, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_key")
+theme_override_styles/hover = SubResource("StyleBoxFlat_key_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_key_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_key_focus")
+text = "3"
+
+[node name="Key4" type="Button" parent="Device/Keys"]
+custom_minimum_size = Vector2(120, 103)
+theme_override_colors/font_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_hover_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_focus_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.34, 0.2, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_key")
+theme_override_styles/hover = SubResource("StyleBoxFlat_key_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_key_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_key_focus")
+text = "4"
+
+[node name="Key5" type="Button" parent="Device/Keys"]
+custom_minimum_size = Vector2(120, 103)
+theme_override_colors/font_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_hover_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_focus_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.34, 0.2, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_key")
+theme_override_styles/hover = SubResource("StyleBoxFlat_key_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_key_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_key_focus")
+text = "5"
+
+[node name="Key6" type="Button" parent="Device/Keys"]
+custom_minimum_size = Vector2(120, 103)
+theme_override_colors/font_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_hover_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_focus_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.34, 0.2, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_key")
+theme_override_styles/hover = SubResource("StyleBoxFlat_key_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_key_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_key_focus")
+text = "6"
+
+[node name="Key7" type="Button" parent="Device/Keys"]
+custom_minimum_size = Vector2(120, 103)
+theme_override_colors/font_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_hover_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_focus_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.34, 0.2, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_key")
+theme_override_styles/hover = SubResource("StyleBoxFlat_key_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_key_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_key_focus")
+text = "7"
+
+[node name="Key8" type="Button" parent="Device/Keys"]
+custom_minimum_size = Vector2(120, 103)
+theme_override_colors/font_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_hover_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_focus_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.34, 0.2, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_key")
+theme_override_styles/hover = SubResource("StyleBoxFlat_key_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_key_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_key_focus")
+text = "8"
+
+[node name="Key9" type="Button" parent="Device/Keys"]
+custom_minimum_size = Vector2(120, 103)
+theme_override_colors/font_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_hover_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_focus_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.34, 0.2, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_key")
+theme_override_styles/hover = SubResource("StyleBoxFlat_key_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_key_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_key_focus")
+text = "9"
+
+[node name="KeyErase" type="Button" parent="Device/Keys"]
+custom_minimum_size = Vector2(120, 103)
+theme_override_colors/font_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_hover_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_focus_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.34, 0.2, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_key")
+theme_override_styles/hover = SubResource("StyleBoxFlat_key_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_key_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_key_focus")
+text = "PANEL_KEYPAD_ERASE"
+
+[node name="Key0" type="Button" parent="Device/Keys"]
+custom_minimum_size = Vector2(120, 103)
+theme_override_colors/font_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_hover_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_focus_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.34, 0.2, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_key")
+theme_override_styles/hover = SubResource("StyleBoxFlat_key_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_key_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_key_focus")
+text = "0"
+
+[node name="KeyEnter" type="Button" parent="Device/Keys"]
+custom_minimum_size = Vector2(120, 103)
+theme_override_colors/font_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_hover_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_focus_color = Color(0.133, 0.173, 0.149, 1)
+theme_override_colors/font_pressed_color = Color(0.18, 0.34, 0.2, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_key")
+theme_override_styles/hover = SubResource("StyleBoxFlat_key_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_key_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_key_focus")
+text = "PANEL_KEYPAD_ENTER"
+
+[node name="Message" type="Label" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = 404.0
+offset_right = 576.0
+offset_bottom = 456.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 262.0
+offset_top = -326.0
+offset_right = 462.0
+offset_bottom = -262.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/focus = SubResource("StyleBoxFlat_key_focus")
+text = "PANEL_CLOSE"

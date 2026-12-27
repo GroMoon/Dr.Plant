@@ -1,0 +1,297 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://scripts/field/field_room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/field/interactable.gd" id="2_interactable"]
+[ext_resource type="Script" path="res://scripts/field/medicine_rack.gd" id="3_rack"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_storage_tmp.png" id="4_bg"]
+[ext_resource type="Texture2D" path="res://assets/props/storage/table_tmp.png" id="5_table"]
+[ext_resource type="Texture2D" path="res://assets/props/storage/book_stand_tmp.png" id="6_book"]
+
+[sub_resource type="RectangleShape2D" id="Rect_1254x228"]
+size = Vector2(1254, 228)
+
+[sub_resource type="RectangleShape2D" id="Rect_1254x105"]
+size = Vector2(1254, 105)
+
+[sub_resource type="RectangleShape2D" id="Rect_28x705"]
+size = Vector2(28, 705)
+
+[sub_resource type="RectangleShape2D" id="Rect_27x705"]
+size = Vector2(27, 705)
+
+[sub_resource type="RectangleShape2D" id="Rect_232x73"]
+size = Vector2(232, 73)
+
+[sub_resource type="RectangleShape2D" id="Rect_62x42"]
+size = Vector2(62, 42)
+
+[sub_resource type="RectangleShape2D" id="Rect_166x82"]
+size = Vector2(166, 82)
+
+[sub_resource type="RectangleShape2D" id="Rect_69x89"]
+size = Vector2(69, 89)
+
+[sub_resource type="RectangleShape2D" id="Rect_86x92"]
+size = Vector2(86, 92)
+
+[sub_resource type="RectangleShape2D" id="Rect_66x92"]
+size = Vector2(66, 92)
+
+[sub_resource type="RectangleShape2D" id="Rect_104x38"]
+size = Vector2(104, 38)
+
+[sub_resource type="RectangleShape2D" id="Rect_110x50"]
+size = Vector2(110, 50)
+
+[sub_resource type="RectangleShape2D" id="Rect_46x26"]
+size = Vector2(46, 26)
+
+[sub_resource type="RectangleShape2D" id="Rect_62x66"]
+size = Vector2(62, 66)
+
+[sub_resource type="RectangleShape2D" id="Rect_67x98"]
+size = Vector2(67, 98)
+
+[sub_resource type="CircleShape2D" id="Circle_r30"]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="Circle_r36"]
+radius = 36.0
+
+[sub_resource type="CircleShape2D" id="Circle_r44"]
+radius = 44.0
+
+[sub_resource type="RectangleShape2D" id="Rect_table_reach"]
+size = Vector2(270, 122)
+
+[node name="RoomStorage" type="Node2D" unique_id=1090219111]
+y_sort_enabled = true
+script = ExtResource("1_room")
+camera_bounds = Rect2(0, 0, 1254, 705)
+spawn_point = Vector2(627, 490)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=39565494]
+texture_filter = 4
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("4_bg")
+centered = false
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1759279008]
+
+[node name="WallTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 114)
+shape = SubResource("Rect_1254x228")
+
+[node name="WallBottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 652.5)
+shape = SubResource("Rect_1254x105")
+
+[node name="WallLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(14, 352.5)
+shape = SubResource("Rect_28x705")
+
+[node name="WallRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1240.5, 352.5)
+shape = SubResource("Rect_27x705")
+
+[node name="Table" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 342.5)
+shape = SubResource("Rect_232x73")
+
+[node name="BookStand" type="CollisionShape2D" parent="Walls"]
+position = Vector2(833, 339)
+shape = SubResource("Rect_62x42")
+
+[node name="Door" type="CollisionShape2D" parent="Walls"]
+position = Vector2(627, 559)
+shape = SubResource("Rect_166x82")
+
+[node name="Cart" type="CollisionShape2D" parent="Walls"]
+position = Vector2(96.5, 385.5)
+shape = SubResource("Rect_69x89")
+
+[node name="Trolley" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1167, 384)
+shape = SubResource("Rect_86x92")
+
+[node name="BoxesLeftStack" type="CollisionShape2D" parent="Walls"]
+position = Vector2(69, 554)
+shape = SubResource("Rect_66x92")
+
+[node name="BoxesLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(154, 581)
+shape = SubResource("Rect_104x38")
+
+[node name="Bins" type="CollisionShape2D" parent="Walls"]
+position = Vector2(797, 575)
+shape = SubResource("Rect_110x50")
+
+[node name="BoxesRightTub" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1075, 587)
+shape = SubResource("Rect_46x26")
+
+[node name="BoxesRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1129, 567)
+shape = SubResource("Rect_62x66")
+
+[node name="BoxesRightStack" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1193.5, 551)
+shape = SubResource("Rect_67x98")
+
+[node name="Rack" type="Node2D" parent="." unique_id=1507371959]
+y_sort_enabled = true
+script = ExtResource("3_rack")
+
+[node name="OnTable" type="Node2D" parent="Rack" unique_id=824468204]
+position = Vector2(627, 378.5)
+
+[node name="Table" type="Sprite2D" parent="." unique_id=194865749]
+texture_filter = 4
+position = Vector2(627, 378)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("5_table")
+offset = Vector2(0, -80)
+
+[node name="BookStand" type="Sprite2D" parent="." unique_id=2144716475]
+texture_filter = 4
+position = Vector2(833, 362)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("6_book")
+offset = Vector2(0, -53)
+
+[node name="Tint" type="ColorRect" parent="." unique_id=235902072]
+z_index = 1
+offset_right = 1254.0
+offset_bottom = 705.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Npcs" type="Node2D" parent="." unique_id=1565512410]
+y_sort_enabled = true
+
+[node name="Arrivals" type="Node2D" parent="." unique_id=1064022095]
+
+[node name="storage_exit" type="Marker2D" parent="Arrivals" unique_id=92862427]
+position = Vector2(627, 490)
+
+[node name="Interactables" type="Node2D" parent="." unique_id=1840126704]
+
+[node name="StorageExit" type="Area2D" parent="Interactables"]
+position = Vector2(627, 560)
+script = ExtResource("2_interactable")
+id = "storage_exit"
+label_key = "STORAGE_OBJ_DOOR"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/StorageExit"]
+position = Vector2(0, -60)
+shape = SubResource("Circle_r30")
+
+[node name="StorageRule" type="Area2D" parent="Interactables"]
+position = Vector2(627, 190)
+script = ExtResource("2_interactable")
+id = "storage_rule"
+label_key = "STORAGE_OBJ_RULE"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/StorageRule"]
+position = Vector2(0, 52)
+shape = SubResource("Circle_r36")
+
+[node name="StorageTable" type="Area2D" parent="Interactables"]
+position = Vector2(627, 330)
+script = ExtResource("2_interactable")
+id = "storage_table"
+label_key = "STORAGE_OBJ_TABLE"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/StorageTable"]
+position = Vector2(0, 13)
+shape = SubResource("Rect_table_reach")
+
+[node name="MedicineBook" type="Area2D" parent="Interactables"]
+position = Vector2(833, 330)
+script = ExtResource("2_interactable")
+id = "medicine_book"
+label_key = "STORAGE_OBJ_BOOK"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/MedicineBook"]
+position = Vector2(0, 10)
+shape = SubResource("Circle_r44")
+
+[node name="MedDendritic" type="Area2D" parent="Interactables"]
+position = Vector2(186, 190)
+script = ExtResource("2_interactable")
+id = "med_dendritic"
+label_key = "MED_DENDRITIC"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/MedDendritic"]
+position = Vector2(0, 52)
+shape = SubResource("Circle_r36")
+
+[node name="MedObsidian" type="Area2D" parent="Interactables"]
+position = Vector2(282, 190)
+script = ExtResource("2_interactable")
+id = "med_obsidian"
+label_key = "MED_OBSIDIAN"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/MedObsidian"]
+position = Vector2(0, 52)
+shape = SubResource("Circle_r36")
+
+[node name="MedUnakite" type="Area2D" parent="Interactables"]
+position = Vector2(378, 190)
+script = ExtResource("2_interactable")
+id = "med_unakite"
+label_key = "MED_UNAKITE"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/MedUnakite"]
+position = Vector2(0, 52)
+shape = SubResource("Circle_r36")
+
+[node name="MedLarimar" type="Area2D" parent="Interactables"]
+position = Vector2(474, 190)
+script = ExtResource("2_interactable")
+id = "med_larimar"
+label_key = "MED_LARIMAR"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/MedLarimar"]
+position = Vector2(0, 52)
+shape = SubResource("Circle_r36")
+
+[node name="MedCinnabar" type="Area2D" parent="Interactables"]
+position = Vector2(780, 190)
+script = ExtResource("2_interactable")
+id = "med_cinnabar"
+label_key = "MED_CINNABAR"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/MedCinnabar"]
+position = Vector2(0, 52)
+shape = SubResource("Circle_r36")
+
+[node name="MedMica" type="Area2D" parent="Interactables"]
+position = Vector2(876, 190)
+script = ExtResource("2_interactable")
+id = "med_mica"
+label_key = "MED_MICA"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/MedMica"]
+position = Vector2(0, 52)
+shape = SubResource("Circle_r36")
+
+[node name="MedRealgar" type="Area2D" parent="Interactables"]
+position = Vector2(972, 190)
+script = ExtResource("2_interactable")
+id = "med_realgar"
+label_key = "MED_REALGAR"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/MedRealgar"]
+position = Vector2(0, 52)
+shape = SubResource("Circle_r36")
+
+[node name="MedSpinel" type="Area2D" parent="Interactables"]
+position = Vector2(1068, 190)
+script = ExtResource("2_interactable")
+id = "med_spinel"
+label_key = "MED_SPINEL"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/MedSpinel"]
+position = Vector2(0, 52)
+shape = SubResource("Circle_r36")

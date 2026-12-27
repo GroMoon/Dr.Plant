@@ -1,0 +1,1770 @@
+[gd_scene load_steps=143 format=3]
+
+[ext_resource type="Script" path="res://scripts/field/field_room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/field/interactable.gd" id="2_interactable"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_town.webp" id="3_map"]
+[ext_resource type="Script" path="res://scripts/field/tall_props.gd" id="5_props"]
+[ext_resource type="Shader" path="res://assets/shaders/map_sharpen.gdshader" id="4_sharpen"]
+[ext_resource type="Script" path="res://scripts/field/plant_figure.gd" id="6_figure"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_fern.png" id="sheet_npc_fern"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_ginkgo.png" id="sheet_npc_ginkgo"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_grass_muhly.png" id="sheet_npc_grass_muhly"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_grass_blade.png" id="sheet_npc_grass_blade"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_grass_long.png" id="sheet_npc_grass_long"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite/npc_grass_bush.png" id="sheet_npc_grass_bush"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_map"]
+shader = ExtResource("4_sharpen")
+shader_parameter/strength = 0.4
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_475_2x1334_4"]
+size = Vector2(475.2, 1334.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_72x561_6"]
+size = Vector2(72, 561.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_72x439_2"]
+size = Vector2(72, 439.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_62_4x40_8"]
+size = Vector2(62.4, 40.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_600x1041_6"]
+size = Vector2(600, 1041.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1216_8x374_4"]
+size = Vector2(1216.8, 374.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52_8x340_8"]
+size = Vector2(52.8, 340.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36x48"]
+size = Vector2(36, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36x340_8"]
+size = Vector2(36, 340.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_103_2x523_2"]
+size = Vector2(103.2, 523.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_475_2x283_2"]
+size = Vector2(475.2, 283.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_103_2x300"]
+size = Vector2(103.2, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_856_8x583_2"]
+size = Vector2(856.8, 583.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_31_2x24"]
+size = Vector2(31.2, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_136_8x60"]
+size = Vector2(136.8, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_139_2x60"]
+size = Vector2(139.2, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16_8x33_6"]
+size = Vector2(16.8, 33.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16_8x43_2"]
+size = Vector2(16.8, 43.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16_8x45_6"]
+size = Vector2(16.8, 45.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_177_6x26_4"]
+size = Vector2(177.6, 26.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_33_6x38_4"]
+size = Vector2(33.6, 38.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_268_8x26_4"]
+size = Vector2(268.8, 26.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_31_2x50_4"]
+size = Vector2(31.2, 50.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_62_4x24"]
+size = Vector2(62.4, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_28_8x24"]
+size = Vector2(28.8, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_24x21_6"]
+size = Vector2(24, 21.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26_4x26_4"]
+size = Vector2(26.4, 26.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_540x393_6"]
+size = Vector2(540, 393.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_136_8x31_2"]
+size = Vector2(136.8, 31.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_55_2x98_4"]
+size = Vector2(55.2, 98.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57_6x98_4"]
+size = Vector2(57.6, 98.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_216x271_2"]
+size = Vector2(216, 271.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_964_8x211_2"]
+size = Vector2(964.8, 211.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36x441_6"]
+size = Vector2(36, 441.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_223_2x364_8"]
+size = Vector2(223.2, 364.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_324x76_8"]
+size = Vector2(324, 76.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_501_6x76_8"]
+size = Vector2(501.6, 76.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_256_8x43_2"]
+size = Vector2(256.8, 43.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_136_8x244_8"]
+size = Vector2(136.8, 244.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_33_6x364_8"]
+size = Vector2(33.6, 364.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_240x276"]
+size = Vector2(240, 276)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36x376_8"]
+size = Vector2(36, 376.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_602_4x184_8"]
+size = Vector2(602.4, 184.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_237_6x588"]
+size = Vector2(237.6, 588)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_60x28_8"]
+size = Vector2(60, 28.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_100_8x31_2"]
+size = Vector2(100.8, 31.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_220_8x144"]
+size = Vector2(220.8, 144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_38_4x31_2"]
+size = Vector2(38.4, 31.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_28_8x160_8"]
+size = Vector2(28.8, 160.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36x415_2"]
+size = Vector2(36, 415.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_120x81_6"]
+size = Vector2(120, 81.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_417_6x81_6"]
+size = Vector2(417.6, 81.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_139_2x333_6"]
+size = Vector2(139.2, 333.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1576_8x84"]
+size = Vector2(1576.8, 84)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_69_6x283_2"]
+size = Vector2(69.6, 283.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_628_8x93_6"]
+size = Vector2(628.8, 93.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_633_6x93_6"]
+size = Vector2(633.6, 93.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_139_2x165_6"]
+size = Vector2(139.2, 165.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_132x74_4"]
+size = Vector2(132, 74.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_127_2x74_4"]
+size = Vector2(127.2, 74.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_146_4x165_6"]
+size = Vector2(146.4, 165.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57_6x28_8"]
+size = Vector2(57.6, 28.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_40_8x55_2"]
+size = Vector2(40.8, 55.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_43_2x55_2"]
+size = Vector2(43.2, 55.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_141_6x50_4"]
+size = Vector2(141.6, 50.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_136_8x50_4"]
+size = Vector2(136.8, 50.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_60x55_2"]
+size = Vector2(60, 55.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57_6x55_2"]
+size = Vector2(57.6, 55.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_62_4x55_2"]
+size = Vector2(62.4, 55.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_31_2x372"]
+size = Vector2(31.2, 372)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36x372"]
+size = Vector2(36, 372)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_146_4x69_6"]
+size = Vector2(146.4, 69.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_208_8x69_6"]
+size = Vector2(208.8, 69.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_108x64_8"]
+size = Vector2(108, 64.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_151_2x64_8"]
+size = Vector2(151.2, 64.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_40_8x40_8"]
+size = Vector2(40.8, 40.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_43_2x26_4"]
+size = Vector2(43.2, 26.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_436_8x520_8"]
+size = Vector2(436.8, 520.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_196_8x91_2"]
+size = Vector2(196.8, 91.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_175_2x91_2"]
+size = Vector2(175.2, 91.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_91_2x108"]
+size = Vector2(91.2, 108)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_33_6x240"]
+size = Vector2(33.6, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_196_8x76_8"]
+size = Vector2(196.8, 76.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_182_4x148_8"]
+size = Vector2(182.4, 148.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_175_2x124_8"]
+size = Vector2(175.2, 124.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_50_4x343_2"]
+size = Vector2(50.4, 343.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36x540"]
+size = Vector2(36, 540)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_372x72"]
+size = Vector2(372, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_283_2x108"]
+size = Vector2(283.2, 108)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_228x177_6"]
+size = Vector2(228, 177.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_148_8x720"]
+size = Vector2(148.8, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_158_4x120"]
+size = Vector2(158.4, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_811_2x220_8"]
+size = Vector2(811.2, 220.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26_4x52_8"]
+size = Vector2(26.4, 52.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_79_2x333_6"]
+size = Vector2(79.2, 333.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_79_2x19_2"]
+size = Vector2(79.2, 19.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_21_6x24"]
+size = Vector2(21.6, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_19_2x24"]
+size = Vector2(19.2, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_60x31_2"]
+size = Vector2(60, 31.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_134_4x60"]
+size = Vector2(134.4, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36x24"]
+size = Vector2(36, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_72x376_8"]
+size = Vector2(72, 376.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_55_2x115_2"]
+size = Vector2(55.2, 115.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57_6x84"]
+size = Vector2(57.6, 84)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_326_4x122_4"]
+size = Vector2(326.4, 122.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_40_8x26_4"]
+size = Vector2(40.8, 26.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_444x84"]
+size = Vector2(444, 84)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1341_6x88_8"]
+size = Vector2(1341.6, 88.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_703_2x88_8"]
+size = Vector2(703.2, 88.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_120x62_4"]
+size = Vector2(120, 62.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_141_6x60"]
+size = Vector2(141.6, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_31_2x52_8"]
+size = Vector2(31.2, 52.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_62_4x33_6"]
+size = Vector2(62.4, 33.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_40_8x79_2"]
+size = Vector2(40.8, 79.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_120x57_6"]
+size = Vector2(120, 57.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_79_2x208_8"]
+size = Vector2(79.2, 208.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_74_4x208_8"]
+size = Vector2(74.4, 208.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_79_2x144"]
+size = Vector2(79.2, 144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86_4x144"]
+size = Vector2(86.4, 144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_100_8x48"]
+size = Vector2(100.8, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_187_2x124_8"]
+size = Vector2(187.2, 124.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_96x33_6"]
+size = Vector2(96, 33.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_144x72"]
+size = Vector2(144, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4800x182_4"]
+size = Vector2(4800, 182.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4800x103_2"]
+size = Vector2(4800, 103.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_103_2x3600"]
+size = Vector2(103.2, 3600)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_door"]
+radius = 46.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_house_door"]
+radius = 40.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_street_door"]
+radius = 30.0
+
+[node name="RoomTown" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_room")
+camera_bounds = Rect2(0, 0, 4800, 3600)
+spawn_point = Vector2(2061.6, 681.6)
+follow_zoom = 1.2
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("3_map")
+centered = false
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="WestBank" type="CollisionShape2D" parent="Walls"]
+position = Vector2(237.6, 667.2)
+shape = SubResource("RectangleShape2D_475_2x1334_4")
+
+[node name="WestHedgeUpper" type="CollisionShape2D" parent="Walls"]
+position = Vector2(684, 280.8)
+shape = SubResource("RectangleShape2D_72x561_6")
+
+[node name="WestHedgeLower" type="CollisionShape2D" parent="Walls"]
+position = Vector2(684, 894)
+shape = SubResource("RectangleShape2D_72x439_2")
+
+[node name="WestShrub" type="CollisionShape2D" parent="Walls"]
+position = Vector2(542.4, 102)
+shape = SubResource("RectangleShape2D_62_4x40_8")
+
+[node name="WestCanalLower" type="CollisionShape2D" parent="Walls"]
+position = Vector2(300, 2181.6)
+shape = SubResource("RectangleShape2D_600x1041_6")
+
+[node name="SouthCanalLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1208.4, 2515.2)
+shape = SubResource("RectangleShape2D_1216_8x374_4")
+
+[node name="SouthCanalLeftBank" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1843.2, 2577.6)
+shape = SubResource("RectangleShape2D_52_8x340_8")
+
+[node name="SouthBridgePostLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1851.6, 2383.2)
+shape = SubResource("RectangleShape2D_36x48")
+
+[node name="SouthBridgePostRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2108.4, 2383.2)
+shape = SubResource("RectangleShape2D_36x48")
+
+[node name="SouthBridgeRailRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2108.4, 2577.6)
+shape = SubResource("RectangleShape2D_36x340_8")
+
+[node name="HospitalGreenWest" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1160.4, 261.6)
+shape = SubResource("RectangleShape2D_103_2x523_2")
+
+[node name="HospitalGreenNorth" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1449.6, 141.6)
+shape = SubResource("RectangleShape2D_475_2x283_2")
+
+[node name="HospitalGreenEast" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1635.6, 433.2)
+shape = SubResource("RectangleShape2D_103_2x300")
+
+[node name="HospitalBuilding" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2115.6, 291.6)
+shape = SubResource("RectangleShape2D_856_8x583_2")
+
+[node name="HospitalPillarLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1935.6, 619.2)
+shape = SubResource("RectangleShape2D_31_2x24")
+
+[node name="HospitalPillarRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2185.2, 619.2)
+shape = SubResource("RectangleShape2D_31_2x24")
+
+[node name="HospitalBenchLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1786.8, 613.2)
+shape = SubResource("RectangleShape2D_136_8x60")
+
+[node name="HospitalBenchRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2337.6, 613.2)
+shape = SubResource("RectangleShape2D_139_2x60")
+
+[node name="BollardA" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2542.8, 612)
+shape = SubResource("RectangleShape2D_16_8x33_6")
+
+[node name="BollardB" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2542.8, 672)
+shape = SubResource("RectangleShape2D_16_8x43_2")
+
+[node name="BollardC" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2542.8, 735.6)
+shape = SubResource("RectangleShape2D_16_8x45_6")
+
+[node name="RailLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1884, 855.6)
+shape = SubResource("RectangleShape2D_177_6x26_4")
+
+[node name="RailLeftPost" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1956, 888)
+shape = SubResource("RectangleShape2D_33_6x38_4")
+
+[node name="RailRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2301.6, 855.6)
+shape = SubResource("RectangleShape2D_268_8x26_4")
+
+[node name="RailRightPost" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2182.8, 894)
+shape = SubResource("RectangleShape2D_31_2x50_4")
+
+[node name="CrossingPosts" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1149.6, 931.2)
+shape = SubResource("RectangleShape2D_62_4x24")
+
+[node name="CrossingLantern" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1216.8, 909.6)
+shape = SubResource("RectangleShape2D_28_8x24")
+
+[node name="RoadSignPost" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1171.2, 1323.6)
+shape = SubResource("RectangleShape2D_24x21_6")
+
+[node name="TrafficPole" type="CollisionShape2D" parent="Walls"]
+position = Vector2(716.4, 1347.6)
+shape = SubResource("RectangleShape2D_26_4x26_4")
+
+[node name="ShopBuilding" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1527.6, 972)
+shape = SubResource("RectangleShape2D_540x393_6")
+
+[node name="ShopPlanterLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1366.8, 1184.4)
+shape = SubResource("RectangleShape2D_136_8x31_2")
+
+[node name="ShopPlanterRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1688.4, 1184.4)
+shape = SubResource("RectangleShape2D_136_8x31_2")
+
+[node name="ShopPotLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1230, 1122)
+shape = SubResource("RectangleShape2D_55_2x98_4")
+
+[node name="ShopPotRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1826.4, 1122)
+shape = SubResource("RectangleShape2D_57_6x98_4")
+
+[node name="NorthTreesA" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2652, 135.6)
+shape = SubResource("RectangleShape2D_216x271_2")
+
+[node name="NorthHouseFenceTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3237.6, 105.6)
+shape = SubResource("RectangleShape2D_964_8x211_2")
+
+[node name="NorthHouseFenceLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2773.2, 432)
+shape = SubResource("RectangleShape2D_36x441_6")
+
+[node name="NorthHouseGarden" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2902.8, 393.6)
+shape = SubResource("RectangleShape2D_223_2x364_8")
+
+[node name="NorthHouseFenceBottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2934, 614.4)
+shape = SubResource("RectangleShape2D_324x76_8")
+
+[node name="NorthHouseFenceBottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3469.2, 614.4)
+shape = SubResource("RectangleShape2D_501_6x76_8")
+
+[node name="NorthHouseBushes" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3560.4, 554.4)
+shape = SubResource("RectangleShape2D_256_8x43_2")
+
+[node name="NorthHouseFrames" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3620.4, 333.6)
+shape = SubResource("RectangleShape2D_136_8x244_8")
+
+[node name="NorthHouseFenceRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3703.2, 393.6)
+shape = SubResource("RectangleShape2D_33_6x364_8")
+
+[node name="NorthTreesB" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3840, 138)
+shape = SubResource("RectangleShape2D_240x276")
+
+[node name="BrickHouseFenceLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3910.8, 464.4)
+shape = SubResource("RectangleShape2D_36x376_8")
+
+[node name="BrickHouseWoodsTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4261.2, 92.4)
+shape = SubResource("RectangleShape2D_602_4x184_8")
+
+[node name="BrickHouseWoods" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4681.2, 294)
+shape = SubResource("RectangleShape2D_237_6x588")
+
+[node name="BrickHouseTree" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4729.2, 700.8)
+shape = SubResource("RectangleShape2D_60x28_8")
+
+[node name="BrickHouseSign" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4485.6, 783.6)
+shape = SubResource("RectangleShape2D_100_8x31_2")
+
+[node name="BrickHouseThicket" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4689.6, 820.8)
+shape = SubResource("RectangleShape2D_220_8x144")
+
+[node name="BrickHouseFlower" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4598.4, 663.6)
+shape = SubResource("RectangleShape2D_38_4x31_2")
+
+[node name="BrickHouseEast" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4785.6, 668.4)
+shape = SubResource("RectangleShape2D_28_8x160_8")
+
+[node name="CottageFenceLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4150.8, 1100.4)
+shape = SubResource("RectangleShape2D_36x415_2")
+
+[node name="CottageFenceBottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4207.2, 1267.2)
+shape = SubResource("RectangleShape2D_120x81_6")
+
+[node name="CottageFenceBottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4591.2, 1267.2)
+shape = SubResource("RectangleShape2D_417_6x81_6")
+
+[node name="CottageGardenEast" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4730.4, 1059.6)
+shape = SubResource("RectangleShape2D_139_2x333_6")
+
+[node name="ParkHedgeTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3032.4, 922.8)
+shape = SubResource("RectangleShape2D_1576_8x84")
+
+[node name="ParkHedgeLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2278.8, 1106.4)
+shape = SubResource("RectangleShape2D_69_6x283_2")
+
+[node name="ParkHedgeRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3786, 1106.4)
+shape = SubResource("RectangleShape2D_69_6x283_2")
+
+[node name="ParkHedgeBottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2628, 1201.2)
+shape = SubResource("RectangleShape2D_628_8x93_6")
+
+[node name="ParkHedgeBottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3434.4, 1201.2)
+shape = SubResource("RectangleShape2D_633_6x93_6")
+
+[node name="ParkFlowersLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2383.2, 1054.8)
+shape = SubResource("RectangleShape2D_139_2x165_6")
+
+[node name="ParkFlowersMidLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2650.8, 1110)
+shape = SubResource("RectangleShape2D_132x74_4")
+
+[node name="ParkFlowersMidRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3399.6, 1110)
+shape = SubResource("RectangleShape2D_127_2x74_4")
+
+[node name="ParkFlowersRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3678, 1054.8)
+shape = SubResource("RectangleShape2D_146_4x165_6")
+
+[node name="ParkTreeA" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2522.4, 1046.4)
+shape = SubResource("RectangleShape2D_57_6x28_8")
+
+[node name="ParkTreeB" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2798.4, 1118.4)
+shape = SubResource("RectangleShape2D_57_6x28_8")
+
+[node name="ParkTreeC" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3048, 1046.4)
+shape = SubResource("RectangleShape2D_57_6x28_8")
+
+[node name="ParkTreeD" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3259.2, 1118.4)
+shape = SubResource("RectangleShape2D_57_6x28_8")
+
+[node name="ParkTreeE" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3520.8, 1046.4)
+shape = SubResource("RectangleShape2D_57_6x28_8")
+
+[node name="ParkLampLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2514, 1275.6)
+shape = SubResource("RectangleShape2D_40_8x55_2")
+
+[node name="ParkLampRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3542.4, 1275.6)
+shape = SubResource("RectangleShape2D_43_2x55_2")
+
+[node name="ParkBenchLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2653.2, 1273.2)
+shape = SubResource("RectangleShape2D_141_6x50_4")
+
+[node name="ParkBenchRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3402, 1273.2)
+shape = SubResource("RectangleShape2D_136_8x50_4")
+
+[node name="ParkBinA" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2336.4, 1275.6)
+shape = SubResource("RectangleShape2D_60x55_2")
+
+[node name="ParkBinB" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2421.6, 1275.6)
+shape = SubResource("RectangleShape2D_57_6x55_2")
+
+[node name="ParkBinC" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3652.8, 1275.6)
+shape = SubResource("RectangleShape2D_57_6x55_2")
+
+[node name="ParkBinD" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3727.2, 1275.6)
+shape = SubResource("RectangleShape2D_62_4x55_2")
+
+[node name="WestHouseFenceLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(730.8, 2026.8)
+shape = SubResource("RectangleShape2D_31_2x372")
+
+[node name="WestHouseFenceRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1254, 2026.8)
+shape = SubResource("RectangleShape2D_36x372")
+
+[node name="WestHouseFenceBottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(819.6, 2178)
+shape = SubResource("RectangleShape2D_146_4x69_6")
+
+[node name="WestHouseFenceBottomRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1131.6, 2178)
+shape = SubResource("RectangleShape2D_208_8x69_6")
+
+[node name="WestHouseFlowersLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(800.4, 2110.8)
+shape = SubResource("RectangleShape2D_108x64_8")
+
+[node name="WestHouseFlowersRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1160.4, 2110.8)
+shape = SubResource("RectangleShape2D_151_2x64_8")
+
+[node name="WestHousePot" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1191.6, 2019.6)
+shape = SubResource("RectangleShape2D_40_8x40_8")
+
+[node name="WestHouseTree" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1188, 1870.8)
+shape = SubResource("RectangleShape2D_43_2x26_4")
+
+[node name="CafeBuilding" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1490.4, 1851.6)
+shape = SubResource("RectangleShape2D_436_8x520_8")
+
+[node name="CafeTablesLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1370.4, 2157.6)
+shape = SubResource("RectangleShape2D_196_8x91_2")
+
+[node name="CafeTablesRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1671.6, 2157.6)
+shape = SubResource("RectangleShape2D_175_2x91_2")
+
+[node name="CafeBoard" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1826.4, 2146.8)
+shape = SubResource("RectangleShape2D_91_2x108")
+
+[node name="TimberFenceLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2104.8, 2092.8)
+shape = SubResource("RectangleShape2D_33_6x240")
+
+[node name="TimberFenceBottomLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2220, 2174.4)
+shape = SubResource("RectangleShape2D_196_8x76_8")
+
+[node name="TimberPlanter" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2212.8, 2042.4)
+shape = SubResource("RectangleShape2D_182_4x148_8")
+
+[node name="TimberPlot" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2727.6, 2193.6)
+shape = SubResource("RectangleShape2D_175_2x124_8")
+
+[node name="TimberSideYard" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2790, 1959.6)
+shape = SubResource("RectangleShape2D_50_4x343_2")
+
+[node name="TimberFenceRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2833.2, 2058)
+shape = SubResource("RectangleShape2D_36x540")
+
+[node name="TimberFenceBottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2629.2, 2292)
+shape = SubResource("RectangleShape2D_372x72")
+
+[node name="NavyHouseBackyard" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4658.4, 2394)
+shape = SubResource("RectangleShape2D_283_2x108")
+
+[node name="RedHouseMailbox" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3777.6, 2858.4)
+shape = SubResource("RectangleShape2D_28_8x24")
+
+[node name="NavyHouseMailbox" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4516.8, 2858.4)
+shape = SubResource("RectangleShape2D_28_8x24")
+
+[node name="SouthWoodsEdge" type="CollisionShape2D" parent="Walls"]
+position = Vector2(114, 2791.2)
+shape = SubResource("RectangleShape2D_228x177_6")
+
+[node name="MossWoods" type="CollisionShape2D" parent="Walls"]
+position = Vector2(74.4, 3240)
+shape = SubResource("RectangleShape2D_148_8x720")
+
+[node name="MossFlowersEast" type="CollisionShape2D" parent="Walls"]
+position = Vector2(775.2, 3184.8)
+shape = SubResource("RectangleShape2D_158_4x120")
+
+[node name="MossGardenSouth" type="CollisionShape2D" parent="Walls"]
+position = Vector2(554.4, 3489.6)
+shape = SubResource("RectangleShape2D_811_2x220_8")
+
+[node name="MossFenceLower" type="CollisionShape2D" parent="Walls"]
+position = Vector2(867.6, 3352.8)
+shape = SubResource("RectangleShape2D_26_4x52_8")
+
+[node name="MossHedgeUpper" type="CollisionShape2D" parent="Walls"]
+position = Vector2(920.4, 3082.8)
+shape = SubResource("RectangleShape2D_79_2x333_6")
+
+[node name="MossHedgeLower" type="CollisionShape2D" parent="Walls"]
+position = Vector2(920.4, 3369.6)
+shape = SubResource("RectangleShape2D_79_2x19_2")
+
+[node name="LaundryPoleLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(596.4, 3132)
+shape = SubResource("RectangleShape2D_21_6x24")
+
+[node name="LaundryPoleRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(801.6, 3112.8)
+shape = SubResource("RectangleShape2D_19_2x24")
+
+[node name="RiverTreeA" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1170, 2852.4)
+shape = SubResource("RectangleShape2D_60x31_2")
+
+[node name="RiverTreeB" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1724.4, 2852.4)
+shape = SubResource("RectangleShape2D_60x31_2")
+
+[node name="RiverTreeC" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2240.4, 2854.8)
+shape = SubResource("RectangleShape2D_60x31_2")
+
+[node name="RiverTreeD" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2749.2, 2852.4)
+shape = SubResource("RectangleShape2D_60x31_2")
+
+[node name="FlowerBoxA" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1382.4, 2895.6)
+shape = SubResource("RectangleShape2D_134_4x60")
+
+[node name="FlowerBoxB" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1562.4, 2895.6)
+shape = SubResource("RectangleShape2D_134_4x60")
+
+[node name="FlowerBoxC" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2402.4, 2895.6)
+shape = SubResource("RectangleShape2D_134_4x60")
+
+[node name="FlowerBoxD" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2584.8, 2895.6)
+shape = SubResource("RectangleShape2D_134_4x60")
+
+[node name="RiverRock" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2617.2, 2779.2)
+shape = SubResource("RectangleShape2D_36x24")
+
+[node name="SouthParkHedgeLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1360.8, 3411.6)
+shape = SubResource("RectangleShape2D_72x376_8")
+
+[node name="SouthParkHedgeCorner" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1424.4, 3280.8)
+shape = SubResource("RectangleShape2D_55_2x115_2")
+
+[node name="SouthParkCan" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1437.6, 3406.8)
+shape = SubResource("RectangleShape2D_57_6x84")
+
+[node name="SouthParkRecycle" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1615.2, 3289.2)
+shape = SubResource("RectangleShape2D_326_4x122_4")
+
+[node name="SouthParkLampA" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1830, 3325.2)
+shape = SubResource("RectangleShape2D_40_8x26_4")
+
+[node name="SouthParkFence" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2096.4, 3270)
+shape = SubResource("RectangleShape2D_444x84")
+
+[node name="SouthParkHedgeMid" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2989.2, 3267.6)
+shape = SubResource("RectangleShape2D_1341_6x88_8")
+
+[node name="SouthParkHedgeRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4448.4, 3267.6)
+shape = SubResource("RectangleShape2D_703_2x88_8")
+
+[node name="SouthParkBush" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2479.2, 3343.2)
+shape = SubResource("RectangleShape2D_120x62_4")
+
+[node name="SouthParkBenchA" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3006, 3342)
+shape = SubResource("RectangleShape2D_141_6x60")
+
+[node name="SouthParkBenchB" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3229.2, 3342)
+shape = SubResource("RectangleShape2D_141_6x60")
+
+[node name="SouthParkPost" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3116.4, 3338.4)
+shape = SubResource("RectangleShape2D_31_2x52_8")
+
+[node name="SouthParkTreeA" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2728.8, 3374.4)
+shape = SubResource("RectangleShape2D_62_4x33_6")
+
+[node name="SouthParkTreeB" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3501.6, 3374.4)
+shape = SubResource("RectangleShape2D_62_4x33_6")
+
+[node name="SouthParkTreeC" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4224, 3374.4)
+shape = SubResource("RectangleShape2D_62_4x33_6")
+
+[node name="SouthParkTreeD" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4526.4, 3583.2)
+shape = SubResource("RectangleShape2D_62_4x33_6")
+
+[node name="SouthParkTreeE" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4779.6, 3351.6)
+shape = SubResource("RectangleShape2D_40_8x79_2")
+
+[node name="SouthParkBushRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4644, 3340.8)
+shape = SubResource("RectangleShape2D_120x57_6")
+
+[node name="SouthParkLampB" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3700.8, 3325.2)
+shape = SubResource("RectangleShape2D_43_2x26_4")
+
+[node name="SouthParkLampC" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4060.8, 3325.2)
+shape = SubResource("RectangleShape2D_43_2x26_4")
+
+[node name="SouthParkPillarLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3615.6, 3495.6)
+shape = SubResource("RectangleShape2D_79_2x208_8")
+
+[node name="SouthParkPillarRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4146, 3495.6)
+shape = SubResource("RectangleShape2D_74_4x208_8")
+
+[node name="SouthParkSeatLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3694.8, 3528)
+shape = SubResource("RectangleShape2D_79_2x144")
+
+[node name="SouthParkSeatRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4065.6, 3528)
+shape = SubResource("RectangleShape2D_86_4x144")
+
+[node name="SouthParkTreeF" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1922.4, 3585.6)
+shape = SubResource("RectangleShape2D_57_6x28_8")
+
+[node name="SouthParkTreeG" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1519.2, 3576)
+shape = SubResource("RectangleShape2D_100_8x48")
+
+[node name="SouthParkThicket" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2493.6, 3537.6)
+shape = SubResource("RectangleShape2D_187_2x124_8")
+
+[node name="SouthParkTreeH" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4308, 3583.2)
+shape = SubResource("RectangleShape2D_96x33_6")
+
+[node name="SouthParkTreeI" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4728, 3564)
+shape = SubResource("RectangleShape2D_144x72")
+
+[node name="WallTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2400, -4.8)
+shape = SubResource("RectangleShape2D_4800x182_4")
+
+[node name="WallBottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2400, 3644.4)
+shape = SubResource("RectangleShape2D_4800x103_2")
+
+[node name="WallLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-44.4, 1800)
+shape = SubResource("RectangleShape2D_103_2x3600")
+
+[node name="WallRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(4844.4, 1800)
+shape = SubResource("RectangleShape2D_103_2x3600")
+
+[node name="WestBridgeRailUpper" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 1332, 568.8, 1332, 568.8, 1420.8, 513.6, 1420.8, 432, 1399.2, 352.8, 1389.6, 268.8, 1399.2, 182.4, 1420.8, 132, 1420.8, 132, 1389.6, 0, 1389.6)
+
+[node name="WestBridgeRailLower" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 1632, 132, 1632, 132, 1586.4, 182.4, 1586.4, 264, 1569.6, 352.8, 1562.4, 444, 1569.6, 520.8, 1586.4, 568.8, 1586.4, 568.8, 1680, 0, 1680)
+
+[node name="SouthCanalRight" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2126.4, 2407.2, 2155.2, 2328, 2836.8, 2328, 2841.6, 2407.2, 2892, 2431.2, 2940, 2414.4, 2940, 2702.4, 2126.4, 2702.4)
+
+[node name="NorthHouseBuilding" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3000, 211.2, 3552, 211.2, 3552, 396, 3477.6, 403.2, 3477.6, 424.8, 3379.2, 441.6, 3312, 441.6, 3307.2, 468, 3201.6, 468, 3201.6, 434.4, 3096, 434.4, 3096, 468, 3019.2, 468, 3019.2, 439.2, 2966.4, 439.2, 2966.4, 336, 2928, 336, 2928, 280.8, 3000, 280.8)
+
+[node name="BrickHouseBuilding" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3928.8, 108, 4456.8, 108, 4562.4, 184.8, 4562.4, 590.4, 4550.4, 628.8, 4360.8, 628.8, 4339.2, 590.4, 4339.2, 532.8, 4236, 532.8, 4236, 566.4, 4180.8, 566.4, 4180.8, 652.8, 3928.8, 652.8)
+
+[node name="CottageBuilding" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(4200, 808.8, 4660.8, 808.8, 4660.8, 1216.8, 4444.8, 1216.8, 4444.8, 1176, 4382.4, 1176, 4382.4, 1128, 4372.8, 1128, 4372.8, 1099.2, 4276.8, 1099.2, 4276.8, 1118.4, 4219.2, 1118.4, 4219.2, 1180.8, 4168.8, 1180.8, 4168.8, 892.8, 4200, 892.8)
+
+[node name="WestHouseBuilding" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(715.2, 1768.8, 780, 1768.8, 780, 1785.6, 948, 1656, 1034.4, 1723.2, 1034.4, 1689.6, 1094.4, 1689.6, 1094.4, 1768.8, 1272, 1768.8, 1272, 1840.8, 1123.2, 1840.8, 1123.2, 2035.2, 993.6, 2035.2, 993.6, 2001.6, 904.8, 2001.6, 904.8, 2035.2, 799.2, 2035.2, 799.2, 2059.2, 746.4, 2059.2, 746.4, 1840.8, 715.2, 1840.8)
+
+[node name="CafeSide" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(1708.8, 1718.4, 1788, 1711.2, 1836, 1804.8, 1876.8, 1804.8, 1903.2, 1948.8, 1903.2, 2068.8, 1872, 2092.8, 1708.8, 2092.8)
+
+[node name="TimberHouseBuilding" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(2088, 1720.8, 2200.8, 1720.8, 2200.8, 1687.2, 2371.2, 1560, 2452.8, 1622.4, 2452.8, 1608, 2510.4, 1608, 2510.4, 1656, 2548.8, 1656, 2587.2, 1641.6, 2700, 1651.2, 2755.2, 1680, 2772, 1720.8, 2851.2, 1720.8, 2851.2, 1788, 2784, 1828.8, 2784, 1948.8, 2764.8, 1958.4, 2764.8, 2104.8, 2640, 2104.8, 2640, 2083.2, 2553.6, 2083.2, 2553.6, 2097.6, 2510.4, 2097.6, 2510.4, 2114.4, 2452.8, 2114.4, 2452.8, 2028, 2419.2, 2028, 2419.2, 1992, 2328, 1992, 2328, 2020.8, 2212.8, 2020.8, 2196, 1972.8, 2088, 1972.8)
+
+[node name="PlazaGreenNW" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3340.8, 1663.2, 3772.8, 1663.2, 3782.4, 1708.8, 3849.6, 1713.6, 3842.4, 1747.2, 3744, 1780.8, 3660, 1836, 3600, 1884, 3568.8, 1927.2, 3340.8, 1927.2)
+
+[node name="PlazaGreenNE" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(4176, 1713.6, 4243.2, 1708.8, 4252.8, 1663.2, 4800, 1663.2, 4800, 1927.2, 4456.8, 1927.2, 4428, 1879.2, 4372.8, 1836, 4284, 1780.8, 4180.8, 1747.2)
+
+[node name="PlazaGreenSW" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3336, 2083.2, 3436.8, 2078.4, 3568.8, 2092.8, 3600, 2143.2, 3708, 2220, 3772.8, 2244, 3782.4, 2275.2, 3844.8, 2280, 3844.8, 2340, 3336, 2340)
+
+[node name="PlazaGreenSE" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(4178.4, 2280, 4238.4, 2275.2, 4248, 2244, 4320, 2220, 4416, 2143.2, 4447.2, 2095.2, 4800, 2088, 4800, 2340, 4178.4, 2340)
+
+[node name="PlazaBenchNW" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3600, 1843.2, 3708, 1737.6, 3748.8, 1764, 3744, 1804.8, 3657.6, 1884, 3607.2, 1884)
+
+[node name="PlazaBenchNE" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(4281.6, 1804.8, 4276.8, 1764, 4315.2, 1737.6, 4420.8, 1843.2, 4416, 1884, 4363.2, 1884)
+
+[node name="PlazaBenchSW" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3600, 2112, 3628.8, 2112, 3751.2, 2179.2, 3744, 2234.4, 3703.2, 2234.4, 3600, 2169.6)
+
+[node name="PlazaBenchSE" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(4411.2, 2112, 4420.8, 2150.4, 4320, 2234.4, 4279.2, 2224.8, 4272, 2179.2, 4382.4, 2112)
+
+[node name="PlazaFountain" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(4216.8, 1972.8, 4200, 2028, 4156.8, 2076, 4089.6, 2107.2, 4010.4, 2119.2, 3931.2, 2107.2, 3864, 2076, 3820.8, 2028, 3804, 1972.8, 3820.8, 1917.6, 3864, 1869.6, 3931.2, 1838.4, 4010.4, 1826.4, 4089.6, 1838.4, 4156.8, 1869.6, 4200, 1917.6)
+
+[node name="RedHouseBuilding" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3364.8, 2457.6, 3388.8, 2448, 3417.6, 2414.4, 3441.6, 2428.8, 3441.6, 2371.2, 3628.8, 2284.8, 3792, 2364, 3972, 2424, 3972, 2443.2, 4089.6, 2443.2, 4108.8, 2414.4, 4176, 2414.4, 4192.8, 2376, 4348.8, 2284.8, 4516.8, 2371.2, 4612.8, 2419.2, 4663.2, 2419.2, 4704, 2448, 4732.8, 2443.2, 4756.8, 2407.2, 4800, 2424, 4800, 2872.8, 4687.2, 2872.8, 4687.2, 2731.2, 4488, 2731.2, 4382.4, 2731.2, 4372.8, 2872.8, 3967.2, 2872.8, 3955.2, 2736, 3748.8, 2736, 3648, 2736, 3636, 2784, 3636, 2872.8, 3364.8, 2872.8)
+
+[node name="MossCottage" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(148.8, 2856, 199.2, 2856, 211.2, 2908.8, 331.2, 2784, 350.4, 2784, 444, 2856, 444, 2827.2, 494.4, 2827.2, 494.4, 2856, 880.8, 2856, 880.8, 3254.4, 854.4, 3254.4, 854.4, 2923.2, 528, 2923.2, 528, 3057.6, 499.2, 3062.4, 499.2, 3120, 571.2, 3120, 571.2, 3228, 396, 3228, 396, 3199.2, 288, 3199.2, 288, 3228, 148.8, 3228)
+
+[node name="SouthParkPlayground" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(3048, 3600, 3048, 3576, 3163.2, 3508.8, 3172.8, 3470.4, 3408, 3460.8, 3408, 3600)
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+script = ExtResource("5_props")
+
+[node name="WestShrub" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(542.4, 124.8)
+texture = ExtResource("3_map")
+texture_offset = Vector2(542.4, 124.8)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-31.2, -43.2, -16.8, -52.8, 0, -56.4, 19.2, -52.8, 31.2, -43.2, 36, -26.4, 28.8, -12, 14.4, -2.4, -2.4, 2.4, -21.6, -4.8, -33.6, -16.8, -37.2, -28.8)
+
+[node name="HospitalPillarLeft" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(1936.8, 633.6)
+texture = ExtResource("3_map")
+texture_offset = Vector2(1936.8, 633.6)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-15.6, -151.2, 14.4, -151.2, 14.4, -12, 7.2, 0, -7.2, 1.2, -15.6, -12)
+
+[node name="HospitalPillarRight" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(2186.4, 633.6)
+texture = ExtResource("3_map")
+texture_offset = Vector2(2186.4, 633.6)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-15.6, -151.2, 16.8, -151.2, 16.8, -12, 9.6, 0, -7.2, 1.2, -15.6, -12)
+
+[node name="BrickHouseTree" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(4716, 715.2)
+texture = ExtResource("3_map")
+texture_offset = Vector2(4716, 715.2)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(12.9, -277.2, 7.8, -276.9, -1.5, -271.2, -7.8, -270, -13.5, -266.7, -21, -258.9, -29.1, -256.5, -47.7, -241.5, -49.8, -237.3, -49.2, -228.6, -59.4, -217.5, -63.9, -206.4, -70.8, -198, -69.9, -185.7, -78.9, -172.5, -81.9, -161.4, -77.1, -141.9, -79.8, -120.6, -66, -97.8, -52.5, -85.2, -39, -80.4, -29.7, -80.7, -7.2, -70.8, -7.2, -21.3, -15.6, -2.4, 18, 0, 39.6, -2.4, 31.2, -21.3, 31.2, -71.1, 45, -76.5, 56.1, -77.7, 66.6, -81.6, 83.7, -90.9, 83.7, -222.6, 78.9, -230.1, 77.4, -236.1, 66.9, -248.4, 43.8, -261.6, 39, -266.1, 18, -276.9)
+
+[node name="BrickHouseSign" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(4488, 801.6)
+texture = ExtResource("3_map")
+texture_offset = Vector2(4488, 801.6)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-48, -111.6, 45.6, -111.6, 52.08, -103.2, 52.08, -24, 42, -21.6, 40.8, 0, 26.4, 0, 25.2, -21.6, -32.4, -21.6, -33.6, 0, -48, 0, -48, -21.6, -54.48, -26.4, -54.48, -103.2)
+
+[node name="CrossingPot" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(1219.2, 921.6)
+texture = ExtResource("3_map")
+texture_offset = Vector2(1219.2, 921.6)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-14.4, -67.2, 0, -72, 14.4, -64.8, 16.8, -43.2, 12, -28.8, 15.6, -16.8, 7.2, 0, -9.6, 0, -16.8, -16.8, -14.4, -31.2, -19.2, -48)
+
+[node name="CrossingPostA" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(1130.4, 943.2)
+texture = ExtResource("3_map")
+texture_offset = Vector2(1130.4, 943.2)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-9.6, -196.8, 9.6, -201.6, 14.4, -184.8, 12, -134.4, 8.4, -127.2, 8.4, -19.2, 12, -7.2, 4.8, 0, -9.6, 0, -15.6, -7.2, -9.6, -21.6, -9.6, -132, -13.2, -144, -13.2, -180)
+
+[node name="CrossingPostB" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(1185.6, 945.6)
+texture = ExtResource("3_map")
+texture_offset = Vector2(1185.6, 945.6)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-24, -208.8, -9.6, -208.8, -7.2, -182.4, 0, -182.4, 14.4, -186, 28.8, -180, 33.6, -165.6, 26.4, -151.2, 12, -147.6, -2.4, -153.6, -7.2, -160.8, -9.6, -151.2, -9.6, -24, -1.2, -9.6, -4.8, 1.2, -28.8, 1.2, -32.4, -9.6, -24, -24)
+
+[node name="ParkTreeA" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(2522.4, 1060.8)
+texture = ExtResource("3_map")
+texture_offset = Vector2(2522.4, 1060.8)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-1.2, -283.5, -16.8, -277.5, -30.3, -265.2, -46.5, -259.8, -65.7, -240, -65.4, -231, -72.6, -221.7, -76.2, -213.3, -85.5, -202.5, -86.7, -195.9, -84.9, -186.3, -92.1, -176.7, -91.5, -169.2, -94.8, -162, -96, -153.6, -90.3, -141, -93.3, -127.2, -92.7, -122.4, -86.1, -109.5, -76.2, -97.5, -64.5, -88.8, -38.4, -82.8, -28.8, -77.1, -21.6, -75, -21.6, -21.3, -30, -2.4, 6.3, 0, 30, -2.4, 21.6, -21.3, 21.6, -72.9, 43.8, -81.3, 51.9, -82.2, 65.1, -89.1, 73.8, -96.6, 79.2, -108.3, 87.6, -119.7, 89.1, -127.8, 92.4, -134.1, 91.2, -146.4, 94.8, -159.9, 93.3, -166.5, 88.5, -173.7, 84.6, -195.3, 79.8, -208.8, 75, -213.9, 57, -248.1, 50.4, -253.5, 45.9, -254.7, 31.5, -263.7, 21.9, -275.7, 15.3, -276.9, 9.3, -282)
+
+[node name="ParkTreeC" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(3048, 1060.8)
+texture = ExtResource("3_map")
+texture_offset = Vector2(3048, 1060.8)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-1.5, -280.8, -6.6, -280.5, -15.9, -274.8, -22.2, -273.6, -27.9, -270.3, -35.4, -262.5, -43.5, -260.1, -62.1, -245.1, -64.2, -240.9, -63.6, -232.2, -73.8, -221.1, -78.3, -210, -85.2, -201.6, -84.3, -189.3, -93.3, -176.1, -96.3, -165, -91.5, -145.5, -94.2, -124.2, -80.4, -101.4, -66.9, -88.8, -53.4, -84, -44.1, -84.3, -21.6, -74.4, -21.6, -21.3, -30, -2.4, 6.3, 0, 30, -2.4, 21.6, -21.3, 21.6, -76.2, 30.6, -80.1, 41.7, -81.3, 65.7, -91.5, 76.5, -99.3, 80.4, -103.8, 90.3, -125.4, 90.3, -141.9, 95.7, -155.7, 84.6, -186, 82.5, -201, 72.6, -223.5, 65.4, -231.9, 63, -239.7, 54.3, -250.5, 44.4, -257.7, 7.8, -278.4)
+
+[node name="ParkTreeE" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(3520.8, 1060.8)
+texture = ExtResource("3_map")
+texture_offset = Vector2(3520.8, 1060.8)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-0.3, -280.8, -24.6, -269.7, -55.5, -249.3, -62.4, -237.9, -62.4, -231.3, -81, -207, -81.3, -192, -93, -176.7, -96.3, -165, -91.5, -145.5, -94.5, -127.2, -91.5, -119.1, -81.9, -105.3, -72.6, -95.4, -59.7, -87, -40.5, -84, -21.6, -77.4, -21.6, -21.3, -30, -2.4, 6.3, 0, 30, -2.4, 21.6, -21.3, 21.6, -75.9, 59.7, -87, 72.9, -97.8, 83.4, -112.5, 86.1, -123.6, 95.4, -139.2, 95.4, -145.5, 93, -154.8, 93.6, -166.5, 90, -173.4, 90.3, -180, 86.1, -186, 83.7, -201.9, 77.4, -216.3, 70.2, -224.4, 68.7, -232.5, 60.9, -246.3, 52.2, -254.1, 30, -266.4, 12.9, -278.7)
+
+[node name="ParkTreeB" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(2796, 1132.8)
+texture = ExtResource("3_map")
+texture_offset = Vector2(2796, 1132.8)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-2.4, -275.4, -10.5, -274.5, -16.8, -271.8, -24.3, -263.7, -56.7, -251.4, -57, -246.9, -63, -238.5, -63.9, -228.3, -76.2, -210.9, -82.5, -193.2, -90.6, -180.9, -94.5, -168.6, -89.1, -143.1, -92.1, -124.8, -88.2, -118.2, -85.8, -107.4, -83.1, -102.9, -75.9, -99, -70.2, -93, -59.4, -89.4, -49.8, -82.8, -19.2, -73.5, -19.2, -21.3, -27.6, -2.4, 8.7, 0, 32.4, -2.4, 24, -21.3, 24, -71.7, 36.9, -77.7, 45, -77.7, 58.8, -84, 71.1, -91.5, 86.4, -108, 90.6, -119.7, 92.4, -147.3, 96.6, -171, 81.3, -195.3, 81.9, -204.9, 79.2, -212.1, 64.5, -231.6, 57.3, -251.1, 38.4, -261.6, 29.1, -263.7, 21.3, -270.3, 12, -274.8)
+
+[node name="ParkTreeD" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(3261.6, 1132.8)
+texture = ExtResource("3_map")
+texture_offset = Vector2(3261.6, 1132.8)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-9.3, -239.7, -21.9, -236.4, -30, -231.6, -43.8, -213.6, -53.4, -205.2, -60.3, -192.6, -66.3, -188.4, -76.2, -177.3, -76.5, -171.3, -71.7, -162.3, -73.2, -153.3, -79.2, -143.1, -78.9, -135, -75.6, -129, -80.1, -111, -72.6, -92.7, -65.7, -85.8, -59.1, -82.2, -30, -73.2, -21.6, -68.7, -21.6, -21.3, -30, -2.4, 3.6, 0, 25.2, -2.4, 16.8, -21.3, 16.8, -71.1, 21, -73.2, 29.4, -73.2, 60.9, -85.8, 67.8, -92.7, 77.4, -110.1, 78.6, -120.3, 76.2, -129, 76.8, -142.5, 72.9, -160.2, 72.9, -171, 57.6, -200.4, 44.7, -213.9, 35.1, -220.2, 27.3, -229.5, 18.3, -235.8, 7.8, -239.4)
+
+[node name="ParkLampLeft" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(2512.8, 1303.2)
+texture = ExtResource("3_map")
+texture_offset = Vector2(2512.8, 1303.2)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(0.48, -220.8, 12.48, -216, 22.08, -206.4, 22.8, -194.4, 17.28, -192, 16.08, -168, 10.08, -158.4, 9.36, -86.4, 12.96, -76.8, 16.56, -31.2, 23.28, -19.2, 23.28, 0, -22.32, 0, -22.32, -19.2, -15.6, -31.2, -12, -76.8, -8.4, -86.4, -9.12, -158.4, -15.12, -168, -16.32, -192, -21.84, -194.4, -21.12, -206.4, -11.52, -216)
+
+[node name="ParkLampRight" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(3542.4, 1303.2)
+texture = ExtResource("3_map")
+texture_offset = Vector2(3542.4, 1303.2)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-0.48, -220.8, 11.52, -216, 21.12, -206.4, 21.84, -194.4, 16.32, -192, 15.12, -168, 9.12, -158.4, 8.4, -86.4, 12, -76.8, 15.6, -31.2, 22.32, -19.2, 22.32, 0, -23.28, 0, -23.28, -19.2, -16.56, -31.2, -12.96, -76.8, -9.36, -86.4, -10.08, -158.4, -16.08, -168, -17.28, -192, -22.8, -194.4, -22.08, -206.4, -12.48, -216)
+
+[node name="RoadSign" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(1171.2, 1336.8)
+texture = ExtResource("3_map")
+texture_offset = Vector2(1171.2, 1336.8)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(1.2, -140.4, 14.4, -134.4, 21.6, -120, 16.8, -105.6, 7.2, -98.4, 7.2, -16.8, 14.4, -7.2, 12, 0, -12, 0, -13.2, -9.6, -8.4, -16.8, -8.4, -98.4, -15.6, -106.8, -19.2, -120, -12, -134.4)
+
+[node name="TrafficLightEast" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(1032, 1344)
+texture = ExtResource("3_map")
+texture_offset = Vector2(1032, 1344)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-66, -307.2, -55.2, -319.2, -31.2, -318, -2.4, -313.2, 26.4, -301.2, 45.6, -290.4, 57.6, -288, 64.8, -288, 64.8, -259.2, 56.4, -259.2, 56.4, -273.6, 36, -283.68, 16.8, -293.28, -2.4, -300.48, -31.2, -302.4, -31.2, -252, -40.8, -242.4, -57.6, -242.4, -66, -252)
+
+[node name="TrafficLightWest" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(768, 1360.8)
+texture = ExtResource("3_map")
+texture_offset = Vector2(768, 1360.8)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-60, -196.8, -56.4, -208.8, -40.8, -222, -14.4, -236.4, 12, -242.4, 57.6, -244.8, 64.8, -237.6, 61.2, -228, 61.2, -208.8, 52.8, -194.4, 36, -194.4, 30, -208.8, 30, -224.4, 12, -223.2, -12, -216, -31.2, -205.2, -42, -192, -42, -16.8, -37.2, -9.6, -40.8, 1.2, -61.2, 1.2, -63.6, -9.6, -60, -21.6)
+
+[node name="PlazaLampNW" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(3804, 1744.8)
+texture = ExtResource("3_map")
+texture_offset = Vector2(3804, 1744.8)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-0.72, -229.2, 8.88, -219.6, 11.28, -214.8, 35.28, -219.6, 49.68, -207.6, 54.48, -190.8, 49.68, -176.4, 44.88, -162, 36.48, -154.8, 25.68, -162, 18.48, -178.8, 16.08, -190.8, 9.6, -186, 9.36, -73.2, 16.08, -46.8, 22.08, -8.4, 18.48, 0, -19.92, 0, -23.52, -8.4, -17.52, -46.8, -10.8, -73.2, -11.04, -186, -17.52, -190.8, -19.92, -178.8, -27.12, -162, -37.92, -154.8, -46.32, -162, -51.12, -176.4, -55.92, -190.8, -51.12, -207.6, -36.72, -219.6, -12.72, -214.8, -10.32, -219.6)
+
+[node name="PlazaLampNE" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(4216.8, 1747.2)
+texture = ExtResource("3_map")
+texture_offset = Vector2(4216.8, 1747.2)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(0.96, -231.6, 10.56, -222, 12.96, -217.2, 36.96, -222, 51.36, -210, 56.16, -193.2, 51.36, -178.8, 46.56, -164.4, 38.16, -157.2, 27.36, -164.4, 20.16, -181.2, 17.76, -193.2, 11.28, -188.4, 11.04, -75.6, 17.76, -49.2, 23.76, -10.8, 20.16, 0, -18.24, 0, -21.84, -10.8, -15.84, -49.2, -9.12, -75.6, -9.36, -188.4, -15.84, -193.2, -18.24, -181.2, -25.44, -164.4, -36.24, -157.2, -44.64, -164.4, -49.44, -178.8, -54.24, -193.2, -49.44, -210, -35.04, -222, -11.04, -217.2, -8.64, -222)
+
+[node name="PlazaTreeNW" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(3501.6, 1788)
+texture = ExtResource("3_map")
+texture_offset = Vector2(3501.6, 1788)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-2.4, -238.8, -9.6, -234.6, -15.6, -228, -26.1, -222.3, -32.1, -210.6, -38.7, -203.1, -39.6, -191.7, -47.1, -179.7, -52.8, -160.5, -51.9, -145.2, -65.7, -116.1, -66.6, -103.8, -64.8, -96.9, -66.6, -78.3, -59.1, -61.2, -54.6, -56.4, -41.7, -49.5, -33.3, -47.1, -12, -35.1, -12, -21.3, -20.4, -2.4, 8.1, 0, 25.2, -2.4, 16.8, -21.3, 16.8, -36.6, 41.4, -46.5, 50.7, -54.3, 57.9, -64.5, 68.1, -88.8, 68.7, -94.8, 66, -120.6, 58.8, -133.8, 58.5, -156, 49.2, -170.7, 48.6, -178.8, 41.7, -191.7, 39.6, -200.1, 33.9, -210, 16.5, -232.5, 4.8, -238.8)
+
+[node name="PlazaTreeNEA" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(4516.8, 1788)
+texture = ExtResource("3_map")
+texture_offset = Vector2(4516.8, 1788)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-0.9, -236.4, -11.4, -231.6, -19.2, -222.6, -25.2, -219, -37.8, -199.8, -41.1, -188.4, -48.3, -181.2, -48, -165, -46.2, -158.7, -53.4, -150.3, -54, -141.6, -60.9, -129, -61.5, -119.4, -66, -104.1, -66.3, -86.7, -59.7, -67.8, -45.6, -51.6, -27.9, -41.4, -12, -35.7, -12, -21.3, -20.4, -2.4, 8.1, 0, 25.2, -2.4, 16.8, -21.3, 16.8, -38.4, 27.6, -41.4, 41.1, -51, 49.2, -54, 57.9, -63.3, 66, -82.5, 67.2, -94.8, 63.9, -117.6, 59.4, -127.5, 59.7, -133.8, 57, -141.6, 55.8, -155.4, 48.9, -167.4, 46.8, -182.4, 39.3, -192.6, 36.9, -201, 31.8, -206.4, 28.5, -215.4, 24.3, -218.1, 9.9, -234.3, 4.8, -236.4)
+
+[node name="PlazaTreeNEB" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(4699.2, 1836)
+texture = ExtResource("3_map")
+texture_offset = Vector2(4699.2, 1836)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-8.4, -284.4, -25.2, -275.1, -30.3, -270.3, -47.7, -263.1, -51.3, -257.1, -60.9, -248.7, -63.6, -234.6, -76.8, -216.9, -86.1, -188.7, -93.3, -174.9, -95.7, -163.8, -90, -147.6, -95.1, -124.8, -89.1, -114.9, -84.9, -112.2, -75.3, -100.5, -64.5, -94.8, -53.7, -92.1, -31.5, -82.8, -24, -77.1, -24, -21.3, -32.4, -2.4, 3.9, 0, 27.6, -2.4, 19.2, -21.3, 19.2, -77.7, 29.4, -83.7, 34.5, -83.7, 41.1, -86.4, 49.2, -92.7, 58.2, -91.8, 72.9, -100.2, 86.7, -117, 90.3, -127.8, 88.8, -137.4, 93.9, -152.1, 90.3, -182.4, 84.3, -191.7, 82.5, -203.4, 56.4, -252.9, 43.5, -262.5, 27, -270, 16.5, -280.2, 9.9, -282.6)
+
+[node name="WestHouseTree" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(1188, 1884)
+texture = ExtResource("3_map")
+texture_offset = Vector2(1188, 1884)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(1.8, -228.9, -15.9, -221.7, -20.4, -214.5, -33.6, -205.8, -37.5, -196.5, -46.8, -184.5, -44.4, -168.6, -57.6, -145.8, -58.8, -140.4, -54.3, -133.5, -53.1, -114.3, -46.8, -101.1, -40.8, -97.2, -30, -85.5, -21, -81, -14.4, -70.5, -14.4, -21.3, -22.8, -2.4, 5.7, 0, 22.8, -2.4, 14.4, -21.3, 14.4, -77.1, 19.2, -78.6, 25.8, -84.9, 34.2, -86.7, 45, -99.6, 54, -114, 54, -120.6, 56.7, -126.9, 57, -141.6, 54.6, -148.5, 54, -161.4, 42.6, -179.7, 42, -191.1, 36.6, -202.5, 21.9, -215.1, 19.2, -220.2, 13.8, -222.3, 6.9, -228.3)
+
+[node name="FountainSpray" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(4012.8, 1975.2)
+texture = ExtResource("3_map")
+texture_offset = Vector2(4012.8, 1975.2)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-67.2, -134.4, -52.8, -170.4, -40.8, -194.4, -28.8, -206.4, -19.2, -216, -9.6, -208.8, -2.4, -220.8, 7.2, -211.2, 19.2, -220.8, 28.8, -208.8, 43.2, -194.4, 55.2, -170.4, 67.2, -134.4)
+
+[node name="WestHousePot" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(1192.8, 2044.8)
+texture = ExtResource("3_map")
+texture_offset = Vector2(1192.8, 2044.8)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-24, -52.8, -12, -62.4, 0, -62.4, 7.2, -72, 16.8, -69.6, 19.2, -57.6, 24, -45.6, 24, -33.6, 19.2, -21.6, 21.6, -9.6, 14.4, 0, -14.4, 0, -21.6, -9.6, -19.2, -21.6, -25.2, -33.6)
+
+[node name="PlazaTreeSW" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(3492, 2251.2)
+texture = ExtResource("3_map")
+texture_offset = Vector2(3492, 2251.2)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-0.9, -234.6, -17.4, -225.6, -23.7, -216, -29.7, -211.2, -36.6, -199.8, -37.5, -188.7, -46.5, -177.6, -49.2, -170.4, -50.4, -150.3, -63.3, -129.3, -64.5, -121.5, -62.4, -109.5, -67.2, -87.3, -57, -69.6, -54.6, -60.6, -47.4, -50.7, -32.7, -41.4, -21.9, -39.6, -9.6, -33, -9.6, -21.3, -18, -2.4, 10.5, 0, 27.6, -2.4, 19.2, -21.3, 19.2, -36, 27, -39.6, 37.5, -41.4, 54, -54.6, 66.6, -73.8, 68.7, -103.5, 57.9, -133.8, 58.8, -143.7, 56.1, -158.1, 49.5, -173.1, 42.9, -182.7, 41.1, -194.7, 31.8, -204.9, 25.5, -221.1, 21.6, -222.9, 15.9, -229.5, 11.4, -230.7, 7.2, -234.3)
+
+[node name="PlazaTreeSEA" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(4521.6, 2256)
+texture = ExtResource("3_map")
+texture_offset = Vector2(4521.6, 2256)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-3.3, -239.4, -13.2, -234.3, -18.6, -227.7, -26.7, -222.6, -30.9, -216, -32.1, -207.9, -40.8, -196.2, -43.2, -186.3, -51.6, -172.8, -51.3, -159, -61.2, -138.3, -58.5, -125.7, -65.7, -102.3, -66, -86.7, -58.8, -67.5, -53.1, -58.5, -33.9, -46.2, -23.4, -44.4, -19.2, -42, -19.2, -21.3, -27.6, -2.4, 3.6, 0, 22.8, -2.4, 14.4, -21.3, 14.4, -41.7, 40.2, -52.2, 45.3, -55.8, 51.6, -66.3, 56.7, -70.5, 61.2, -79.5, 63.6, -90.6, 64.5, -115.5, 60.9, -126.3, 61.2, -138.3, 57.3, -147.3, 57, -153.6, 39, -194.4, 38.7, -201.6, 27.6, -213.9, 24.3, -222.9, 19.8, -225.9, 13.2, -234.3, 4.5, -239.1)
+
+[node name="PlazaTreeSEB" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(4699.2, 2292)
+texture = ExtResource("3_map")
+texture_offset = Vector2(4699.2, 2292)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-1.5, -282.3, -20.1, -276.6, -30.3, -267.6, -36.9, -266.4, -45, -261.9, -57.3, -250.8, -60.9, -236.7, -73.8, -222.9, -79.8, -208.8, -84.3, -203.7, -86.7, -190.8, -95.7, -174, -95.7, -158.7, -91.2, -146.1, -94.5, -123.3, -82.5, -104.4, -56.7, -87.3, -38.1, -84.9, -24, -78.3, -24, -21.3, -32.4, -2.4, 3.9, 0, 27.6, -2.4, 19.2, -21.3, 19.2, -76.8, 68.1, -95.1, 77.1, -104.4, 90.6, -125.4, 90, -136.2, 93.6, -148.5, 92.4, -155.7, 93.6, -163.8, 91.8, -174.6, 84, -190.2, 83.1, -202.5, 78.3, -208.2, 72, -223.2, 64.2, -234.6, 59.4, -248.7, 41.4, -262.5, 27.6, -268.5, 10.5, -279.9)
+
+[node name="PlazaLampSW" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(3804, 2318.4)
+texture = ExtResource("3_map")
+texture_offset = Vector2(3804, 2318.4)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-0.72, -220.8, 11.28, -216, 20.88, -206.4, 21.6, -194.4, 16.08, -192, 14.88, -168, 8.88, -158.4, 8.16, -86.4, 11.76, -76.8, 15.36, -31.2, 22.08, -19.2, 22.08, 0, -23.52, 0, -23.52, -19.2, -16.8, -31.2, -13.2, -76.8, -9.6, -86.4, -10.32, -158.4, -16.32, -168, -17.52, -192, -23.04, -194.4, -22.32, -206.4, -12.72, -216)
+
+[node name="PlazaLampSE" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(4216.8, 2318.4)
+texture = ExtResource("3_map")
+texture_offset = Vector2(4216.8, 2318.4)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(0.96, -220.8, 12.96, -216, 22.56, -206.4, 23.28, -194.4, 17.76, -192, 16.56, -168, 10.56, -158.4, 9.84, -86.4, 13.44, -76.8, 17.04, -31.2, 23.76, -19.2, 23.76, 0, -21.84, 0, -21.84, -19.2, -15.12, -31.2, -11.52, -76.8, -7.92, -86.4, -8.64, -158.4, -14.64, -168, -15.84, -192, -21.36, -194.4, -20.64, -206.4, -11.04, -216)
+
+[node name="RiverTreeA" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(1164, 2868)
+texture = ExtResource("3_map")
+texture_offset = Vector2(1164, 2868)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-2.4, -285.9, -10.8, -283.8, -28.5, -271.5, -43.5, -264.3, -54.9, -254.1, -58.5, -244.2, -62.7, -239.7, -63.9, -233.1, -78.9, -212.7, -82.5, -198, -93.6, -178.2, -95.7, -169.8, -88.8, -151.5, -91.5, -138.9, -91.5, -124.8, -84.6, -112.2, -73.8, -105.6, -62.7, -95.1, -55.8, -91.8, -40.5, -89.4, -35.1, -84.9, -25.5, -81.3, -16.8, -82.5, -16.8, -21.3, -25.2, -2.4, 11.1, 0, 34.8, -2.4, 26.4, -21.3, 26.4, -80.1, 45.9, -87.6, 54.6, -94.5, 65.7, -97.5, 71.1, -102.3, 78.3, -105.3, 87.3, -116.4, 93.6, -134.7, 91.2, -144.9, 94.5, -154.5, 96.3, -172.2, 95.4, -182.4, 87.9, -194.7, 85.5, -206.7, 80.7, -212.4, 75, -225.9, 57.3, -255.9, 33.9, -273, 27.6, -275.1, 15.6, -283.8, 10.8, -285.6)
+
+[node name="RiverTreeB" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(1723.2, 2868)
+texture = ExtResource("3_map")
+texture_offset = Vector2(1723.2, 2868)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-4.8, -285.9, -16.2, -280.5, -19.2, -276.6, -30.3, -270.3, -39.6, -267.6, -50.7, -260.7, -60, -247.8, -61.8, -237, -76.8, -216.9, -79.5, -197.1, -88.8, -185.7, -93, -174, -91.8, -158.1, -87.6, -149.4, -90.3, -127.8, -86.7, -117, -82.2, -110.4, -71.7, -105, -53.7, -92.1, -34.8, -88.8, -21.6, -80.4, -21.6, -21.3, -30, -2.4, 6.3, 0, 30, -2.4, 21.6, -21.3, 21.6, -79.8, 38.4, -83.7, 59.1, -96, 70.5, -99.9, 83.4, -109.5, 91.5, -126.3, 90, -136.8, 93.9, -146.1, 93, -165.9, 94.2, -175.8, 90.3, -182.4, 90, -192.3, 83.4, -204.9, 79.2, -218.7, 72, -229.5, 68.1, -242.4, 61.8, -249.6, 59.1, -256.2, 42.9, -267.9, 28.2, -273.9, 16.8, -282.9, 8.4, -285.6)
+
+[node name="RiverTreeD" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(2748, 2868)
+texture = ExtResource("3_map")
+texture_offset = Vector2(2748, 2868)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-4.8, -285.9, -16.2, -280.5, -30.3, -270.3, -45.9, -264.3, -56.4, -252.9, -57.9, -245.4, -65.7, -236.4, -67.5, -225.9, -78.9, -211.2, -82.5, -194.7, -90.3, -182.7, -93.9, -170.4, -92.7, -162.6, -88.5, -152.4, -91.5, -144, -91.8, -128.1, -90.6, -123, -84.6, -113.7, -64.2, -96.3, -57.3, -94.5, -44.4, -86.7, -27.3, -84.6, -21.6, -80.4, -21.6, -21.3, -30, -2.4, 6.3, 0, 30, -2.4, 21.6, -21.3, 21.6, -75.3, 30.6, -84, 36.6, -86.4, 44.4, -86.7, 56.1, -93.9, 70.5, -99.9, 76.5, -104.1, 84, -112.8, 92.4, -135, 95.7, -175.5, 84.9, -198, 84.3, -208.2, 81.6, -216.3, 73.5, -230.1, 69.9, -232.5, 67.8, -237.9, 68.1, -242.4, 59.1, -256.2, 43.5, -269.1, 30.9, -271.5, 13.8, -285)
+
+[node name="RiverTreeW" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(129.6, 2868)
+texture = ExtResource("3_map")
+texture_offset = Vector2(129.6, 2868)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-10.8, -284.4, -25.8, -276.3, -30.9, -271.5, -45.6, -265.2, -53.4, -259.2, -58.8, -250.5, -63.9, -235.5, -76.5, -221.7, -81.3, -212.7, -82.2, -201.3, -92.4, -184.2, -96, -165.6, -89.1, -150.3, -93.3, -130.5, -91.8, -123, -87.6, -116.7, -76.5, -104.7, -55.8, -94.2, -44.7, -92.1, -19.2, -79.2, -19.2, -21.3, -27.6, -2.4, 8.7, 0, 32.4, -2.4, 24, -21.3, 24, -79.2, 56.1, -94.5, 63.6, -96.3, 85.8, -111.9, 88.8, -118.5, 89.1, -132.6, 93.9, -141.9, 92.4, -150.6, 94.2, -168, 90.9, -182.7, 83.4, -197.7, 84.6, -207, 82.2, -215.7, 77.4, -223.2, 72, -227.4, 67.5, -242.1, 61.2, -249, 58.8, -255.3, 41.1, -269.1, 34.8, -270, 24, -275.4, 15.3, -283.5, 10.5, -285.3)
+
+[node name="RiverTreeC" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(2236.8, 2870.4)
+texture = ExtResource("3_map")
+texture_offset = Vector2(2236.8, 2870.4)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-7.8, -287.7, -18, -282.9, -31.5, -272.7, -41.4, -269.7, -54.3, -260.4, -59.7, -247.8, -67.5, -237.9, -68.4, -231.3, -72.6, -223.2, -81.3, -212.7, -84.3, -197.7, -94.5, -181.8, -96, -175.8, -94.5, -164.1, -88.8, -153.9, -93.6, -133.5, -91.8, -123, -87.6, -116.7, -75.6, -105.9, -58.8, -96.3, -47.7, -93.9, -24.6, -83.4, -19.2, -83.7, -19.2, -21.3, -27.6, -2.4, 8.7, 0, 32.4, -2.4, 24, -21.3, 24, -85.2, 26.7, -84.3, 39, -88.8, 43.5, -88.8, 72, -103.5, 81.3, -111.3, 90, -122.7, 91.2, -143.7, 94.8, -153, 96.3, -164.4, 92.7, -185.1, 86.4, -197.1, 87.3, -207.6, 86.1, -212.7, 76.2, -222.6, 68.7, -235.5, 66.9, -244.8, 54, -261, 39.3, -271.5, 30.3, -275.1, 13.2, -286.2, 7.5, -288.3)
+
+[node name="RedHouseMailbox" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(3777.6, 2872.8)
+texture = ExtResource("3_map")
+texture_offset = Vector2(3777.6, 2872.8)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-19.2, -74.4, -13.2, -88.8, -2.4, -94.8, 9.6, -88.8, 16.8, -74.4, 16.8, -43.2, 8.4, -36, 8.4, 0, -9.6, 0, -9.6, -36, -19.2, -43.2)
+
+[node name="NavyHouseMailbox" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(4516.8, 2872.8)
+texture = ExtResource("3_map")
+texture_offset = Vector2(4516.8, 2872.8)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-21.6, -69.6, -14.4, -87.6, -2.4, -94.8, 9.6, -91.2, 20.4, -74.4, 20.4, -43.2, 8.4, -37.2, 8.4, -1.2, -9.6, -1.2, -9.6, -37.2, -21.6, -43.2)
+
+[node name="FlowerBoxA" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(1380, 2928)
+texture = ExtResource("3_map")
+texture_offset = Vector2(1380, 2928)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-68.4, -72, -58.8, -88.8, -39.6, -93.6, 42, -93.6, 58.8, -84, 68.4, -69.6, 68.4, 0, -68.4, 0)
+
+[node name="FlowerBoxB" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(1564.8, 2928)
+texture = ExtResource("3_map")
+texture_offset = Vector2(1564.8, 2928)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-69.6, -72, -60, -88.8, -40.8, -93.6, 40.8, -93.6, 57.6, -84, 67.2, -69.6, 67.2, 0, -69.6, 0)
+
+[node name="FlowerBoxC" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(2402.4, 2928)
+texture = ExtResource("3_map")
+texture_offset = Vector2(2402.4, 2928)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-68.4, -72, -58.8, -88.8, -39.6, -93.6, 42, -93.6, 58.8, -84, 68.4, -69.6, 68.4, 0, -68.4, 0)
+
+[node name="FlowerBoxD" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(2584.8, 2928)
+texture = ExtResource("3_map")
+texture_offset = Vector2(2584.8, 2928)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-68.4, -72, -58.8, -88.8, -39.6, -93.6, 42, -93.6, 58.8, -84, 68.4, -69.6, 68.4, 0, -68.4, 0)
+
+[node name="Laundry" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(698.4, 3144)
+texture = ExtResource("3_map")
+texture_offset = Vector2(698.4, 3144)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-111.6, -141.6, -94.8, -141.6, -93.6, -129.6, -69.6, -117.6, -38.4, -108, -2.4, -103.2, 33.6, -106.8, 64.8, -115.2, 94.8, -126, 96, -134.4, 111.6, -134.4, 112.8, -2.4, 96, -2.4, 94.8, -115.2, 79.2, -109.2, 79.2, -62.4, 69.6, -50.4, 50.4, -50.4, 42, -62.4, 42, -100.8, 24, -97.2, 22.8, -62.4, 14.4, -57.6, -9.6, -57.6, -15.6, -64.8, -15.6, -94.8, -37.2, -99.6, -37.2, -69.6, -48, -57.6, -69.6, -57.6, -78, -69.6, -76.8, -111.6, -93.6, -120, -93.6, 0, -111.6, 0)
+
+[node name="SouthParkLampA" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(1828.8, 3338.4)
+texture = ExtResource("3_map")
+texture_offset = Vector2(1828.8, 3338.4)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(0.72, -232.8, 12.72, -228, 22.32, -218.4, 23.04, -206.4, 17.52, -204, 16.32, -180, 10.32, -170.4, 9.6, -86.4, 13.2, -76.8, 16.8, -31.2, 23.52, -19.2, 23.52, 0, -22.08, 0, -22.08, -19.2, -15.36, -31.2, -11.76, -76.8, -8.16, -86.4, -8.88, -170.4, -14.88, -180, -16.08, -204, -21.6, -206.4, -20.88, -218.4, -11.28, -228)
+
+[node name="SouthParkLampB" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(3700.8, 3338.4)
+texture = ExtResource("3_map")
+texture_offset = Vector2(3700.8, 3338.4)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-0.96, -232.8, 11.04, -228, 20.64, -218.4, 21.36, -206.4, 15.84, -204, 14.64, -180, 8.64, -170.4, 7.92, -86.4, 11.52, -76.8, 15.12, -31.2, 21.84, -19.2, 21.84, 0, -23.76, 0, -23.76, -19.2, -17.04, -31.2, -13.44, -76.8, -9.84, -86.4, -10.56, -170.4, -16.56, -180, -17.76, -204, -23.28, -206.4, -22.56, -218.4, -12.96, -228)
+
+[node name="SouthParkLampC" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(4058.4, 3342)
+texture = ExtResource("3_map")
+texture_offset = Vector2(4058.4, 3342)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-0.96, -237.6, 11.04, -232.8, 20.64, -223.2, 21.36, -211.2, 15.84, -208.8, 14.64, -184.8, 8.64, -175.2, 7.92, -86.4, 11.52, -76.8, 15.12, -31.2, 21.84, -19.2, 21.84, 0, -23.76, 0, -23.76, -19.2, -17.04, -31.2, -13.44, -76.8, -9.84, -86.4, -10.56, -175.2, -16.56, -184.8, -17.76, -208.8, -23.28, -211.2, -22.56, -223.2, -12.96, -232.8)
+
+[node name="SouthParkTreeA" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(2728.8, 3391.2)
+texture = ExtResource("3_map")
+texture_offset = Vector2(2728.8, 3391.2)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-4.5, -281.1, -23.4, -271.5, -28.5, -266.4, -46.8, -258.6, -59.1, -248.4, -72.3, -218.4, -77.7, -213.6, -79.8, -207.3, -88.2, -198.9, -88.8, -195.3, -85.8, -188.4, -86.1, -185.1, -91.5, -177, -95.7, -164.4, -91.5, -142.8, -95.4, -127.5, -88.8, -109.5, -79.2, -101.1, -65.4, -94.2, -58.8, -86.4, -47.1, -84.9, -34.2, -78.3, -21.6, -74.7, -21.6, -21.3, -30, -2.4, 6.3, 0, 30, -2.4, 21.6, -21.3, 21.6, -75.6, 29.4, -74.7, 51, -84.6, 63.6, -88.2, 84.9, -106.5, 95.1, -135.3, 91.5, -149.4, 93.3, -160.8, 92.7, -171.9, 84, -184.5, 83.7, -195.9, 77.4, -210.9, 77.4, -214.8, 67.8, -228.3, 58.8, -247.2, 51.9, -254.7, 16.8, -275.1, 6, -279.6)
+
+[node name="SouthParkTreeB" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(3499.2, 3391.2)
+texture = ExtResource("3_map")
+texture_offset = Vector2(3499.2, 3391.2)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(0.9, -279.9, -14.7, -276.3, -23.4, -271.5, -28.5, -266.4, -45.3, -258, -58.2, -247.5, -68.1, -222.9, -75.3, -215.4, -79.2, -204.3, -81.9, -201.3, -83.1, -188.1, -91.5, -173.4, -95.7, -162.3, -87.6, -144, -92.4, -125.1, -90.3, -117.6, -82.2, -104.7, -68.1, -96.9, -57.3, -87, -50.4, -85.5, -40.8, -79.8, -19.2, -79.2, -19.2, -21.3, -27.6, -2.4, 8.7, 0, 32.4, -2.4, 24, -21.3, 24, -76.5, 36, -77.1, 57.6, -87.3, 76.2, -98.4, 83.7, -107.4, 93.6, -127.5, 92.4, -144.3, 94.2, -172.2, 86.4, -187.8, 81.6, -208.2, 69, -226.5, 64.2, -242.1, 51.9, -254.7, 43.8, -260.1, 30, -266.1, 15.6, -275.7, 6, -279.6)
+
+[node name="SouthParkTreeC" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(4221.6, 3391.2)
+texture = ExtResource("3_map")
+texture_offset = Vector2(4221.6, 3391.2)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-4.5, -281.1, -23.4, -271.5, -28.5, -266.4, -46.8, -258.6, -59.1, -248.4, -72.3, -218.4, -77.7, -213.6, -79.8, -207.3, -88.2, -198.9, -88.8, -195.3, -85.8, -188.4, -86.1, -185.1, -91.5, -177, -95.7, -164.4, -91.5, -142.8, -95.4, -127.5, -88.8, -109.5, -79.2, -101.1, -65.4, -94.2, -58.8, -86.4, -46.2, -84.6, -24.6, -74.7, -19.2, -75.6, -19.2, -21.3, -27.6, -2.4, 8.7, 0, 32.4, -2.4, 24, -21.3, 24, -75.3, 29.4, -74.7, 51, -84.6, 63.6, -88.2, 84.9, -106.5, 95.1, -135.3, 91.5, -149.4, 93.3, -160.8, 92.7, -171.9, 84, -184.5, 83.7, -195.9, 77.4, -210.9, 77.4, -214.8, 67.8, -228.3, 58.8, -247.2, 51.9, -254.7, 16.8, -275.1, 6, -279.6)
+
+[node name="SouthParkTreeE" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(4744.8, 3391.2)
+texture = ExtResource("3_map")
+texture_offset = Vector2(4744.8, 3391.2)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(41.7, -276.9, 33.3, -276.3, 16.2, -264.9, -0.3, -257.1, -8.1, -251.7, -21, -237.3, -23.1, -227.7, -22.5, -222.9, -31.8, -214.5, -33.6, -206.1, -38.4, -200.4, -40.8, -187.8, -52.5, -163.5, -52.8, -157.8, -46.8, -144, -52.5, -120.3, -45.3, -105.3, -32.1, -91.5, -18, -84.6, -2.1, -82.8, 21.6, -71.4, 21.6, -21.3, 13.2, -2.4, 49.5, 0, 54.9, -0.6, 54.9, -274.5)
+
+[node name="MossTree" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(124.8, 3456)
+texture = ExtResource("3_map")
+texture_offset = Vector2(124.8, 3456)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(0.9, -273.6, -7.5, -273, -14.7, -270, -25.2, -261.3, -30.9, -259.2, -48.9, -246.9, -58.5, -238.2, -60.6, -231.3, -66, -224.7, -72.6, -209.7, -78.9, -201.6, -83.7, -189, -83.4, -180, -90.9, -166.2, -93.9, -154.8, -92.4, -146.1, -88.8, -138.9, -90.3, -125.7, -88.2, -119.4, -87.9, -107.4, -78.6, -93, -51.3, -78, -31.2, -75.6, -19.2, -66.6, -19.2, -21.3, -27.6, -2.4, 8.7, 0, 32.4, -2.4, 24, -21.3, 24, -65.1, 32.4, -71.1, 48, -78, 58.5, -79.8, 71.1, -85.2, 78.9, -92.1, 83.7, -98.7, 87.3, -113.4, 96.3, -133.2, 96.3, -149.4, 94.5, -156, 95.4, -163.8, 88.5, -176.7, 88.8, -193.5, 75.3, -220.2, 69.6, -225.9, 67.5, -233.4, 50.1, -251.1, 38.1, -256.5, 31.5, -257.4, 21.3, -265.5)
+
+[node name="SouthParkTreeD" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(4524, 3600)
+texture = ExtResource("3_map")
+texture_offset = Vector2(4524, 3600)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(2.7, -273.9, -11.4, -273, -20.1, -265.2, -41.4, -255.3, -54.3, -246, -62.7, -227.7, -72.6, -215.4, -78.6, -201.3, -83.4, -195.6, -83.1, -183, -93.3, -166.8, -90, -150.3, -91.5, -140.1, -90.6, -115.5, -84.3, -104.7, -67.2, -89.1, -49.8, -84, -21.9, -68.4, -15.3, -66.9, -8.1, -68.7, 14.4, -67.5, 23.4, -69, 51, -81.9, 68.4, -87.6, 80.4, -97.8, 88.8, -109.2, 93, -119.4, 91.2, -132.9, 95.4, -145.8, 91.8, -156.6, 92.7, -170.4, 84.3, -186.6, 85.2, -195.6, 83.7, -200.7, 77.4, -208.8, 67.8, -229.5, 52.8, -247.5, 27.6, -263.1, 9.3, -272.4)
+
+[node name="SouthParkTreeF" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(1924.8, 3600)
+texture = ExtResource("3_map")
+texture_offset = Vector2(1924.8, 3600)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-3.6, -217.2, -12.9, -213.9, -24, -203.7, -43.5, -195.3, -58.8, -179.4, -61.8, -169.8, -71.4, -158.1, -77.1, -144.6, -83.7, -137.1, -82.8, -125.4, -89.1, -115.5, -88.8, -111.6, -95.7, -89.7, -90.3, -77.1, -92.1, -63, -90, -52.5, -80.4, -39, -69.6, -33.9, -61.2, -26.7, -42.9, -22.2, -30.6, -16.8, -21.3, -9.6, -17.7, -9, -10.5, -12.3, 7.2, -13.2, 22.2, -8.1, 35.1, -12, 57, -25.5, 68.7, -29.1, 75.3, -33.3, 88.2, -46.5, 90.9, -50.7, 93, -60.3, 92.7, -80.1, 96.3, -101.4, 93, -111.9, 90.3, -115.2, 90.3, -118.8, 84, -127.5, 83.7, -137.4, 79.2, -151.5, 70.2, -159.6, 65.4, -176.1, 57.3, -186.9, 33.3, -201.9, 24.6, -204.9, 19.5, -210.9, 6.6, -215.7)
+
+[node name="SouthParkTreeG" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(1514.4, 3600)
+texture = ExtResource("3_map")
+texture_offset = Vector2(1514.4, 3600)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-55.8, -125.4, -61.5, -114.6, -62.7, -105.3, -73.8, -91.8, -83.4, -72, -86.1, -62.4, -90.6, -56.1, -95.4, -38.7, -92.4, -24.6, -92.1, -0.3, 90.3, -0.3, 91.2, -7.8, 95.1, -17.1, 91.8, -25.5, 94.2, -35.1, 92.4, -43.2, 85.8, -55.5, 85.2, -60, 81, -64.5, 81.9, -74.1, 77.4, -88.2, 66.3, -104.4, 63.6, -114, 60, -120, 50.7, -129.6, 34.8, -136.8, 24.6, -146.4, 12.3, -153, -1.2, -154.8, -18, -150.9, -30.9, -139.5, -46.8, -134.1)
+
+[node name="SouthParkTreeH" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(4312.8, 3600)
+texture = ExtResource("3_map")
+texture_offset = Vector2(4312.8, 3600)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(-93.3, -14.4, -90.6, -0.3, 90.3, -0.3, 90.3, -6, 93.3, -12.9, 87.9, -27.6, 87.9, -38.1, 82.8, -46.8, 76.8, -68.4, 72.9, -72.9, 64.2, -90, 63.3, -97.2, 43.8, -113.7, 29.7, -119.1, 24.6, -123.9, 3.6, -134.7, -9.9, -131.4, -43.2, -112.5, -46.8, -106.5, -56.4, -98.4, -60.3, -90.9, -63, -79.5, -74.4, -67.2)
+
+[node name="SouthParkTreeI" type="Polygon2D" parent="Props"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_map")
+position = Vector2(4716, 3600)
+texture = ExtResource("3_map")
+texture_offset = Vector2(4716, 3600)
+texture_scale = Vector2(0.833333, 0.833333)
+polygon = PackedVector2Array(6.3, -206.1, 0.3, -201.3, -32.7, -185.7, -51.9, -165.3, -54.6, -159.6, -54.3, -153, -58.5, -144.9, -61.2, -142.8, -63.3, -137.4, -71.4, -129.9, -74.4, -108.6, -83.4, -95.1, -79.8, -82.2, -81.3, -53.4, -78, -47.1, -68.7, -40.5, -54, -24, -36.6, -16.5, -25.2, -9, -4.5, -1.5, 13.2, -5.1, 27.9, -0.3, 41.7, -0.3, 54, -7.2, 68.7, -9.9, 83.7, -21, 83.7, -144.6, 77.4, -148.2, 75.6, -154.5, 70.8, -161.1, 71.1, -165.3, 56.7, -182.4, 32.7, -192.6, 13.2, -206.1)
+
+[node name="Crowd" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="HospitalBench" type="Node2D" parent="Crowd"]
+position = Vector2(1780.8, 662.4)
+script = ExtResource("6_figure")
+sprite_sheet = ExtResource("sheet_npc_fern")
+
+[node name="ShopFront" type="Node2D" parent="Crowd"]
+position = Vector2(1656, 1228.8)
+script = ExtResource("6_figure")
+sprite_sheet = ExtResource("sheet_npc_ginkgo")
+
+[node name="CafeFront" type="Node2D" parent="Crowd"]
+position = Vector2(1804.8, 2268)
+script = ExtResource("6_figure")
+sprite_sheet = ExtResource("sheet_npc_grass_muhly")
+facing = "up"
+
+[node name="Bridge" type="Node2D" parent="Crowd"]
+position = Vector2(1896, 2548.8)
+script = ExtResource("6_figure")
+sprite_sheet = ExtResource("sheet_npc_grass_blade")
+facing = "left"
+
+[node name="Fountain" type="Node2D" parent="Crowd"]
+position = Vector2(3763.2, 2004)
+script = ExtResource("6_figure")
+sprite_sheet = ExtResource("sheet_npc_grass_long")
+facing = "right"
+
+[node name="Playground" type="Node2D" parent="Crowd"]
+position = Vector2(2868, 3492)
+script = ExtResource("6_figure")
+sprite_sheet = ExtResource("sheet_npc_grass_bush")
+facing = "right"
+
+[node name="Tint" type="ColorRect" parent="."]
+z_index = 1
+offset_right = 4800.0
+offset_bottom = 3600.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="HospitalDoor" type="Area2D" parent="Interactables"]
+position = Vector2(2061.6, 583.2)
+script = ExtResource("2_interactable")
+id = "hospital_door"
+label_key = "FIELD_OBJ_HOSPITAL_DOOR"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/HospitalDoor"]
+position = Vector2(0, 10)
+shape = SubResource("CircleShape2D_door")
+
+[node name="HomeDoor" type="Area2D" parent="Interactables"]
+position = Vector2(2364, 1994.4)
+script = ExtResource("2_interactable")
+id = "home_door"
+label_key = "TOWN_OBJ_HOME"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/HomeDoor"]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape2D_door")
+
+[node name="BarnDoor" type="Area2D" parent="Interactables"]
+position = Vector2(2594.4, 2080.8)
+script = ExtResource("2_interactable")
+id = "closed_door"
+label_key = "TOWN_OBJ_BARN"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/BarnDoor"]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape2D_house_door")
+
+[node name="ShopDoor" type="Area2D" parent="Interactables"]
+position = Vector2(1526.4, 1164)
+script = ExtResource("2_interactable")
+id = "closed_door"
+label_key = "TOWN_OBJ_SHOP"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/ShopDoor"]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape2D_street_door")
+
+[node name="CafeDoor" type="Area2D" parent="Interactables"]
+position = Vector2(1533.6, 2119.2)
+script = ExtResource("2_interactable")
+id = "closed_door"
+label_key = "TOWN_OBJ_CAFE"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/CafeDoor"]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape2D_street_door")
+
+[node name="NorthHouseDoor" type="Area2D" parent="Interactables"]
+position = Vector2(3136.8, 444)
+script = ExtResource("2_interactable")
+id = "closed_door"
+label_key = "TOWN_OBJ_HOUSE_GARDEN"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/NorthHouseDoor"]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape2D_house_door")
+
+[node name="BrickHouseDoor" type="Area2D" parent="Interactables"]
+position = Vector2(4279.2, 530.4)
+script = ExtResource("2_interactable")
+id = "closed_door"
+label_key = "TOWN_OBJ_HOUSE_BRICK"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/BrickHouseDoor"]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape2D_house_door")
+
+[node name="CottageDoor" type="Area2D" parent="Interactables"]
+position = Vector2(4308, 1101.6)
+script = ExtResource("2_interactable")
+id = "closed_door"
+label_key = "TOWN_OBJ_HOUSE_FLAT"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/CottageDoor"]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape2D_house_door")
+
+[node name="WestHouseDoor" type="Area2D" parent="Interactables"]
+position = Vector2(948, 2008.8)
+script = ExtResource("2_interactable")
+id = "closed_door"
+label_key = "TOWN_OBJ_HOUSE_BY_CAFE"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/WestHouseDoor"]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape2D_house_door")
+
+[node name="MossHouseDoor" type="Area2D" parent="Interactables"]
+position = Vector2(333.6, 3199.2)
+script = ExtResource("2_interactable")
+id = "closed_door"
+label_key = "TOWN_OBJ_HOUSE_MOSS"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/MossHouseDoor"]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape2D_house_door")
+
+[node name="RedHouseDoor" type="Area2D" parent="Interactables"]
+position = Vector2(3698.4, 2733.6)
+script = ExtResource("2_interactable")
+id = "closed_door"
+label_key = "TOWN_OBJ_HOUSE_RED"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/RedHouseDoor"]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape2D_house_door")
+
+[node name="NavyHouseDoor" type="Area2D" parent="Interactables"]
+position = Vector2(4430.4, 2733.6)
+script = ExtResource("2_interactable")
+id = "closed_door"
+label_key = "TOWN_OBJ_HOUSE_NAVY"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/NavyHouseDoor"]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape2D_house_door")
+
+[node name="Arrivals" type="Node2D" parent="."]
+
+[node name="hospital_door" type="Marker2D" parent="Arrivals"]
+position = Vector2(2061.6, 614.4)
+
+[node name="home_door" type="Marker2D" parent="Arrivals"]
+position = Vector2(2364, 2030.4)
