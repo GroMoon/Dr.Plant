@@ -151,7 +151,7 @@ func _step(speaker: Speaker, delta: float) -> void:
 
 func _speak(speaker: Speaker) -> void:
 	speaker.state = STATE_TYPING
-	_face(speaker, _direction_to(speaker.figure.global_position, _player.global_position))
+	_face(speaker, _talk_facing(speaker))
 	var key: String = speaker.lines[speaker.index]
 	speaker.bubble.say(tr(key, Localization.DIALOGUE_CONTEXT), speaker.pitch)
 
@@ -182,20 +182,21 @@ func _distance(speaker: Speaker) -> float:
 	return speaker.figure.global_position.distance_to(_player.global_position)
 
 
-## 말을 걸 때 플레이어 쪽을 돌아본다. 식물 인물(PlantFigure)만 방향이 있다.
+## 말할 때 보는 방향. 의사를 따라 쳐다보지 않는다(12-28 사용자 요청).
+## 앞이나 옆을 보고 있던 인물은 그대로 두고, 등지고 선 인물(접수대 · 책꽂이 · 정수기 앞)만 의사가 있는 쪽 옆으로 고개를 돌린다.
+func _talk_facing(speaker: Speaker) -> String:
+	if speaker.home_facing != "up":
+		return speaker.home_facing
+	return "right" if _player.global_position.x > speaker.figure.global_position.x else "left"
+
+
+## 식물 인물(PlantFigure)만 방향이 있다.
 func _face(speaker: Speaker, direction: String) -> void:
 	if direction.is_empty() or not (speaker.figure is PlantFigure):
 		return
 	var figure := speaker.figure as PlantFigure
 	if figure.facing != direction:
 		figure.facing = direction
-
-
-func _direction_to(from: Vector2, to: Vector2) -> String:
-	var diff: Vector2 = to - from
-	if absf(diff.x) > absf(diff.y):
-		return "right" if diff.x > 0.0 else "left"
-	return "down" if diff.y > 0.0 else "up"
 
 
 ## 머리 꼭대기. 식물 인물(PlantFigure)이 아니면 대략의 키로 잡는다.

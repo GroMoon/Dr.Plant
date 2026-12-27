@@ -14,9 +14,18 @@ const SHEET_TOP: float = 92.0
 @export var sprite_sheet: Texture2D = null:
 	set(value):
 		sprite_sheet = value
-		_sheet_columns = SpriteSheetFrames.columns_of(value) if value != null else 1
 		texture_filter = SpriteSheetFrames.filter_of(value) if value != null else CanvasItem.TEXTURE_FILTER_PARENT_NODE
-		queue_redraw()
+		_update_columns()
+## 앉은 자세 시트(한 줄, 칸 크기는 sprite_sheet 와 같게). seated 를 켜면 이 그림을 그린다.
+@export var sit_sheet: Texture2D = null:
+	set(value):
+		sit_sheet = value
+		_update_columns()
+## 의자에 앉아 있는지. 앉은 자세 시트가 없으면 선 채로 그린다.
+@export var seated: bool = false:
+	set(value):
+		seated = value
+		_update_columns()
 @export var petal_color: Color = Color(0.945, 0.694, 0.780)
 @export var center_color: Color = Color(0.976, 0.847, 0.451)
 @export var leaf_color: Color = Color(0.353, 0.588, 0.325)
@@ -54,6 +63,22 @@ func _ready() -> void:
 		_build_body()
 
 
+## 앉은 그림을 그리는 중인지.
+func is_seated() -> bool:
+	return seated and sit_sheet != null
+
+
+func _update_columns() -> void:
+	_sheet_frame = 0
+	if is_seated():
+		_sheet_columns = SpriteSheetFrames.columns_of(sit_sheet, 1)
+	elif sprite_sheet != null:
+		_sheet_columns = SpriteSheetFrames.columns_of(sprite_sheet)
+	else:
+		_sheet_columns = 1
+	queue_redraw()
+
+
 func _build_body() -> void:
 	var body := StaticBody2D.new()
 	body.name = "Body"
@@ -89,7 +114,8 @@ func head_height() -> float:
 func _process(delta: float) -> void:
 	_time += delta
 	if sprite_sheet != null:
-		var frame: int = int(_time * SHEET_IDLE_FPS) % _sheet_columns if facing == "down" else 0
+		var breathing: bool = is_seated() or facing == "down"
+		var frame: int = int(_time * SHEET_IDLE_FPS) % _sheet_columns if breathing else 0
 		if frame != _sheet_frame:
 			_sheet_frame = frame
 			queue_redraw()
@@ -148,11 +174,12 @@ func _draw() -> void:
 
 
 func _draw_sheet() -> void:
-	var row: int = int(SHEET_IDLE_ROWS.get(facing, 0))
-	var column: int = _sheet_frame if facing == "down" else 0
-	var frame_size: Vector2 = SpriteSheetFrames.frame_size_of(sprite_sheet)
+	var sheet: Texture2D = sit_sheet if is_seated() else sprite_sheet
+	var row: int = 0 if is_seated() else int(SHEET_IDLE_ROWS.get(facing, 0))
+	var column: int = _sheet_frame if is_seated() or facing == "down" else 0
+	var frame_size: Vector2 = SpriteSheetFrames.frame_size_of(sheet, 1 if is_seated() else SpriteSheetFrames.DEFAULT_ROWS)
 	draw_texture_rect_region(
-		sprite_sheet,
+		sheet,
 		Rect2(Vector2(-SpriteSheetFrames.CELL.x * 0.5, -SHEET_TOP), SpriteSheetFrames.CELL),
 		Rect2(Vector2(column, row) * frame_size, frame_size)
 	)

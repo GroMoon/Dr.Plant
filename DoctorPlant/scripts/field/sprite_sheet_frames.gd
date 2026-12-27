@@ -72,6 +72,17 @@ static func add_strip(frames: SpriteFrames, sheet: Texture2D, animation_name: St
 	_add_row(frames, sheet, animation_name, 0, frame_size_of(sheet, 1), columns_of(sheet, 1), fps)
 
 
+## 줄마다 방향이 하나씩인 시트(예: 서 있는 자세 — 위 · 왼쪽 · 오른쪽)로 이미 만든 애니메이션을 바꿔 끼운다.
+static func replace_rows(
+	frames: SpriteFrames, sheet: Texture2D, animation_names: Array[StringName], fps: float
+) -> void:
+	var rows: int = animation_names.size()
+	for row: int in rows:
+		if frames.has_animation(animation_names[row]):
+			frames.remove_animation(animation_names[row])
+		_add_row(frames, sheet, animation_names[row], row, frame_size_of(sheet, rows), columns_of(sheet, rows), fps)
+
+
 static func _row_at(list: PackedInt32Array, index: int, fallback: int, rows: int) -> int:
 	if index >= list.size():
 		return fallback
