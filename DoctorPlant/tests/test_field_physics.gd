@@ -88,7 +88,7 @@ func test_interact_icon_shows_over_player() -> void:
 
 
 ## 두 지점에 모두 손이 닿는 자리에서 한쪽을 마우스로 직접 누르면, 더 가까운 쪽이 아니라 누른 쪽이 조사된다.
-## 닿지 않는 지점이나 빈 바닥을 누르면 앞에 선 지점이 조사된다.
+## 닿지 않는 문이나 빈 바닥을 누르면 앞에 선 지점이 조사된다. 물건 그림을 누르는 것은 test_clinic_clicks.gd 가 본다.
 func test_clicked_point_wins_over_the_nearer_one() -> void:
 	var room: FieldRoom = load("res://scenes/field/room_clinic.tscn").instantiate()
 	add_child_autofree(room)

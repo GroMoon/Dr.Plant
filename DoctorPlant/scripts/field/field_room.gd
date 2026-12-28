@@ -23,6 +23,8 @@ const CLICK_RADIUS: float = 60.0
 var _player: Node2D = null
 var _nearby: Array[Interactable] = []
 var _focus: Interactable = null
+## 지금 필드 구간의 목표 지점 id. 손이 닿으면 더 가까운 지점보다 먼저 잡는다.
+var _goal_id: String = ""
 ## 방 씬만 따로 실행(에디터 F6)했을 때 붙이는 카메라. 게임에서는 EpisodePlayer 가 카메라를 맡는다.
 var _solo_camera: Camera2D = null
 
@@ -107,15 +109,26 @@ func focus() -> Interactable:
 	return _focus
 
 
+## 필드 구간의 목표 지점(예: 해바라기 때의 "sun_button")을 정한다. 이 방에 없는 id 나 빈 값이면 가까운 순서대로만 잡는다.
+func set_goal(id: String) -> void:
+	_goal_id = id
+	_update_focus()
+
+
 ## 대사 중에는 조사 지점의 마우스 클릭까지 막는다.
 func set_input_enabled(active: bool) -> void:
 	for target: Interactable in interactables():
 		target.input_pickable = active
 
 
-## 진행 입력이 들어왔을 때 호출. 앞에 선 지점이 있으면 true.
-## 닿는 지점이 여럿일 때 그중 하나를 마우스로 직접 눌렀으면(clicked_at) 더 가까운 지점보다 누른 쪽을 고른다.
+## 진행 입력이 들어왔을 때 호출. 무언가를 조사했으면 true.
+## 마우스로 물건 그림을 눌렀으면(clicked_at) 손이 닿지 않아도 그 물건을, 그 밖에는 앞에 선 지점을 조사한다.
+## 그림 자리가 없는 지점은 닿는 것 가운데 누른 쪽을 더 가까운 쪽보다 먼저 고른다.
 func try_interact(clicked_at: Vector2 = Vector2.INF) -> bool:
+	var picture: Interactable = _picture_at(clicked_at) if clicked_at.is_finite() else null
+	if picture != null:
+		picture.trigger()
+		return true
 	if _focus == null:
 		return false
 	var clicked: Interactable = _nearby_at(clicked_at) if clicked_at.is_finite() else null
@@ -123,13 +136,22 @@ func try_interact(clicked_at: Vector2 = Vector2.INF) -> bool:
 	return true
 
 
+## 누른 자리(방 안 좌표)에 그려진 물건. 없거나 꺼져 있으면 null.
+func _picture_at(at: Vector2) -> Interactable:
+	for target: Interactable in interactables():
+		if target.enabled and target.is_picture_at(at):
+			return target
+	return null
+
+
 ## 지금 닿는 지점 가운데 누른 자리(방 안 좌표)에 있는 물건. 여럿이면 가장 가까운 것, 없으면 null.
+## 그림 자리(click_area)가 있는 물건은 그 자리로만 가리므로(_picture_at) 여기서는 뺀다.
 func _nearby_at(at: Vector2) -> Interactable:
 	var found: Interactable = null
 	var best: float = CLICK_RADIUS
 	for target: Interactable in _nearby:
 		var distance: float = target.position.distance_to(at)
-		if target.enabled and distance <= best:
+		if target.enabled and not target.has_click_area() and distance <= best:
 			best = distance
 			found = target
 	return found
@@ -149,6 +171,9 @@ func _update_focus() -> void:
 		for target: Interactable in _nearby:
 			if not target.enabled:
 				continue
+			if not _goal_id.is_empty() and target.id == _goal_id:
+				next = target
+				break
 			var distance: float = target.global_position.distance_to(_player.global_position)
 			if distance < best:
 				best = distance

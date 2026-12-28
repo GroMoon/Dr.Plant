@@ -316,6 +316,7 @@ func _on_dialogue_mutated(mutation: Dictionary) -> void:
 #                                       진찰 미니게임. 미니게임 id 를 비우면 무작위(MinigameHost.GAMES).
 #                                       제한 시간(초)을 주면 그 안에 못 끝낼 때 실패로 닫힌다(어려운 진찰)
 #   field(안내 키, 나가는 지점 id)      필드 조작 구간. 조사하면 inspect_<id> 구간 실행
+#                                       나가는 지점에 손이 닿으면 더 가까운 지점보다 먼저 잡힌다
 #                                       나가는 지점이 "call_next"면 컴퓨터의 "다음 환자 호출"로 끝난다
 #   call_next()                         다음 환자를 부르고 필드 구간을 끝낸다(컴퓨터 메뉴에서)
 #                                       메뉴 항목은 [if stage.can_call_next() /] 로 그때만 보인다
@@ -584,7 +585,7 @@ func field(hint_key: String, exit_id: String) -> void:
 		return
 	if _player == null:
 		_spawn_player(_room.spawn_point)
-	_begin_field(hint_key)
+	_begin_field(hint_key, exit_id)
 	_field_exit = exit_id
 	_field_exit_requested = false
 	while true:
@@ -599,8 +600,10 @@ func field(hint_key: String, exit_id: String) -> void:
 	_end_field()
 
 
-func _begin_field(hint_key: String) -> void:
+## goal_id 는 이 구간의 목표 지점. 손이 닿으면 다른 지점보다 먼저 잡는다(FieldRoom.set_goal).
+func _begin_field(hint_key: String, goal_id: String = "") -> void:
 	_dialogue.close()
+	_room.set_goal(goal_id)
 	_player.visible = true
 	_player.set_sitting(false)
 	_camera_follow = true

@@ -16,6 +16,9 @@ signal interacted(source: Interactable)
 	set(value):
 		enabled = value
 		visible = value
+## 배경 그림에서 이 물건을 마우스로 누를 수 있는 자리(이 노드 기준 좌표). 여기를 누르면 손이 닿지 않아도 조사한다.
+## 다가감 판정(Shape)과는 따로다. 방을 옮기는 문에는 두지 않는다(멀리서 눌러 순간이동하게 된다). 비우면 쓰지 않는다.
+@export var click_area: Rect2 = Rect2()
 
 var _highlight: bool = false
 
@@ -33,6 +36,15 @@ func label() -> String:
 ## (11-22 노란 화살표 표시를 뺐다. 다른 표시 방식이 정해지면 여기서 켜고 끈다.)
 func set_highlight(value: bool) -> void:
 	_highlight = value
+
+
+func has_click_area() -> bool:
+	return click_area.has_area()
+
+
+## 누른 자리(부모 기준 좌표)가 이 물건의 그림 위인지.
+func is_picture_at(at: Vector2) -> bool:
+	return click_area.has_point(at - position)
 
 
 func trigger() -> void:

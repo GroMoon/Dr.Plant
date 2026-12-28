@@ -192,6 +192,7 @@ position = Vector2(515.25, 294)
 script = ExtResource("2_interactable")
 id = "computer"
 label_key = "EP1_OBJ_COMPUTER"
+click_area = Rect2(-40.25, -21, 98, 55)
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/Computer"]
 position = Vector2(0, -52.5)
@@ -202,6 +203,7 @@ position = Vector2(723.75, 99.75)
 script = ExtResource("2_interactable")
 id = "frame_a"
 label_key = "EP1_OBJ_FRAME_A"
+click_area = Rect2(-28.75, -28.75, 57, 60)
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/FrameA"]
 position = Vector2(0, 93.75)
@@ -212,6 +214,7 @@ position = Vector2(798.75, 114)
 script = ExtResource("2_interactable")
 id = "frame_b"
 label_key = "EP1_OBJ_FRAME_B"
+click_area = Rect2(-30.75, -33, 62, 68)
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/FrameB"]
 position = Vector2(0, 81)
@@ -222,6 +225,7 @@ position = Vector2(871.5, 112.5)
 script = ExtResource("2_interactable")
 id = "scheduler"
 label_key = "EP1_OBJ_SCHEDULER"
+click_area = Rect2(-26.5, -42.5, 53, 87)
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/Scheduler"]
 position = Vector2(0, 84)
@@ -234,6 +238,7 @@ script = ExtResource("2_interactable")
 id = "sun_button"
 label_key = "EP1_OBJ_SUN_BUTTON"
 enabled = false
+click_area = Rect2(-125.25, -43, 241, 81)
 
 [node name="Shape" type="CollisionShape2D" parent="Interactables/SunButton"]
 position = Vector2(0, 93.75)
