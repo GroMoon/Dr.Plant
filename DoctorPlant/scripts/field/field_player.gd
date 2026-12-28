@@ -147,18 +147,6 @@ func set_interact_hint(on: bool) -> void:
 		icon.set_shown(on)
 
 
-## 시트의 방향별 행 매핑을 바꾸고 애니메이션을 다시 만든다(test 씬에서 확인용).
-func set_direction_rows(walk: PackedInt32Array, idle: PackedInt32Array) -> void:
-	direction_rows = walk
-	idle_rows = idle
-	if sprite_sheet == null or _anim == null:
-		return
-	_anim.sprite_frames = _build_sprite_frames()
-	var idle_name := StringName("idle_%s" % _facing)
-	if _anim.sprite_frames.has_animation(idle_name):
-		_anim.play(idle_name)
-
-
 func _read_direction() -> Vector2:
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if direction.length() > 1.0:

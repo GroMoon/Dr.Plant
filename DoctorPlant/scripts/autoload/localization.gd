@@ -189,13 +189,6 @@ func retranslate(static_id: String, shown: String) -> String:
 	return shown if fresh.contains("{{") else fresh
 
 
-func locale_label(code: String) -> String:
-	for entry: Dictionary in SUPPORTED_LOCALES:
-		if entry["code"] == code:
-			return String(entry["label"])
-	return code
-
-
 func locale_index(code: String) -> int:
 	for i: int in SUPPORTED_LOCALES.size():
 		if SUPPORTED_LOCALES[i]["code"] == code:

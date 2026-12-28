@@ -17,7 +17,7 @@ tools: Read, Grep, Glob
 ## 판단 기준
 
 - `design/requirements/README.md` 메모에 적힌 것은 이미 알고 정한 일이다. 새 문제로 올리지 않는다.
-- `design/requirements/Propose.md`와 `design/story/30-substory-proposals.md`는 확정되지 않은 제안이다. 근거로 쓰지 않는다.
+- `design/requirements/80-ch1-proposal.md`와 `design/story/30-substory-proposals.md`는 확정되지 않은 제안이다. 근거로 쓰지 않는다.
 - 사실로 확인한 모순과 취향 · 제안을 섞지 않는다.
 - 문제가 없으면 없다고 말한다. 개수를 채우지 않는다.
 

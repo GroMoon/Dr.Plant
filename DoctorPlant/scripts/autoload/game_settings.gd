@@ -104,13 +104,6 @@ func is_text_instant() -> bool:
 	return text_speed >= TEXT_SPEED_MAX
 
 
-## 한 글자를 찍는 데 걸리는 시간(초). 즉시 출력이면 0.
-func seconds_per_char() -> float:
-	if is_text_instant():
-		return 0.0
-	return 1.0 / maxf(text_speed, 1.0)
-
-
 # ── 적용 ──────────────────────────────────────────────────────────────
 
 func apply_all() -> void:

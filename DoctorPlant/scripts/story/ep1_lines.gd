@@ -24,7 +24,6 @@ const STRINGS: Dictionary = {
 		"EP1_OBJ_FRAME_B": "액자 B",
 		"EP1_OBJ_SCHEDULER": "스케줄러",
 		"EP1_OBJ_DOOR": "문",
-		"EP1_OBJ_WINDOW": "창문",
 		"EP1_OBJ_SUN_BUTTON": "해바라기 단추",
 
 		# ── 필드 안내 ──────────────────────────────────────────────
@@ -43,7 +42,6 @@ const STRINGS: Dictionary = {
 		"EP1_OBJ_FRAME_B": "Frame B",
 		"EP1_OBJ_SCHEDULER": "Scheduler",
 		"EP1_OBJ_DOOR": "Door",
-		"EP1_OBJ_WINDOW": "Window",
 		"EP1_OBJ_SUN_BUTTON": "Sunbathing Button",
 
 		"EP1_HINT_CLINIC": "Look around the clinic. You can call the next patient from the computer.",
