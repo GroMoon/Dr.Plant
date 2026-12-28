@@ -23,7 +23,7 @@
 
 ## 기록 · 보고
 
-- 작업을 마치면 `design/requirements/90-work-history.md`에 날짜 · 시간 · 작업을 한 줄씩 남긴다.
+- (메인 대화가 한다. 하위 에이전트는 보고에만 담는다) 작업을 마치면 `design/requirements/90-work-history.md`에 날짜 · 시간 · 작업을 한 줄씩 남긴다.
 - 확정이 필요한 항목, 임의로 정한 값은 `design/requirements/README.md` 메모에 적는다.
 - 완료 보고는 실제로 검증된 것만 한다. 실패하거나 건너뛴 부분은 명시한다.
 

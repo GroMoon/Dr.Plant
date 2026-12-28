@@ -5,6 +5,7 @@ Claude Code가 이 저장소에서 작업할 때 따르는 최상위 지침이�
 
 @guidelines/workflow.md
 @guidelines/code-conventions.md
+@guidelines/subagents.md
 
 ## 프로젝트 개요
 
@@ -18,6 +19,7 @@ Claude Code가 이 저장소에서 작업할 때 따르는 최상위 지침이�
 Dr.Plant/                    ← 저장소 루트 (작업 디렉터리)
 ├── CLAUDE.md                ← 이 파일. 지침의 진입점
 ├── guidelines/              ← Claude에게 주는 세부 지침
+├── .claude/agents/          ← 하위 에이전트 정의 (사용 규칙: guidelines/subagents.md)
 ├── design/                  ← 기획
 │   ├── story/               ← 스토리·세계관·시나리오
 │   └── requirements/        ← 기능 요구사항·명세

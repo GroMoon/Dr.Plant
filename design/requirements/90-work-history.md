@@ -43,6 +43,7 @@
 | 시간 | 작업 | 비고 |
 |---|---|---|
 | 23:40 | 사용자가 만든 픽셀 스프라이트 9종 · 일러스트 7장 반영: 배경 · 바닥 그림자 제거, 의사 · 프리안 · 대기실 잔디 2종 교체(이덴 · 클리티에 2종 · 캔들 · 달빛교주는 파일만), 얼굴창용 상반신, 의사 앉은 자세 새로 만듦. 시트 열 수 · 배율을 크기에서 알아내게 함. 대신한 옛 그림과 안 쓰는 임시 시트(`extra_a~i` · `patient1~4`), 대기실 비교용 디버그 삭제 | GUT 93/93 · 대기실 · 진료실 · 네 방향 걷기 · 얼굴창 화면 확인 |
+| 19:06 | 하위 에이전트 6종 추가(scenario-writer · episode-builder · gameplay-programmer · scene-artist · qa-tester · continuity-checker)와 사용 규칙 | `.claude/agents/` · `guidelines/subagents.md` |
 
 ## 2026-11-22
 
