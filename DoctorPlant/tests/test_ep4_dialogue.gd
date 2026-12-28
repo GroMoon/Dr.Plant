@@ -151,6 +151,80 @@ func test_notes_then_mix_then_phone() -> void:
 	stage.free()
 
 
+## 자료를 찾은 뒤(mix) · 치료제를 만든 뒤(phone)에도 돌아다니는 방마다 켜진 지점이 모두 반응한다.
+func test_every_point_answers_after_the_recipe() -> void:
+	for phase: String in ["mix", "phone"]:
+		for room_id: String in ["lab", "lobby"]:
+			StoryState.set_flag("ep4_phase", phase)
+			var stage := _new_stage()
+			stage.open_room(room_id)
+			await _walk("enter_%s" % room_id, stage) if _dialogue.cues.has("enter_%s" % room_id) else null
+			var dead: PackedStringArray = await _dead_points({
+				"room": room_id, "points": stage.points, "exit": "", "walks": true, "until": "",
+			})
+			assert_eq(dead.size(), 0, "[%s] 반응이 없는 지점: %s" % [phase, ", ".join(dead)])
+			stage.free()
+
+
+## 진찰 · 투여를 미루고 걷는 동안에는 안젤리카만, 해바라기 전에는 창만 조사할 수 있다. 끝나면 문이 다시 열린다.
+func test_doors_are_closed_while_waiting() -> void:
+	var stage := _new_stage()
+	await _walk("start", stage, [1, 0])
+	var enables: Array = stage.calls_named("enable")
+	for door: String in ["exit_door", "home_exit"]:
+		assert_gt(enables.find([door, false]), -1, "%s 를 끄지 않았다." % door)
+		assert_gt(enables.rfind([door, true]), enables.rfind([door, false]), "%s 를 다시 켜지 않았다." % door)
+	stage.free()
+
+
+# ── 개발자용 건너뛰기(DevSkip) ────────────────────────────────────────
+
+## 약을 고르고 만드는 구간에서만 켜진다.
+func test_dev_skip_is_on_only_while_making_medicine() -> void:
+	var stage := _new_stage()
+	await _walk("start", stage)
+	var on: bool = false
+	var skippable: PackedStringArray = []
+	for entry: Array in stage.calls:
+		if entry[0] == "dev_skippable":
+			on = entry[1]
+		elif entry[0] == "roam" and on:
+			skippable.append(entry[1])
+			# 자료를 찾는 구간은 치료제를 만들면 대본이 끈다(define_made). 여기서는 돌아다니지 않으므로 직접 끈다.
+			on = on and entry[1] != "EP4_HINT_BOOKS"
+	assert_eq(skippable, PackedStringArray(["EP4_HINT_SORT", "EP4_HINT_BOOKS", "EP4_HINT_SPARE"]))
+	stage.free()
+
+
+func test_dev_skip_finishes_each_step() -> void:
+	StoryState.set_flag("ep4_phase", "sort")
+	var stage := _new_stage()
+	stage.look_at_medicine("spinel")
+	stage.take()
+	assert_eq(await _walk("inspect_dev_skip", stage), PackedStringArray(["EP4_SYS_TRUCK"]))
+	assert_true(stage.right_keep(), "바른 다섯 병이 테이블에 없다.")
+	assert_eq(stage.held_count(), 0, "들고 있던 약이 남았다.")
+	assert_eq(stage.calls_named("roam_end").size(), 1)
+	stage.free()
+
+	for phase: String in ["lab", "mix"]:
+		StoryState.set_flag("ep4_phase", phase)
+		stage = _new_stage()
+		assert_eq(await _walk("inspect_dev_skip", stage), PackedStringArray(["EP4_SYS_DEFINE"]))
+		assert_eq(StoryState.get_flag("ep4_phase", ""), "phone")
+		assert_has(stage.calls, ["enter", "lobby", "storage_door"])
+		assert_has(stage.calls, ["amb_start", "phone_ring", -8.0])
+		assert_eq(stage.calls_named("dev_skippable"), [[false]], "치료제를 만든 뒤에는 건너뛸 것이 없다.")
+		assert_eq(stage.calls_named("roam_end").size(), 0, "전화를 받아야 끝난다.")
+		stage.free()
+
+	StoryState.set_flag("ep4_phase", "spare")
+	stage = _new_stage()
+	await _walk("inspect_dev_skip", stage)
+	assert_eq(stage.calls_named("roam_end").size(), 1)
+	stage.free()
+
+
 func test_spare_dose_ends_the_section() -> void:
 	StoryState.set_flag("ep4_phase", "spare")
 	var stage := _new_stage()

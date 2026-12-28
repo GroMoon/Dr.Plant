@@ -69,11 +69,19 @@ func _setup() -> void:
 	_report()
 
 
+## 멈추면 붓던 손도 뗀다. 창이 닫히는 동안 물줄기가 이어지거나 비커가 넘치지 않는다.
+func stop() -> void:
+	super()
+	_holding = false
+	_drip = 0.0
+	_settle = 0.0
+
+
 func _input(event: InputEvent) -> void:
 	if not active or _index >= INGREDIENTS.size():
 		return
 	if event.is_action_pressed("advance"):
-		if _spill <= 0.0:
+		if _spill <= 0.0 and not _is_outside(event):
 			_holding = true
 			_flow = BASE_FLOW
 	elif event.is_action_released("advance") and _holding:
@@ -91,6 +99,13 @@ func _process(delta: float) -> void:
 		_pour(delta)
 	_update_effects(delta)
 	queue_redraw()
+
+
+## 판 밖을 누른 클릭인지. "생략" 같은 버튼을 누른 클릭으로는 붓지 않는다.
+func _is_outside(event: InputEvent) -> bool:
+	if not event is InputEventMouseButton:
+		return false
+	return not Rect2(Vector2.ZERO, size).has_point((make_input_local(event) as InputEventMouseButton).position)
 
 
 func _release() -> void:

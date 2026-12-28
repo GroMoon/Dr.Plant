@@ -10,6 +10,8 @@ signal interaction_requested(target: Interactable)
 
 ## 인물(NPC)을 모아 두는 노드 이름. Npcs 는 대본이 켜고 끄는 인물, Crowd 는 배경 인물.
 const FIGURE_HOLDERS: Array[String] = ["Npcs", "Crowd"]
+## 마우스로 누른 자리가 물건에서 이만큼 안쪽이면 그 물건을 직접 누른 것으로 본다(월드 픽셀).
+const CLICK_RADIUS: float = 60.0
 
 ## 카메라가 벗어나지 않을 범위.
 @export var camera_bounds: Rect2 = Rect2(0.0, 0.0, 960.0, 640.0)
@@ -112,11 +114,25 @@ func set_input_enabled(active: bool) -> void:
 
 
 ## 진행 입력이 들어왔을 때 호출. 앞에 선 지점이 있으면 true.
-func try_interact() -> bool:
+## 닿는 지점이 여럿일 때 그중 하나를 마우스로 직접 눌렀으면(clicked_at) 더 가까운 지점보다 누른 쪽을 고른다.
+func try_interact(clicked_at: Vector2 = Vector2.INF) -> bool:
 	if _focus == null:
 		return false
-	_focus.trigger()
+	var clicked: Interactable = _nearby_at(clicked_at) if clicked_at.is_finite() else null
+	(clicked if clicked != null else _focus).trigger()
 	return true
+
+
+## 지금 닿는 지점 가운데 누른 자리(방 안 좌표)에 있는 물건. 여럿이면 가장 가까운 것, 없으면 null.
+func _nearby_at(at: Vector2) -> Interactable:
+	var found: Interactable = null
+	var best: float = CLICK_RADIUS
+	for target: Interactable in _nearby:
+		var distance: float = target.position.distance_to(at)
+		if target.enabled and distance <= best:
+			best = distance
+			found = target
+	return found
 
 
 func _process(delta: float) -> void:

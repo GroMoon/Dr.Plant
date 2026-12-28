@@ -10,6 +10,8 @@
 # ══════════════════════════════════════════════════════════════════════
 $> stage.card("EP1_CHAPTER_LABEL", "EP1_CHAPTER_TITLE", "EP3_EPISODE_LABEL", 2.4)
 $> stage.room("lobby")
+# 아침에는 정문으로 나갈 수 없다(진료를 미루고 걸을 때 문 앞에서 "!"만 뜨지 않게).
+$> stage.enable("exit_door", false)
 $> stage.tint("morning", 0.0)
 $> stage.player_at(Vector2(626, 500))
 $> stage.npc("Gria", true)

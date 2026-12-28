@@ -127,6 +127,15 @@ func submit() -> void:
 		_reject()
 
 
+## 개발자용 건너뛰기(DevSkip): 맞는 번호를 누른 것으로 한다.
+func dev_skip() -> void:
+	if _busy or _closing:
+		return
+	_typed = code
+	_render()
+	_open()
+
+
 func cancel() -> void:
 	if _closing:
 		return

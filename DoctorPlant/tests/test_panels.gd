@@ -280,6 +280,23 @@ func test_bar_fades_while_the_doctor_is_behind_it() -> void:
 	assert_almost_eq(panel.modulate.a, InventoryBar.BEHIND_ALPHA, 0.01)
 
 
+# ── 개발자용 건너뛰기 (DevSkip) ───────────────────────────────────────
+
+func test_dev_skip_solves_the_panels() -> void:
+	var keypad := _keypad()
+	keypad.press_digit("9")
+	keypad.dev_skip()
+	await wait_for_signal(keypad.finished, 4.0)
+	assert_signal_emitted_with_parameters(keypad, "finished", [{"solved": true}])
+	var mixing := _mixing()
+	mixing.toggle("obsidian")
+	mixing.dev_skip()
+	await wait_for_signal(mixing.finished, 5.0)
+	var result: Dictionary = get_signal_parameters(mixing, "finished")[0]
+	assert_true(bool(result["mixed"]))
+	assert_true(Medicine.is_define(result["picked"]))
+
+
 # ── 문구 ──────────────────────────────────────────────────────────────
 
 func test_every_text_has_both_languages() -> void:

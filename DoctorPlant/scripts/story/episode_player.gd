@@ -124,6 +124,8 @@ var _field_exit: String = ""
 ## 대본이 필드 구간을 끝내 달라고 했다(컴퓨터의 "다음 환자 호출").
 var _field_exit_requested: bool = false
 var _awaiting_advance: bool = false
+## 지금 필드 안내 문구의 키. 도중에 언어를 바꾸면 이 키로 다시 쓴다.
+var _hint_key: String = ""
 ## 걸어서 방을 드나드는 중인지(roam). 대본이 roam_end() 를 부르면 꺼진다.
 var _roaming: bool = false
 ## 방금 조사한 문을 넘어가지 않는다(대본의 block_door()).
@@ -138,6 +140,10 @@ var _placed: Array[String] = []
 var _discarded: Array[String] = []
 var _inventory: Control = null
 var _inventory_shown: bool = false
+## 개발자용 건너뛰기 버튼. 출시 빌드에서는 없다(null).
+var _dev_skip: DevSkip = null
+## 대본이 지금 필드 구간을 건너뛸 수 있게 해 두었는지(dev_skippable).
+var _dev_skippable: bool = false
 ## 마지막으로 연 창의 결과(panel).
 var _panel_result: Dictionary = {}
 ## 대본에 넘겨주는 상태. 대본에서 `stage.` 으로 이 노드를 부른다.
@@ -154,13 +160,26 @@ func _ready() -> void:
 	StoryState.load_from_slot(SaveSystem.current_slot)
 	StoryState.chapter = chapter
 	StoryState.episode = episode
+	if DevSkip.is_available():
+		_dev_skip = DevSkip.new()
+		add_child(_dev_skip)
+		_dev_skip.requested.connect(_on_dev_skip_requested)
 	AudioManager.stop_bgm(0.8)
 	_run()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_write_hint()
+		if _room != null and _prompt.visible:
+			_on_focus_changed(_room.focus())
 
 
 func _process(delta: float) -> void:
 	StoryState.playtime += delta
 	_follow_player(delta)
+	if _dev_skip != null:
+		_dev_skip.visible = _can_dev_skip()
 
 
 ## 카메라 추적. 플레이어가 화면 프레임마다 움직이므로(FieldPlayer._process, 먼저 실행됨) 카메라도 프레임마다 따라간다.
@@ -179,7 +198,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("advance"):
 		return
 	if _field_active:
-		if _room != null and _room.try_interact():
+		if _room != null and _room.try_interact(_clicked_at(event)):
 			get_viewport().set_input_as_handled()
 		return
 	get_viewport().set_input_as_handled()
@@ -187,6 +206,34 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _awaiting_advance:
 		advance_requested.emit()
+
+
+## 마우스로 누른 자리(방 안 좌표). 마우스가 아니면 Vector2.INF.
+func _clicked_at(event: InputEvent) -> Vector2:
+	if not event is InputEventMouseButton:
+		return Vector2.INF
+	return (_room.make_input_local(event) as InputEventMouseButton).position
+
+
+# ── 개발자용 건너뛰기 ─────────────────────────────────────────────────
+
+func _can_dev_skip() -> bool:
+	if _pause_menu.is_open() or SceneRouter.is_busy():
+		return false
+	if _minigame != null:
+		return _minigame.has_method("dev_skip")
+	return _field_active and _dev_skippable
+
+
+## 창(조합 · 비밀번호 · 미니게임)이 열려 있으면 그 창을 맞힌 것으로 끝내고,
+## 필드에서는 대본의 inspect_dev_skip 구간을 실행한다.
+func _on_dev_skip_requested() -> void:
+	if not _can_dev_skip():
+		return
+	if _minigame != null:
+		_minigame.call("dev_skip")
+	else:
+		_room.interaction_requested.emit(_dev_skip.point)
 
 
 # ── 실행 ──────────────────────────────────────────────────────────────
@@ -288,6 +335,8 @@ func _on_dialogue_mutated(mutation: Dictionary) -> void:
 #   view_open(연출, 초) / view_close(초)  전면 연출 씬. 연출 이름은 VIEWS
 #   view_wait()                         열어 둔 전면 연출이 다 끝날 때까지(played) 기다린다
 #   save(체크포인트)                    진행 저장
+#   dev_skippable(켬)                   (개발용) 켠 동안 F9 · 왼쪽 아래 버튼을 누르면 inspect_dev_skip 구간을 실행한다
+#   place_newest()                      (개발용) 남길 약 다섯 병을 바르게 골라 테이블에 놓은 것으로 한다
 #
 # 대기는 Dialogue Manager 내장 `$> wait(초)`, 플래그는 `$> StoryState.set_flag(이름, 값)`.
 
@@ -569,9 +618,14 @@ func _end_field() -> void:
 
 ## 필드 안내 문구. 비우면 숨긴다.
 func hint(hint_key: String) -> void:
+	_hint_key = hint_key
 	_hint.visible = not hint_key.is_empty()
-	if _hint.visible:
-		_hint.text = "%s\n%s" % [tr(hint_key), tr("FIELD_MOVE_HINT")]
+	_write_hint()
+
+
+func _write_hint() -> void:
+	if not _hint_key.is_empty():
+		_hint.text = "%s\n%s" % [tr(_hint_key), tr("FIELD_MOVE_HINT")]
 
 
 ## 문(DOORS)으로 방을 드나들며 돌아다니는 구간. 문을 조사하면 그 문의 inspect_<id> 구간을 먼저 실행하고,
@@ -722,6 +776,17 @@ func take_back_all() -> void:
 	_refresh_rack()
 
 
+func dev_skippable(on: bool) -> void:
+	_dev_skippable = on
+
+
+func place_newest() -> void:
+	_held.clear()
+	_placed.assign(Medicine.newest(Medicine.KEEP_COUNT))
+	AudioManager.play_sfx(&"bottle")
+	_refresh_rack()
+
+
 func discard_rest() -> void:
 	_discarded.assign(Medicine.ids().filter(func(id: String) -> bool: return not _placed.has(id)))
 	_refresh_rack()
@@ -831,7 +896,8 @@ func save(checkpoint: String) -> void:
 func _sleep(seconds: float) -> void:
 	if seconds <= 0.0:
 		return
-	await get_tree().create_timer(seconds).timeout
+	# 일시정지 중에는 시간이 가지 않는다.
+	await get_tree().create_timer(seconds, false).timeout
 
 
 func _fade_to(alpha: float, time: float) -> void:

@@ -182,6 +182,13 @@ func _fill_dialogue_source(translation: Translation, path: String) -> void:
 			translation.add_message(line["static_id"], line.get("text", ""), DIALOGUE_CONTEXT)
 
 
+## 화면에 떠 있는 대사(shown)를 지금 언어로 다시 읽는다.
+## {{변수}}가 든 줄은 끼워 넣은 값을 여기서 알 수 없으므로 떠 있는 글을 그대로 둔다(다음 줄부터 새 언어로 나온다).
+func retranslate(static_id: String, shown: String) -> String:
+	var fresh: String = tr(static_id, DIALOGUE_CONTEXT)
+	return shown if fresh.contains("{{") else fresh
+
+
 func locale_label(code: String) -> String:
 	for entry: Dictionary in SUPPORTED_LOCALES:
 		if entry["code"] == code:

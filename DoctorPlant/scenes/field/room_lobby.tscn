@@ -60,6 +60,7 @@ size = Vector2(166.5, 84)
 radius = 46.0
 
 [node name="RoomLobby" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_room")
 camera_bounds = Rect2(0, 0, 1253, 705)
 spawn_point = Vector2(948, 264)
@@ -137,6 +138,7 @@ position = Vector2(626.25, 567)
 shape = SubResource("RectangleShape2D_166_5x84")
 
 [node name="Crowd" type="Node2D" parent="."]
+y_sort_enabled = true
 
 [node name="BenchA" type="Node2D" parent="Crowd"]
 position = Vector2(384.75, 401)
@@ -230,6 +232,7 @@ mouse_filter = 2
 color = Color(1, 1, 1, 0)
 
 [node name="Npcs" type="Node2D" parent="."]
+y_sort_enabled = true
 
 [node name="Gria" type="Node2D" parent="Npcs"]
 position = Vector2(548, 226)
@@ -258,11 +261,14 @@ figure_scale = 1.6
 
 [node name="CounterFront" type="Polygon2D" parent="."]
 texture_filter = 4
+position = Vector2(0, 240)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("4_bg")
-polygon = PackedVector2Array(688, 263.5, 735.5, 263.5, 735.5, 284, 738, 282.5, 741, 284, 743, 279, 745.5, 276.5, 751, 280, 754, 276.5, 759.5, 276.5, 760.5, 290, 761, 279.5, 859.5, 279.5, 859.5, 284.5, 864.5, 280.5, 864.5, 267.5, 867, 266, 874.5, 266, 874.5, 263.5, 943.5, 263.5, 943.5, 279.5, 952, 279.5, 952, 326, 688, 326)
+texture_offset = Vector2(0, 320)
+polygon = PackedVector2Array(688, -56.5, 735.5, -56.5, 735.5, -36, 738, -37.5, 741, -36, 743, -41, 745.5, -43.5, 751, -40, 754, -43.5, 759.5, -43.5, 760.5, -30, 761, -40.5, 859.5, -40.5, 859.5, -35.5, 864.5, -39.5, 864.5, -52.5, 867, -54, 874.5, -54, 874.5, -56.5, 943.5, -56.5, 943.5, -40.5, 952, -40.5, 952, 6, 688, 6)
 
 [node name="Interactables" type="Node2D" parent="."]
+y_sort_enabled = true
 
 [node name="ExitDoor" type="Area2D" parent="Interactables"]
 position = Vector2(626.25, 564)

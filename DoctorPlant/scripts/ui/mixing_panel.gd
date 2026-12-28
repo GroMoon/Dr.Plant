@@ -166,6 +166,17 @@ func mix() -> void:
 		_fail()
 
 
+## 개발자용 건너뛰기(DevSkip): 치료제 재료를 넣고 섞은 것으로 한다.
+func dev_skip() -> void:
+	if _busy or _closing:
+		return
+	_picked.clear()
+	_drops.clear()
+	for id: String in Medicine.DEFINE_RECIPE:
+		toggle(id)
+	mix()
+
+
 func cancel() -> void:
 	if _closing:
 		return

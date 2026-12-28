@@ -69,7 +69,9 @@ func test_random_pick_avoids_last_and_covers_all() -> void:
 		assert_ne(id, last)
 		seen[id] = true
 		last = id
-	assert_eq(seen.size(), MinigameHost.GAMES.size(), "무작위로 나오지 않는 미니게임이 있다.")
+	# 디파인은 4화에서 처음 만든다. 계량은 대본이 부를 때만 나온다.
+	assert_false(seen.has("measure"), "1~3화 진찰에 디파인 계량이 나온다.")
+	assert_eq(seen.size(), MinigameHost.GAMES.size() - 1, "무작위로 나오지 않는 미니게임이 있다.")
 
 
 func test_host_finishes_with_result() -> void:
@@ -124,6 +126,23 @@ func test_host_skip_button_closes_as_skipped() -> void:
 	var result: Dictionary = get_signal_parameters(host, "finished")[0]
 	assert_true(bool(result["skipped"]))
 	assert_false(bool(result["complete"]))
+
+
+## 개발자용 건너뛰기(DevSkip): 준비 중에 눌러도 끝까지 해낸 결과로 닫힌다.
+func test_host_dev_skip_closes_as_complete() -> void:
+	var host := HOST_SCENE.instantiate() as MinigameHost
+	host.game_id = "measure"
+	add_child_autofree(host)
+	watch_signals(host)
+	host.dev_skip()
+	host.dev_skip()
+	await wait_for_signal(host.finished, 5.0)
+	assert_signal_emit_count(host, "finished", 1)
+	assert_false(host.current_game().active, "건너뛰었는데 판이 시작됐다.")
+	var result: Dictionary = get_signal_parameters(host, "finished")[0]
+	assert_true(bool(result["complete"]))
+	assert_false(bool(result["skipped"]))
+	assert_string_starts_with((host.get_node("Header/Title") as Label).text, tr("MG_HEADER_MAKE"))
 
 
 func test_host_without_time_limit_does_not_fail() -> void:
@@ -202,6 +221,47 @@ func test_measure_overflow_empties_beaker() -> void:
 	assert_eq(game.mistakes, 1)
 	assert_gt(game._spill, 0.0)
 	assert_eq(game._index, 0)
+
+
+## 붓는 도중에 판이 멈추면(생략 · 시간 초과) 물줄기도 멈춘다. 창이 닫히는 동안 비커가 넘치지 않는다.
+func test_measure_stops_pouring_when_stopped() -> void:
+	var game = MEASURE_SCENE.instantiate()
+	add_child_autofree(game)
+	game.begin()
+	game._holding = true
+	assert_gt(game._current_flow(), 0.0)
+	game.stop()
+	assert_eq(game._current_flow(), 0.0, "멈췄는데 물줄기가 남아 있다.")
+	var level: float = game._levels[0]
+	await wait_seconds(0.3)
+	assert_eq(game._levels[0], level)
+	assert_eq(game.mistakes, 0)
+
+
+## "진료 생략"을 누른 클릭은 붓기가 아니다. 판 위의 클릭은 붓는다.
+func test_clicking_skip_does_not_pour() -> void:
+	var host := HOST_SCENE.instantiate() as MinigameHost
+	host.game_id = "measure"
+	add_child_autofree(host)
+	await wait_seconds(MinigameHost.READY_TIME + 0.2)
+	var game = host.current_game()
+	assert_true(game.active)
+	var skip: Button = host.get_node("SkipButton")
+	_press_mouse(skip.get_global_rect().get_center())
+	assert_false(game._holding, "생략 버튼을 눌렀는데 재료가 부어진다.")
+	_press_mouse(game.get_global_rect().get_center())
+	assert_true(game._holding, "판을 눌렀는데 부어지지 않는다.")
+
+
+## 그 자리에서 마우스 왼쪽 버튼을 누른 채로 둔다.
+func _press_mouse(at: Vector2) -> void:
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = at
+	press.global_position = at
+	# 화면 좌표가 아니라 게임 안 좌표로 넣는다(창 크기에 따라 늘어나는 배율을 다시 곱하지 않게).
+	get_viewport().push_input(press, true)
 
 
 func test_measure_settles_inside_band() -> void:

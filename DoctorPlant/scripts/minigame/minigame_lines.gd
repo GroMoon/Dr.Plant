@@ -9,11 +9,13 @@ const STRINGS: Dictionary = {
 	"ko": {
 		# ── 공통 ───────────────────────────────────────────────────
 		"MG_HEADER": "진찰",
+		"MG_HEADER_MAKE": "약 제조",
 		"MG_TUTORIAL": "진찰할 때마다 처치 과제 하나가 무작위로 주어집니다. 안내를 읽고 차분히 해 보세요. 실수해도 다시 할 수 있어요.",
 		"MG_READY": "준비…",
 		"MG_CLEAR": "완료!",
 		"MG_FAIL": "실패…",
 		"MG_SKIP": "진료 생략",
+		"MG_SKIP_MAKE": "제조 생략",
 		"MG_SKIPPED": "생략",
 		"MG_TIME_LEFT": "남은 시간 {0}초",
 
@@ -84,11 +86,13 @@ const STRINGS: Dictionary = {
 	},
 	"en": {
 		"MG_HEADER": "Examination",
+		"MG_HEADER_MAKE": "Making Medicine",
 		"MG_TUTORIAL": "Each examination gives you one random treatment task. Read the instructions and take it calmly. You can always try again.",
 		"MG_READY": "Ready…",
 		"MG_CLEAR": "Done!",
 		"MG_FAIL": "Failed…",
 		"MG_SKIP": "Skip exam",
+		"MG_SKIP_MAKE": "Skip Making",
 		"MG_SKIPPED": "Skipped",
 		"MG_TIME_LEFT": "Time left {0}s",
 

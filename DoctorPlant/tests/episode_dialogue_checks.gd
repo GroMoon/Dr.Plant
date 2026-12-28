@@ -124,7 +124,8 @@ func test_inspect_cues_match_interactables() -> void:
 	var orphans: PackedStringArray = []
 	for cue: String in _dialogue.cues.keys():
 		if cue.begins_with(EPISODE_PLAYER.INSPECT_CUE_PREFIX):
-			if not ids.has(cue.trim_prefix(EPISODE_PLAYER.INSPECT_CUE_PREFIX)):
+			var id: String = cue.trim_prefix(EPISODE_PLAYER.INSPECT_CUE_PREFIX)
+			if not ids.has(id) and id != DevSkip.POINT_ID:
 				orphans.append(cue)
 	assert_eq(orphans.size(), 0, "어느 방에도 없는 조사 지점의 구간: %s" % ", ".join(orphans))
 
@@ -144,7 +145,66 @@ func test_chatter_cues_match_figures() -> void:
 	assert_eq(orphans.size(), 0, "어느 방에도 없는 인물의 혼잣말 구간: %s" % ", ".join(orphans))
 
 
+## 조작 구간에서 켜져 있는 조사 지점은 모두 반응해야 한다. 대사(inspect_<id>)도 없고 나가는 지점도 문도 아니면
+## 머리 위에 "!"만 뜨고 아무 일도 일어나지 않는다. 걸어서 방을 드나드는 구간은 갈 수 있는 방을 모두 본다.
+func test_every_enabled_point_answers() -> void:
+	# 선택지는 첫 번째만 고르는 길과, 묻는 곳마다 한 번씩 물러서는 길을 함께 본다.
+	for picks: Array[int] in [[] as Array[int], [1] as Array[int], [1, 0, 0, 0, 1] as Array[int]]:
+		StoryState.reset()
+		var stage := _new_stage()
+		await _walk("start", stage, picks)
+		assert_gt(stage.sections.size(), 0, "조작 구간이 하나도 없다.")
+		for section: Dictionary in stage.sections:
+			_restore_flags(section["flags"])
+			var dead: PackedStringArray = await _dead_points(section)
+			assert_eq(dead.size(), 0, "[%s] 켜져 있는데 반응이 없는 지점: %s" % [section["hint"], ", ".join(dead)])
+		stage.free()
+	StoryState.reset()
+
+
 # ── 도우미 ────────────────────────────────────────────────────────────
+
+## 조작 구간에서 켜져 있는데 반응이 없는 지점("방:지점"). 문은 건너편 방까지 따라가 본다.
+func _dead_points(section: Dictionary) -> PackedStringArray:
+	var flags: Dictionary = StoryState.flags()
+	var dead: PackedStringArray = []
+	var waiting: Array = [[section["room"], section["points"]]]
+	var seen: Array[String] = [section["room"]]
+	while not waiting.is_empty():
+		var here: Array = waiting.pop_front()
+		for id: String in (here[1] as Dictionary).keys():
+			if not here[1][id] or id == section["exit"]:
+				continue
+			var link: Array = EPISODE_PLAYER.DOORS.get(id, []) if section["walks"] else []
+			var cue: String = EPISODE_PLAYER.INSPECT_CUE_PREFIX + id
+			if not _dialogue.cues.has(cue) and link.is_empty():
+				dead.append("%s:%s" % [here[0], id])
+			# 도착하면 구간이 끝나는 방에서는 아직 조작하지 않는다.
+			if link.is_empty() or seen.has(link[0]) or link[0] == section["until"]:
+				continue
+			var stage := _new_stage()
+			# 대본이 막는 문(block_door) 건너편은 갈 수 없는 방이다.
+			if _dialogue.cues.has(cue):
+				await _walk(cue, stage)
+				_restore_flags(flags)
+			if not stage.calls_named("block_door").is_empty():
+				stage.free()
+				continue
+			seen.append(link[0])
+			stage.open_room(link[0])
+			if _dialogue.cues.has(EPISODE_PLAYER.ENTER_CUE_PREFIX + String(link[0])):
+				await _walk(EPISODE_PLAYER.ENTER_CUE_PREFIX + String(link[0]), stage)
+			waiting.append([link[0], stage.points.duplicate()])
+			stage.free()
+			_restore_flags(flags)
+	return dead
+
+
+func _restore_flags(flags: Dictionary) -> void:
+	StoryState.reset()
+	for flag: String in flags.keys():
+		StoryState.set_flag(flag, flags[flag])
+
 
 func _new_stage() -> RECORDING_STAGE:
 	return RECORDING_STAGE.new()

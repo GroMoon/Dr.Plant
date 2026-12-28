@@ -74,7 +74,6 @@ func _on_line_finished() -> void:
 
 func _on_settings_changed() -> void:
 	# 언어를 바꾸면 화면에 떠 있는 대사도 새 언어로 다시 찍는다.
-	# 대사 안의 {{변수}} 치환은 다시 하지 않는다(지금 대본에는 쓰지 않음).
 	if visible and _line != null:
-		_line.text = tr(_line.static_id, Localization.DIALOGUE_CONTEXT)
+		_line.text = Localization.retranslate(_line.static_id, _line.text)
 		_render()

@@ -68,7 +68,8 @@ func test_cancel_start_walks_lobby_then_asks_again() -> void:
 	var spoken: PackedStringArray = await _walk("start", stage, [1, 0])
 	assert_eq(spoken.count("EP3_SYS_START_Q"), 2, "취소한 뒤 다시 묻지 않았다.")
 	assert_eq(stage.calls_named("field")[0], ["EP3_HINT_LOBBY", "clinic_door"])
-	assert_eq(stage.calls_named("enable")[0], ["clinic_door", true])
+	assert_eq(stage.calls_named("enable")[0], ["exit_door", false], "아침에는 대기실 출입문을 끈다.")
+	assert_eq(stage.calls_named("enable")[1], ["clinic_door", true])
 	assert_eq(spoken[spoken.size() - 1], "EP3_SYS_LESS_TIRED", "취소한 뒤에도 끝까지 가야 한다.")
 	stage.free()
 

@@ -1,5 +1,5 @@
 extends RefCounted
-## 비밀번호 · 조합 창 · 소지품 줄 문구. localization.gd 가 읽어 TranslationServer 에 등록한다.
+## 비밀번호 · 조합 창 · 소지품 줄 · 개발자용 건너뛰기 문구. localization.gd 가 읽어 TranslationServer 에 등록한다.
 ## 대본(07-ep4-script.md)에 없는 안내 문구라 모두 Claude 가 정했다. 영어는 임시 번역이다.
 
 const STRINGS: Dictionary = {
@@ -27,6 +27,9 @@ const STRINGS: Dictionary = {
 
 		# ── 소지품 줄 (InventoryBar) ───────────────────────────────
 		"PANEL_INVENTORY": "챙긴 약\n{0} / {1}",
+
+		# ── 개발자용 건너뛰기 (DevSkip, 개발 빌드에서만 보인다) ──────
+		"DEV_SKIP": "[개발] 건너뛰기 (F9)",
 	},
 	"en": {
 		"PANEL_CLOSE": "Close",
@@ -49,5 +52,7 @@ const STRINGS: Dictionary = {
 		"PANEL_MIX_DONE": "The three medicines blend into something clear.",
 
 		"PANEL_INVENTORY": "Medicine\n{0} / {1}",
+
+		"DEV_SKIP": "[Dev] Skip (F9)",
 	},
 }

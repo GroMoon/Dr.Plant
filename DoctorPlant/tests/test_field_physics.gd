@@ -87,6 +87,57 @@ func test_interact_icon_shows_over_player() -> void:
 		room.free()
 
 
+## 두 지점에 모두 손이 닿는 자리에서 한쪽을 마우스로 직접 누르면, 더 가까운 쪽이 아니라 누른 쪽이 조사된다.
+## 닿지 않는 지점이나 빈 바닥을 누르면 앞에 선 지점이 조사된다.
+func test_clicked_point_wins_over_the_nearer_one() -> void:
+	var room: FieldRoom = load("res://scenes/field/room_clinic.tscn").instantiate()
+	add_child_autofree(room)
+	await wait_physics_frames(2)
+	var pair: Array[Interactable] = [room.find_interactable("computer"), room.find_interactable("sun_button")]
+	var far: Interactable = room.find_interactable("clinic_exit")
+	for target: Interactable in room.interactables():
+		target.enabled = pair.has(target) or target == far
+	var stand: Vector2 = Vector2.INF
+	for at: Vector2 in _walkable_from(room, room.spawn_point):
+		var gaps: Array = pair.map(func(target: Interactable) -> float:
+			var shape := target.get_node("Shape") as CollisionShape2D
+			return (at + Vector2(0, -4)).distance_to(shape.global_position) - (shape.shape as CircleShape2D).radius - 16.0
+		)
+		if maxf(gaps[0], gaps[1]) < -4.0:
+			stand = at
+			break
+	assert_true(stand.is_finite(), "두 지점에 함께 닿는 자리가 없다.")
+	var player: FieldPlayer = PLAYER_SCENE.instantiate()
+	room.add_child(player)
+	room.set_player(player)
+	player.global_position = stand
+	await wait_physics_frames(3)
+	await wait_process_frames(2)
+	var near: Interactable = room.focus()
+	assert_has(pair, near)
+	var other: Interactable = pair[1 - pair.find(near)]
+	var picked: Array[Interactable] = []
+	room.interaction_requested.connect(func(target: Interactable) -> void: picked.append(target))
+	for clicked_at: Vector2 in [Vector2.INF, other.position, far.position, Vector2(-500, -500)]:
+		assert_true(room.try_interact(clicked_at))
+	assert_eq(picked, [near, other, near, near] as Array[Interactable])
+
+
+## 대기실에서는 발이 더 아래에 있는 쪽이 앞에 그려진다. 의사가 벤치 사람 뒤로 지나가고, 접수대는 간호사 앞 · 손님 뒤다.
+func test_lobby_draws_by_foot_position() -> void:
+	var room: FieldRoom = load("res://scenes/field/room_lobby.tscn").instantiate()
+	add_child_autofree(room)
+	for path: String in [".", "Crowd", "Npcs", "Interactables"]:
+		assert_true((room.get_node(path) as Node2D).y_sort_enabled, "앞뒤 정렬이 꺼져 있다: %s" % path)
+	var counter: float = (room.get_node("CounterFront") as Node2D).position.y
+	for nurse: String in ["Gria", "Angelica"]:
+		assert_lt((room.get_node("Npcs/%s" % nurse) as Node2D).position.y, counter, "접수대가 간호사를 가리지 않는다.")
+	assert_gt(room.find_interactable("phone").position.y, counter, "전화기가 접수대에 가려진다.")
+	for figure: Node2D in room.get_node("Crowd").get_children():
+		assert_gt(figure.position.y, counter, "접수대 앞 손님이 접수대에 가려진다: %s" % figure.name)
+	assert_gt(room.spawn_point.y, counter)
+
+
 ## 배경 그림을 바꾸거나 가구 충돌을 고쳐도, 등장 위치에서 모든 조사 지점까지 걸어갈 수 있어야 한다.
 func test_every_interactable_is_reachable() -> void:
 	for scene_path: String in ["res://scenes/field/room_lobby.tscn", "res://scenes/field/room_clinic.tscn"]:

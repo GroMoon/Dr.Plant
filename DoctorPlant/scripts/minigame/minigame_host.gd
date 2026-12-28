@@ -11,12 +11,15 @@ class_name MinigameHost
 
 signal finished(result: Dictionary)
 
-## 무작위로 나오는 미니게임 목록. key 는 문자열 접두사(<key>_TITLE / _HINT / _CONTROLS).
+## 미니게임 목록. key 는 문자열 접두사(<key>_TITLE / _HINT / _CONTROLS).
+## random 이 false 면 무작위 진찰에 나오지 않고 대본에서 id 로 부를 때만 나온다.
+## 디파인은 4화에서 처음 만드는 약이라, 계량은 4화 약 제조에서만 쓴다. 진찰이 아니므로 머리말 · 생략 버튼 문구(header · skip)도 따로 둔다.
 const GAMES: Array[Dictionary] = [
 	{"id": "stethoscope", "key": "MG_STETHO", "scene": "res://scenes/minigame/stethoscope_tuning.tscn"},
 	{"id": "leaf", "key": "MG_LEAF", "scene": "res://scenes/minigame/leaf_wiping.tscn"},
 	{"id": "dodge", "key": "MG_DODGE", "scene": "res://scenes/minigame/anxiety_dodge.tscn"},
-	{"id": "measure", "key": "MG_MEASURE", "scene": "res://scenes/minigame/define_measuring.tscn"},
+	{"id": "measure", "key": "MG_MEASURE", "scene": "res://scenes/minigame/define_measuring.tscn", "random": false,
+		"header": "MG_HEADER_MAKE", "skip": "MG_SKIP_MAKE"},
 	{"id": "pill", "key": "MG_PILL", "scene": "res://scenes/minigame/pill_sorting.tscn"},
 	{"id": "listen", "key": "MG_LISTEN", "scene": "res://scenes/minigame/stethoscope_listening.tscn"},
 ]
@@ -59,7 +62,7 @@ var _status_tween: Tween = null
 static func pick_game_id(exclude: String = "") -> String:
 	var pool: Array[String] = []
 	for entry: Dictionary in GAMES:
-		if entry["id"] != exclude:
+		if entry["id"] != exclude and bool(entry.get("random", true)):
 			pool.append(String(entry["id"]))
 	if pool.is_empty():
 		return String(GAMES[0]["id"])
@@ -82,11 +85,7 @@ func _ready() -> void:
 		_entry = find_game(pick_game_id(last_game_id))
 	last_game_id = String(_entry["id"])
 
-	var key: String = String(_entry["key"])
-	_title.text = "%s · %s" % [tr("MG_HEADER"), tr(key + "_TITLE")]
-	_hint.text = tr(key + "_HINT")
-	_controls.text = tr(key + "_CONTROLS")
-	_tutorial.text = tr("MG_TUTORIAL")
+	_write_texts()
 	_tutorial.visible = tutorial
 	_progress.text = ""
 	_time_left.visible = time_limit > 0.0
@@ -94,7 +93,6 @@ func _ready() -> void:
 	_stamp.text = tr("MG_CLEAR")
 	_stamp.hide()
 	_status.text = ""
-	_skip_button.text = tr("MG_SKIP")
 	_skip_button.pressed.connect(_on_skip_pressed)
 
 	_game = (load(String(_entry["scene"])) as PackedScene).instantiate() as Minigame
@@ -112,6 +110,21 @@ func _ready() -> void:
 		return
 	_playing = true
 	_game.begin()
+
+
+## 도중에 언어를 바꾸면 안내도 새 언어로 다시 쓴다.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_write_texts()
+
+
+func _write_texts() -> void:
+	var key: String = String(_entry["key"])
+	_title.text = "%s · %s" % [tr(String(_entry.get("header", "MG_HEADER"))), tr(key + "_TITLE")]
+	_hint.text = tr(key + "_HINT")
+	_controls.text = tr(key + "_CONTROLS")
+	_tutorial.text = tr("MG_TUTORIAL")
+	_skip_button.text = tr(String(_entry.get("skip", "MG_SKIP")))
 
 
 func _process(delta: float) -> void:
@@ -186,6 +199,14 @@ func _on_skip_pressed() -> void:
 	_stamp.text = tr("MG_SKIPPED")
 	_stamp.add_theme_color_override("font_color", Minigame.COLOR_TEXT)
 	await _close_with_stamp(false)
+
+
+## 개발자용 건너뛰기(DevSkip): 끝까지 해낸 것으로 닫는다. "진료 생략"과 달리 결과가 완료로 남는다.
+func dev_skip() -> void:
+	if _closing:
+		return
+	_game.stop()
+	_on_completed()
 
 
 func _close_with_stamp(complete: bool) -> void:
