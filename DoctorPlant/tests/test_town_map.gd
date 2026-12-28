@@ -44,10 +44,10 @@ func test_map_fills_camera_bounds() -> void:
 	assert_almost_eq(background.texture.get_size() * background.scale, _room.camera_bounds.size, Vector2(0.01, 0.01), "카메라 범위가 맵 그림과 다르다.")
 
 
-## 맵 그림 1픽셀이 1920x1080 화면에서 1.5픽셀보다 크게 늘어나면 인물 옆에서 맵만 흐려 보인다(2000x1500 그림은 2.9배였다).
+## 맵 그림 1픽셀은 1920x1080 화면의 1픽셀과 같아야 한다. 늘어나면 인물 옆에서 맵만 흐려 보인다(4000x3000 그림은 1.44배였다).
 func test_map_is_not_stretched_too_much() -> void:
 	var background: Sprite2D = _room.get_node("Background")
-	assert_lte(background.scale.x * _room.follow_zoom, 1.5, "맵 그림이 화면에서 너무 크게 늘어난다.")
+	assert_lte(background.scale.x * _room.follow_zoom, 1.05, "맵 그림이 화면에서 너무 크게 늘어난다.")
 
 
 func test_every_place_is_reachable_and_solids_block() -> void:
